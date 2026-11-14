@@ -6,8 +6,106 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+Revision candidate `0.6.0+softx.r1.1` for the SoftwareX review. No table or
+column changes: `pulse-ep-migrate` on a 0.6.0 database applies nothing, and
+stored studies, maps, points and reports are read as they are. Several
+defaults change; they are listed under *Changed* and *Security*.
+
+### Added
+
+- Interval areas take a `method`. `triangle_mean` is the released rule (whole
+  faces, mean of the finite vertex values) and stays the default of
+  `EPMap.calculate_areas_for_intervals`, `POST /calculate_areas_for_intervals`,
+  `POST /save_report`, the MCP tool `area_of_range` and the R and MATLAB
+  clients. `piecewise_linear` integrates each band of the linearly interpolated
+  field on faces with three finite vertex values. `openep` counts faces with
+  three finite vertex values whose mean lies strictly between the bounds, as
+  `getLowVoltageArea(…, 'method', 'map')` of openep-core c808521 does. The
+  rules are in `pulse_ep.core.surface_area`.
+- The measurement-distance mask can be switched off: `distance: null` in the
+  two REST bodies, `distance=none` on `GET /get_mesh_data`, `distance=None` in
+  Python, `NULL` in R, `NaN` in MATLAB. With `distance` omitted, `openep`
+  uses the unmasked field and the other methods keep 5 mm. The area response
+  now carries `method` and `distance_threshold_mm` beside `areas`; the clients
+  refuse a reply that does not confirm what they asked for.
+- `GET /get_mesh_data` returns `scalar_unit`.
+- The CARTO `LAT` slot can be declared per map as `activation_time` or
+  `pacemap_score`: `carto_primary_kind` in the import plan, a column in the
+  review page, `--lat-quantity` on `pulse-ep-import-carto` (applies to every
+  map the command imports). Undeclared maps keep the sign heuristic.
+- CARTO meshes that declare `NumVertexColors = 0` are read as geometry, with
+  their per-vertex flags, and without a measurement field. 0.6.0 rejected them.
+  A map still needs five acquisition points to be imported.
+- `POST /api/compare` accepts `include_geometry_qc` and then returns
+  `geometry_qc`: median, 95th percentile and maximum nearest-vertex distance in
+  both directions (`pulse_ep.core.comparison.geometry_distances`).
+- Reports store their area method and the interval bounds in effect when they
+  were saved (`additional_data.method`, `area_interval_bounds`). The workbook
+  has an *Analysis settings* sheet (method, interval rule, cutoff, scalar field
+  and unit per map, whether the mask was applied) and an `Error` column.
+- MCP `fetch_waveform` and `read_waveform` return the stored per-channel
+  `units`; `unit` is set only when all selected channels share one.
+- `PULSE_EP_ALLOW_SELF_REGISTRATION` (see *Security*).
+- `docs/guides/synthetic-study-collection.md` with
+  `examples/python/verify_synthetic_collection.py`, `docs/guides/scaling-benchmark.md`
+  with `tools/benchmark_scaling.py` and `tools/benchmark_postgres_storage.py`,
+  `tools/audit_native_surfaces.py`, `examples/python/compare_interval_methods.py`
+  and `publication/mcp_evaluation/`.
+
+### Changed
+
+- The browser viewer and reports created in the browser select
+  `piecewise_linear`; 0.6.0 used `triangle_mean`. With a relative colormap the
+  viewer now sends the colour stops rescaled to the displayed range of the map
+  instead of the stops themselves, so the listed areas belong to the colours
+  shown. A report created in the browser without a chosen quantity uses each
+  map's primary field instead of `act`.
+- EnSite X: the quantity of a DIF surface field is taken from the file name
+  only — a DxL token (`LAT`, `Score`, …) or a polarity suffix. A file named
+  `Contact_Mapping_Model.xml` now imports its `Map_data` as `ensite_map_data`
+  with kind `unknown` and no unit; 0.6.0 imported it as `voltage_bipolar` in
+  mV. Maps already stored keep their fields. A bipolar/unipolar pair is merged
+  into one map only when the triangles agree as well as the vertices.
+- OpenEP export no longer writes pace-match scores into timing slots, which
+  0.6.0 introduced: `surface.act_bip(:,1)` and `mapAnnot` are NaN where only a
+  score was measured, and the scores are in `surface.signalMaps` and
+  `electric.signalProps`. `userdata.pulse_ep.surface_activation_*` is now
+  constant (`activation_time`, `identity`, `ms`). `.mat` files and JSON written
+  by 0.6.0 keep the negative encoding. The legacy `act_bip` array of a CARTO
+  map (database column, raw REST export) is still the exported `LAT` column.
+- A named CARTO `Paso` column changes sign when no value is positive and at
+  least one is negative; values outside 0–100 become missing.
+- Requests that used to compute something now fail with 400: a negative,
+  non-finite or non-numeric `distance`, an interval with `lower > upper` or a
+  NaN bound (0.6.0 returned an area of 0), a `colormap_id` that does not exist
+  in `POST /save_report`, a JSON body that is not an object.
+- Report workbooks hold unrounded values (0.6.0 rounded to four decimals) and
+  interval headers with the full bounds (`0.0–0.375 (abs)`, formerly
+  `0.0–0.4 (abs)`). Sheet and file names are sanitised.
+- `EPMap.repair_and_simplify_mesh` no longer replaces `act_bip` and
+  `scalar_fields` with copies resampled onto the display mesh; an analysis
+  after `generate_anatomical_pv_mesh()` or `extract_mesh_data()` works on the
+  source field. `plot_mesh` no longer writes its outlier clipping into the
+  stored field.
+- The synthetic EnSite fixture is `Contact_Mapping_Model-bipolar.xml`; its
+  `Polygons`, `Surface_of_origin` and `# mapping pts` headers state the counts
+  the file contains.
+
 ### Fixed
 
+- `interpolate_scalar_values(…, distance_threshold=None)` on a map with
+  measurement positions returns the unmasked field instead of raising.
+- The MCP client asked `/epmaps/get_attributes` for `map_id`; the endpoint
+  takes `map_ids` and answered 400, so `map_summary` never showed attributes.
+- The MCP waveform tools reported `"unit": "mV"` for every channel.
+- A surface that the repair step empties, such as a single open face, is shown
+  from its source triangles; `GET /get_mesh_data` failed on it.
+- A report leaves the relative columns blank for a map whose maximum is not
+  positive instead of evaluating reversed bounds.
+- The MCP guide and the tool module said that downloads pass the anonymiser.
+  They do not: `fetch_points` writes source ids and tags, `fetch_waveform`
+  the stored Parquet file with its metadata, and both replies still carry
+  `"anonymized": true`. The texts now say so.
 - `pulse-ep-migrate` adopts databases that have no `alembic_version` table
   instead of failing with "relation already exists": a database created by
   `create_all()` up to 0.5 receives the three baseline columns (`studies.vendor`,
@@ -20,6 +118,23 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `create_all()` and stamped at head; a database without a stamp is adopted as
   above; a database under Alembic gets its pending migrations applied instead of
   `create_all()`.
+
+### Security
+
+- Self-registration is off unless `PULSE_EP_ALLOW_SELF_REGISTRATION` is set to
+  `1`, `true`, `yes` or `on`. `POST /register_user` then answers 401 without a
+  token and 403 for a `user` or `readonly` token; an administrator's token
+  creates accounts as before, and so does `pulse-ep-create-user`. `/register`
+  redirects to `/login`, which no longer links to it. `pulse-ep-init` writes
+  the setting as `0`, also into an existing `.env` that lacks it. A deployment
+  that relied on open registration has to set the variable.
+- Without `PULSE_EP_JWT_SECRET_KEY`, or with one of the two published example
+  values, the server signs with a random key of its own process instead of the
+  fixed placeholder. Tokens end at a restart, and server processes that do not
+  share a configured key reject each other's tokens — the two gunicorn workers
+  of the Docker image among them. `.env.example` leaves the key empty;
+  `pulse-ep-init` replaces an example value in a kept `.env`.
+- The registration page no longer offers a role.
 
 ## [0.6.0] — 2026-09-08
 

@@ -1,13 +1,12 @@
 """Compare three low-voltage area rules on the two distributable vendor fixtures."""
 
-from contextlib import redirect_stdout
 import json
 import sys
+from contextlib import redirect_stdout
 from pathlib import Path
 
 from pulse_ep.core.importers.base import commit_plan, detect_vendor, prepare_plan
 from pulse_ep.core.importers.source import source_for
-
 
 if __name__ == "__main__":
     fixtures = Path(__file__).resolve().parents[2] / "tests" / "fixtures" / "synthetic"
@@ -30,6 +29,11 @@ if __name__ == "__main__":
                     method=method,
                 )
                 results.append(
-                    {"vendor": vendor, "method": method, "distance_mm": distance, "low_voltage_cm2": areas[0]}
+                    {
+                        "vendor": vendor,
+                        "method": method,
+                        "distance_mm": distance,
+                        "low_voltage_cm2": areas[0],
+                    }
                 )
     print(json.dumps(results, indent=2, allow_nan=False))

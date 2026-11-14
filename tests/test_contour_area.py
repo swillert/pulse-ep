@@ -150,6 +150,19 @@ def test_extreme_finite_span_and_single_precision_areas():
     assert linear_interval_areas(full, area, [(0, 2)]) == pytest.approx([expected], abs=1e-9, rel=0)
 
 
+def test_both_face_rules_accept_plain_sequences():
+    # linear_interval_areas coerced its input; openep_interval_areas indexed a list
+    # with a boolean array and raised TypeError.
+    from pulse_ep.core.surface_area import linear_interval_areas, openep_interval_areas
+
+    faces = [[0, 1, 2], [float("nan"), 1, 1], [0.5, 0.5, 0.5]]
+    areas = [100, 100, 100]
+    # Face means are 1 and 0.5: both lie inside (0, 2), neither strictly inside (0.5, 1).
+    assert openep_interval_areas(faces, areas, [(0, 2), (0.5, 1)]) == [2.0, 0.0]
+    # F(t) = t^2 / 2 on the first face gives 0.5 - 0.125; the constant face adds 1.
+    assert linear_interval_areas(faces, areas, [(0, 2), (0.5, 1)]) == pytest.approx([2.0, 1.375])
+
+
 def test_display_mesh_and_masks_preserve_source_fields_for_later_analysis():
     import pyvista as pv
     from scipy.spatial import cKDTree

@@ -509,7 +509,10 @@ class ReportModel(Base):
         """Resolve pre-method reports without rewriting their stored metadata."""
         data = self.additional_data or {}
         method = data.get("method", "triangle_mean")
-        return {"method": method, "distance": data.get("distance", None if method == "openep" else 5.0)}
+        return {
+            "method": method,
+            "distance": data.get("distance", None if method == "openep" else 5.0),
+        }
 
     def to_dict(self):
         ad = dict(self.additional_data or {})

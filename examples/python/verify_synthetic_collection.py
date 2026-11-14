@@ -1,9 +1,11 @@
-from pathlib import Path
 import json
+from pathlib import Path
+
 import numpy as np
 from scipy.io import loadmat
+
 from pulse_ep.core.database import get_db_session
-from pulse_ep.core.ingest_queue import enqueue, prepare_job, commit_job
+from pulse_ep.core.ingest_queue import commit_job, enqueue, prepare_job
 from pulse_ep.core.models import EPMapModel, StudyModel
 from pulse_ep.core.openep import write_userdata_payload
 from pulse_ep.core.openep_io import stored_userdata

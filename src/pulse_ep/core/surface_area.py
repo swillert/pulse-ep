@@ -62,6 +62,7 @@ def openep_interval_areas(face_values, areas_mm2, intervals):
     uses MATLAB mean across all three vertices and each threshold is strict.
     An excluded boundary is never assigned to a neighbouring interval.
     """
+    face_values = np.asarray(face_values, dtype=np.float64)
     complete = np.isfinite(face_values).all(axis=1)
     means = np.mean(face_values[complete], axis=1, dtype=np.float64)
     areas = np.asarray(areas_mm2, dtype=np.float64)[complete]

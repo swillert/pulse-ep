@@ -853,8 +853,7 @@ def calculate_areas_for_intervals_endpoint():
         return jsonify({"error": "Unknown area method."}), 400
     distance = data.get("distance", None if method == "openep" else 5.0)
     if distance is not None and (
-        type(distance) not in (float, int)
-        or not 0 <= distance <= float(np.finfo(float).max)
+        type(distance) not in (float, int) or not 0 <= distance <= float(np.finfo(float).max)
     ):
         return jsonify({"error": "Distance must be finite and nonnegative, or null."}), 400
 
@@ -1231,14 +1230,10 @@ def _build_report_excel(report_id):
                 }
                 for label, a_abs, a_rel in zip(interval_labels, area_values, rel_area_values):  # noqa: B905
                     row[f"{label} (abs)"] = (
-                        float(a_abs)
-                        if a_abs is not None and not np.isnan(a_abs)
-                        else None
+                        float(a_abs) if a_abs is not None and not np.isnan(a_abs) else None
                     )
                     row[f"{label} (rel)"] = (
-                        float(a_rel)
-                        if a_rel is not None and not np.isnan(a_rel)
-                        else None
+                        float(a_rel) if a_rel is not None and not np.isnan(a_rel) else None
                     )
                 for ak in attr_keys:
                     row[ak] = attr_data.get(mid, {}).get(ak)
@@ -1272,7 +1267,9 @@ def _build_report_excel(report_id):
         ws = wb.active
         # Preserve the display name in the workbook while respecting Excel's name limits.
         sheet_name = re.sub(r"[\\/*?:\[\]]", "_", report_name).strip("'")[:31]
-        ws.title = sheet_name if sheet_name and sheet_name.casefold() != "analysis settings" else "Results"
+        ws.title = (
+            sheet_name if sheet_name and sheet_name.casefold() != "analysis settings" else "Results"
+        )
         settings = wb.create_sheet("Analysis settings")
         rules = {
             "triangle_mean": "Whole faces, mean of finite vertices; lower bound included, upper excluded except the largest.",
@@ -1282,9 +1279,24 @@ def _build_report_excel(report_id):
         settings.append(("Area method", method))
         settings.append(("Interval rule", rules[method]))
         settings.append(("Distance cutoff (mm)", "Unmasked" if distance is None else distance))
-        settings.append(("Mask rule", "Exclude vertices farther than the cutoff from a projected measurement vertex. A map without measurement positions is unmasked."))
-        settings.append(("Interval areas", "cm². Absolute bounds use the map scalar unit. Relative bounds use percentages of the map maximum. Relative cells are blank without a positive finite maximum."))
-        settings.append(("Total area", "Geometric surface area in cm², including regions without scalar measurements."))
+        settings.append(
+            (
+                "Mask rule",
+                "Exclude vertices farther than the cutoff from a projected measurement vertex. A map without measurement positions is unmasked.",
+            )
+        )
+        settings.append(
+            (
+                "Interval areas",
+                "cm². Absolute bounds use the map scalar unit. Relative bounds use percentages of the map maximum. Relative cells are blank without a positive finite maximum.",
+            )
+        )
+        settings.append(
+            (
+                "Total area",
+                "Geometric surface area in cm², including regions without scalar measurements.",
+            )
+        )
         settings.append(())
         settings.append(("Map ID", "Scalar field", "Scalar unit", "Mask applied"))
         for settings_row in map_settings:

@@ -114,7 +114,10 @@ class FakeClient:
 
     def areas(self, map_id, intervals, scalar_name=None, distance=5, method="triangle_mean"):
         self.calls.append(
-            ("areas", {"map_id": map_id, "intervals": intervals, "distance": distance, "method": method})
+            (
+                "areas",
+                {"map_id": map_id, "intervals": intervals, "distance": distance, "method": method},
+            )
         )
         radius = (None if method == "openep" else 5.0) if distance == "default" else distance
         return {"areas": [12.5], "method": method, "distance_threshold_mm": radius}
