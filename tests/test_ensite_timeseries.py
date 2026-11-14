@@ -20,7 +20,7 @@ from pulse_ep.core.waveform import UNKNOWN_UNIT
 _HEAD = """Export File Version: {version}
 Export Data Element: {element}
 Exported from Software Version: 6.0.0.683129
-Export from Study: 70538697-25b4-43bd-854c-a9000da6fa96
+Export from Study: 00000000-0000-4000-8000-000000000001
 Export from Segment: Segment A
 """
 
@@ -37,8 +37,8 @@ channel,catheter name,electrode name,is visible
 0,HDG,A1,1
 
 t_dws,t_secs,t_usecs,t_ref,c0_cos,c0_cos_ds,c0_cos_ps,c0_beciMag,c0_beciMag_ds,c0_beciMag_ps,c0_contactIndex,c0_contactIndex_ds,c0_contactIndex_ps,c0_contactLevel,c0_contactLevel_ds,c0_contactLevel_ps
- 14:43:09.815,1782225789,814522,0,0.51,0,0,120.5,0,0,42,0,0,2,0,0
- 14:43:09.835,1782225789,834522,0.02,0.53,0,0,121.0,0,0,44,0,0,2,0,0
+ 00:01:00.815,946684860,814522,0,0.51,0,0,120.5,0,0,42,0,0,2,0,0
+ 00:01:00.835,946684860,834522,0.02,0.53,0,0,121.0,0,0,44,0,0,2,0,0
 """
 )
 
@@ -53,8 +53,8 @@ channel 51: Magnetic1
 channel 72: MDS
 
 t_dws,t_secs,t_usecs,t_ref,reliability,handle_0,status_0,qx_0,qy_0,qz_0,q0_0,tx_0,ty_0,tz_0,quality_0,AngleFromMidline_0,dataStatusBits_0
- 14:43:09.815,1782225789,814522,0,1,10,0,0.98778,-0.155659,0.00019,-0.00783,3.79541,119.601,12.5958,0.0824,15,0
- 14:43:09.825,1782225789,824522,0.01,1,10,0,0.98801,-0.155001,0.00021,-0.00780,3.80112,119.640,12.6001,0.0825,15,0
+ 00:01:00.815,946684860,814522,0,1,10,0,0.98778,-0.155659,0.00019,-0.00783,3.79541,119.601,12.5958,0.0824,15,0
+ 00:01:00.825,946684860,824522,0.01,1,10,0,0.98801,-0.155001,0.00021,-0.00780,3.80112,119.640,12.6001,0.0825,15,0
 """
 )
 

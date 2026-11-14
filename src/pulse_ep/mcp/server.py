@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import os
 import sys
+from typing import Literal
 
 from pulse_ep.core.config import TRUE_VALUES
 from pulse_ep.mcp.anonymize import anonymiser_from_env
@@ -112,15 +113,16 @@ def build_server(tools: Tools, anonymized: bool):
         min_value: float,
         max_value: float,
         scalar_name: str | None = None,
-        distance: float = 5.0,
+        distance: float | None | Literal["default"] = "default",
+        method: Literal["triangle_mean", "piecewise_linear", "openep"] = "triangle_mean",
     ) -> dict:
-        """Surface area of a map between two values of a quantity.
+        """Area in cm² of a scalar interval. Null distance disables the support mask.
+        The default distance is unmasked for openep and 5 mm for other methods.
 
-        The low-voltage / scar-area question. `distance` (mm) is the
-        confidence mask: vertices farther than that from a real measurement
-        are not counted.
+        piecewise_linear integrates within-face contours; openep uses strict bounds
+        on the mean of three finite vertices. triangle_mean is the legacy convention.
         """
-        return tools.area_of_range(map_id, min_value, max_value, scalar_name, distance)
+        return tools.area_of_range(map_id, min_value, max_value, scalar_name, distance, method)
 
     @mcp.tool()
     def compare_maps(

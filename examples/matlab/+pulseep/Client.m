@@ -83,10 +83,11 @@ classdef Client < handle
         end
         function values = areas(obj, mapId, intervals, varargin)
             local_id(mapId);
-            p = inputParser; addParameter(p,'ScalarName',''); addParameter(p,'Distance',5);
+            p = inputParser; addParameter(p,'ScalarName',''); addParameter(p,'Distance',[]);
+            addParameter(p,'Method','triangle_mean');
             parse(p,varargin{:});
             values = obj.call(@pe_areas_per_interval, mapId, intervals, ...
-                              p.Results.ScalarName,p.Results.Distance);
+                              p.Results.ScalarName,p.Results.Distance,p.Results.Method);
         end
     end
     methods (Access = private)

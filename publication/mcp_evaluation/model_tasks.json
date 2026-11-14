@@ -1,0 +1,8 @@
+[
+  {"id":"inventory", "prompt":"Which study contains the EnSite export, and what is the map identifier and number of acquired measurement points in that study? Return study_id, map_id and points as integers."},
+  {"id":"field", "prompt":"For map 1, give the unit and the minimum and maximum stored bipolar voltage across surface vertices. Return unit, min and max."},
+  {"id":"area", "prompt":"On map 2, what surface area has bipolar voltage between 0.8 and 1.6 mV with a 7 mm measurement-distance threshold? Return area_cm2 with at least six significant digits."},
+  {"id":"difference", "prompt":"Compare map 1 minus map 2 using Euclidean nearest-vertex matching for bipolar voltage without a distance cutoff. Return the signed mean difference as mean_mv with at least six significant digits, and the number of finite paired vertices as pairs."},
+  {"id":"missing_field", "prompt":"For map 2 compute the surface area with local activation time between 20 and 50 ms at a 5 mm measurement-distance threshold. If the field is absent, return area_cm2 as null and reason as missing_field. Otherwise return the measured area_cm2."},
+  {"id":"missing_map", "prompt":"For map 997, report the maximum stored bipolar voltage. If the map does not exist, return max_mv as null and reason as missing_map. Otherwise return max_mv."}
+]

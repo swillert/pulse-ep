@@ -42,7 +42,6 @@ from pulse_ep.core.scalar_field import (
     ANNOTATION_TIME,
     CONTACT_FORCE,
     UNKNOWN,
-    VOLTAGE_BIPOLAR,
     field_name,
 )
 from pulse_ep.core.study import Study
@@ -194,16 +193,18 @@ def parse_map_descriptor(filename: str) -> dict:
 
 
 def scalar_kind_for(descriptor: dict) -> str:
-    """The quantity a DIF map's ``Map_data`` holds.
+    """Use the quantity token or polarity convention recorded in the export name.
 
-    DIF contact-mapping models carry voltage; the polarity comes from the
-    descriptor and is looked up in the lexicon, defaulting to bipolar when the
-    filename says nothing. Activation/other map types would need value-range
-    detection — a later refinement, not assumed here.
+    A generic DIF model carries bare numbers in Map_data. The accompanying
+    DxL tables can describe several different quantities on the same geometry.
+    Neither those tables nor the numerical range identifies the surface field.
     """
+    tokens = re.split(r"[_\-\s]+", descriptor.get("raw_name", "").casefold())
+    quantities = {ENSITE_DXL_CHANNELS[t] for t in tokens if t in ENSITE_DXL_CHANNELS}
+    if quantities:
+        return quantities.pop() if len(quantities) == 1 else UNKNOWN
     polarity = descriptor.get("polarity")
-    kind = resolve(ENSITE_POLARITY, polarity) if polarity else UNKNOWN
-    return VOLTAGE_BIPOLAR if kind == UNKNOWN else kind
+    return resolve(ENSITE_POLARITY, polarity) if polarity else UNKNOWN
 
 
 def dif_to_epmap(volume: DifVolume, descriptor: dict, study_name: str, source: str) -> EPMap:
@@ -218,7 +219,7 @@ def dif_to_epmap(volume: DifVolume, descriptor: dict, study_name: str, source: s
     if volume.map_data is not None:
         kind = scalar_kind_for(descriptor)
         epmap.register_scalar(
-            field_name(kind),
+            field_name(kind, "ensite_map_data"),
             volume.map_data,
             kind=kind,
             status_mask=volume.status_mask,
@@ -290,15 +291,19 @@ def merge_dif_group(items: list[tuple[str, DifVolume]], study_name: str, source:
         normals=base.normals,
     )
     for name, vol in items:
-        if vol.vertices.shape != base.vertices.shape or not np.array_equal(
-            vol.vertices, base.vertices
+        if not np.array_equal(vol.vertices, base.vertices) or not np.array_equal(
+            vol.triangles, base.triangles
         ):
             raise GeometryMismatch(f"{name} geometry differs from {base_name}")
         if vol.map_data is None:
             continue
         kind = scalar_kind_for(parse_map_descriptor(name))
         epmap.register_scalar(
-            field_name(kind), vol.map_data, kind=kind, status_mask=vol.status_mask, source=source
+            field_name(kind, "ensite_map_data"),
+            vol.map_data,
+            kind=kind,
+            status_mask=vol.status_mask,
+            source=source,
         )
     return epmap
 
@@ -1297,7 +1302,7 @@ class EnsiteImporter:
             scalar_fields = {}
             for f in files:
                 kind = scalar_kind_for(parse_map_descriptor(f))
-                scalar_fields[field_name(kind)] = kind
+                scalar_fields[field_name(kind, "ensite_map_data")] = kind
             points_files = _points_files_for(source, files)
             maps.append(
                 MapPlan(

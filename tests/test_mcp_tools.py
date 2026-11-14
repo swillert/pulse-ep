@@ -48,11 +48,12 @@ def _window(n=2500, rate=1000.0):
     return Waveform(
         data=data,
         channels=["M1", "CS1", "CS1-CS2"],
+        units=["mV", "mV", "mV"],
         sample_rate=rate,
         signal_type="ecg",
         time=13500280 + t.astype(float),
         meta={
-            "map_name": "2-RA SR",
+            "map_name": "92-Synthetic RA test",
             "points": [
                 {
                     "point_id": "1",
@@ -84,7 +85,7 @@ class FakeClient:
         return [
             {
                 "id": 1,
-                "map_name": "2-1-ReRA Pace posterior",
+                "map_name": "2-1-Synthetic Chamber Alpha",
                 "number_of_points": 66,
                 "measurement_points": 66,
             }
@@ -111,11 +112,12 @@ class FakeClient:
     def attributes(self, map_id):
         return {"attributes": {"atrium": "RA", "operator": "Dr. Someone"}}
 
-    def areas(self, map_id, intervals, scalar_name=None, distance=5):
+    def areas(self, map_id, intervals, scalar_name=None, distance=5, method="triangle_mean"):
         self.calls.append(
-            ("areas", {"map_id": map_id, "intervals": intervals, "distance": distance})
+            ("areas", {"map_id": map_id, "intervals": intervals, "distance": distance, "method": method})
         )
-        return {"areas": [12.5]}
+        radius = (None if method == "openep" else 5.0) if distance == "default" else distance
+        return {"areas": [12.5], "method": method, "distance_threshold_mm": radius}
 
     def compare(self, map_a_id, map_b_id, scalar_name, **options):
         self.calls.append(("compare", {"a": map_a_id, "b": map_b_id, **options}))
@@ -156,9 +158,9 @@ class FakeClient:
             "representation": "raw",
             "scalar_name": scalar_name or "voltage_bipolar",
             "map": {
-                "name": "2-1-ReRA Pace posterior",
+                "name": "2-1-Synthetic Chamber Alpha",
                 "study_name": REAL,
-                "mesh_file": "/data/uksh/2-1-ReRA Pace posterior.mesh",
+                "mesh_file": "/data/uksh/2-1-Synthetic Chamber Alpha.mesh",
             },
             "study": {"id": 12, "name": REAL},
             "mesh_data": {
@@ -401,6 +403,37 @@ def test_fetch_waveform_writes_the_stored_parquet(tmp_path):
     from pulse_ep.core.waveform import waveform_from_parquet
 
     assert waveform_from_parquet(path).channels == ["M1", "CS1", "CS1-CS2"]
+
+
+def test_mcp_waveform_units_follow_the_stored_channels(tmp_path):
+    wave = Waveform(
+        data=np.array([[2.0, 60.0, 1.5]]),
+        channels=["force", "angle", "aux"],
+        units=["g", "deg"],  # the source did not specify the third channel's unit
+    )
+    tools = Tools(FakeClient(wave), Anonymiser(), download_dir=tmp_path)
+    downloaded = tools.fetch_waveform(7)
+    assert downloaded["units"] == {"force": "g", "angle": "deg", "aux": "unknown"}
+    assert downloaded["unit"] is None
+
+    selection = tools.read_waveform(7, channels=["aux", "force"])
+    assert selection["units"] == {"aux": "unknown", "force": "g"}
+    assert selection["unit"] is None
+    assert selection["stats"]["force"]["mean"] == 2.0
+    assert tools.read_waveform(7, channels=["angle"])["unit"] == "deg"
+    assert tools.read_waveform(7, channels=["aux"])["unit"] == "unknown"
+
+
+def test_json_redaction_indicator_does_not_describe_the_downloaded_file(tmp_path):
+    from pulse_ep.core.waveform import waveform_from_parquet
+
+    wave = _window()
+    wave.meta["patient_name"] = "synthetic sentinel"
+    tools = Tools(FakeClient(wave), Anonymiser(), download_dir=tmp_path)
+    result = tools.fetch_waveform(7)
+    assert result["anonymized"] is True
+    assert "synthetic sentinel" not in json.dumps(result)
+    assert waveform_from_parquet(result["path"]).meta["patient_name"] == "synthetic sentinel"
 
 
 def test_a_filename_cannot_escape_the_download_directory(tmp_path):

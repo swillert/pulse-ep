@@ -26,7 +26,7 @@ def test_signal_type_and_metadata(ensite_waveform_csv):
     w = parse_ensite_waveforms(ensite_waveform_csv, name="EP_Catheter_Bipolar_Waveforms_Filtered")
     assert w.signal_type == "egm_bipolar"
     assert w.meta["segment"] == "Stim LA"
-    assert w.meta["study_guid"] == "b180"
+    assert w.meta["study_guid"] == "synthetic-01"
     assert w.meta["filters"] == {"Highpass": "30 Hz", "Lowpass": "300 Hz", "Notch": "NT_ON"}
 
 

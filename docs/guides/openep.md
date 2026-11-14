@@ -39,6 +39,18 @@ area-weighted mean. `getLowVoltageArea` selects whole triangles whose mean
 vertex voltage is strictly between the two thresholds; it does not subdivide
 triangles at the threshold.
 
+### Reproduce the stored-map area in pulse-ep
+
+For the same triangulation, bipolar vertex values and units, `method="openep"` reproduces the whole-face selection in MATLAB `getLowVoltageArea(userdata, 'method', 'map', 'type', 'bip', 'threshold', [0 0.5])` from `openep-core` revision `c808521`. The native stored-map call applies no additional measurement-distance mask. Set `distance=None` in Python or `"distance": null` in JSON to compare the complete stored field. A numeric distance in pulse-ep applies its own vertex mask before integration. To repeat that comparison in MATLAB, supply the same masked voltage array. The mode does not re-interpolate acquired electrograms as OpenEP's separate `egm` option does.
+
+```python
+native_cm2 = epmap.calculate_areas_for_intervals(
+    [(0.0, 0.5)], scalar_name="voltage_bipolar", distance=None, method="openep"
+)[0]
+```
+
+For a new analysis that asks how much of a linearly interpolated voltage map is below threshold, select `piecewise_linear`. It clips each complete triangle at the isovalue. `triangle_mean` reproduces pulse-ep's historical use of partial faces. Report the scalar and its unit, interval boundaries, method and distance mask. The [worked example](../../examples/python/compare_interval_methods.py) runs all three on the two redistributable vendor fixtures without a database.
+
 The bundled demo runs these analyses and independently checks both areas:
 
 ```matlab
@@ -83,7 +95,7 @@ following coverage, not compatibility with every OpenEP function or release.
 | Mesh geometry, surface area, anatomy display | Verified with CARTO and EnSite X imports, including geometry-only maps |
 | Surface voltage, mean voltage, low-voltage area | Verified with `getMeanVoltage`, `getLowVoltageArea` and `drawMap` |
 | Point-based voltage interpolation | Verified with `generateInterpData(..., 'bip-map')` on an EnSite X electrical map |
-| Pace-map display and point scores | Verified with negative-score encoding; these values are not physiological activation times |
+| Pace-map display and point scores | Typed percentages in signalMaps and signalProps; score-only timing slots are missing |
 | Additional surface fields and point properties | Preserved by name in `signalMaps` and `signalProps`; REST/file parity and custom surface plotting checked in MATLAB |
 | Activation timing | Physical LAT in `pulse_ep.lat_ms`; EnSite DxL reference ticks, sampling frequency and WOI are mapped when present |
 | Conduction velocity | `pe_openep_conduction_velocity` prepares physical LAT for OpenEP's RBF calculation; use genuine LAT and nondegenerate point positions |
@@ -139,7 +151,7 @@ markers explicitly. Signals can substantially increase export size.
 | `is_vertex_at_edge` | `surface.isVertexAtRim` |
 | stored surface normals | `surface.normals` |
 | study vendor | `systemName` (`carto` or `ensitex`) |
-| `activation_time` (or negative `pacemap_score`), `voltage_bipolar` | `surface.act_bip` (columns 1, 2) |
+| `activation_time`, `voltage_bipolar` | `surface.act_bip` (columns 1, 2) |
 | `voltage_unipolar`, `impedance`, `contact_force` | `surface.uni_imp_frc` (columns 1–3) |
 | `MeasurementPoint.position` | `electric.egmX` |
 | `.source_id`, `.tags` | `electric.names`, `.tags` |
@@ -199,42 +211,17 @@ exports the validity mask separately so analysis code can apply it explicitly.
 
 ## Pace-mapping compatibility
 
-Pace maps follow CARTO's negative-score convention in OpenEP:
-
-- `surface.act_bip(:,1) = -abs(pacemap_score)`: a score of 90% becomes -90.
-- At measurement points, `mapAnnot - referenceAnnot` carries the same
-  negative score. Missing scores, including unscored reference beats, remain
-  NaN. When no reference offset was stored, the exporter uses zero solely
-  as an encoding origin and records this in the notes.
-- A real `activation_time` field takes precedence when a surface carries
-  both quantities. Explicit activation-time measurements likewise take
-  precedence at individual points.
-
-`userdata.pulse_ep.surface_activation_kind`, `.surface_activation_encoding`
-and `.surface_activation_unit` identify the surface representation.
-`.point_activation_kinds` records the kind for each point. The native
-pulse-ep data retain their declared quantities and original annotations.
-
-For a pace map, OpenEP can display the negative score using its activation
-plot. Relabel the colour bar because OpenEP otherwise calls this field LAT:
-
-```matlab
-drawMap(userdata, 'type', 'act');
-cb = findall(gcf, 'Type', 'ColorBar');
-cb.Label.String = 'Pace-match score (negative %)';
-negative_point_scores = getActivationTime(userdata, 'units', 'samples');
-```
-
-Here OpenEP's `samples` option returns the unscaled annotation difference;
-these values are percentages, not samples or milliseconds. Time-based
-functions such as conduction velocity therefore do not have their usual
-physiological meaning on a pace map. OpenEP's `generateInterpData(...,
-'lat-map')` also clips negative interpolated values to zero; use the exported
-surface score for its native pace-map display instead.
+Pace-match percentages have the quantity identifier `pacemap_score`. Select
+the positive score from `surface.signalMaps` or the point value from
+`electric.signalProps`. Use OpenEP custom-data plotting as shown above.
+The standard activation column and the corresponding point map annotation
+are missing when only a score was measured. Measured activation times keep
+their sign and units. Files exported by v0.6.0 can contain negative percentages
+in timing slots. Re-export from stored typed quantities for timing analysis.
 
 ## Read the notes
 
-`userdata.notes` records missing quantities, negative-score encoding and any
+`userdata.notes` records missing quantities and any
 reconstructed reference origins. The CLI export prints the same notes.
 The five standard surface columns leave absent quantities as NaN.
 Additional quantities such as `cfe_mean` and `fractionation` are retained

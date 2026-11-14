@@ -36,7 +36,11 @@
       </button>
     </form>
 
-    <p class="auth-footer">No account yet? <a href="/register">Register</a></p>
+    {% if allow_self_registration %}
+    <p class="auth-footer">No account yet? <a href="{{ url_for('register') }}">Register</a></p>
+    {% else %}
+    <p class="auth-footer">Contact your administrator for an account.</p>
+    {% endif %}
   </div>
 
   <script>

@@ -86,6 +86,8 @@ The toolkit, in-memory vendor readers and synthetic walkthrough run without it.
 
 ### From source
 
+For the SoftwareX revision candidate `0.6.0+softx.r1.1`, unpack the supplied source archive, change into the directory containing `pyproject.toml`, and run the virtual-environment and pip commands below. Cloning the public repository installs the public version instead.
+
 `pulse-ep` is not on PyPI yet, so this is the way to install it:
 
 ```bash
@@ -325,7 +327,7 @@ This version DOI identifies the 0.6.0 source archive. The
 [concept DOI](https://doi.org/10.5281/zenodo.20263542) groups all releases and
 resolves to the latest archived version. Machine-readable
 metadata is in [CITATION.cff](CITATION.cff); the accompanying software paper
-is in preparation for SoftwareX.
+was submitted to SoftwareX. The [synthetic collection example](docs/guides/synthetic-study-collection.md) covers initialization, reviewed import, quantitative analysis and export.
 
 ## License
 

@@ -9,7 +9,7 @@ from pulse_ep.core.waveform import FilesystemStore
 
 _WF = """Export Data Element: EP_Catheter_Bipolar_Waveforms_Filtered
 Exported from Software Version: 3.0.1
-Export from Study: b180
+Export from Study: synthetic-01
 Export from Segment: Stim LA
 Highpass: 30 Hz
 Lowpass: 300 Hz
@@ -17,9 +17,9 @@ Notch: NT_ON
 Number of waves (columns): ,7
 Number of samples (rows): ,3
 t_dws,t_secs,t_usecs,t_ref,RV(D-2)_c0,RV(D-2)_c0_ds,RV(D-2)_c0_ps,RV(2-3)_c1,RV(2-3)_c1_ds,RV(2-3)_c1_ps
- 11:40:50.960,1712835650,960324,0,0.0215,0,0,0.0940,0,0
- 11:40:50.961,1712835650,960824,0.0005,0.0351,0,0,0.0483,0,0
- 11:40:50.961,1712835650,961324,0.0010,0.0493,0,0,-0.0114,0,0
+ 00:00:00.960,946684800,960324,0,0.0215,0,0,0.0940,0,0
+ 00:00:00.961,946684800,960824,0.0005,0.0351,0,0,0.0483,0,0
+ 00:00:00.961,946684800,961324,0.0010,0.0493,0,0,-0.0114,0,0
 """
 
 _WF_NAME = "EP_Catheter_Bipolar_Waveforms_Filtered.csv"
@@ -29,7 +29,7 @@ def _plan(include: bool) -> ImportPlan:
     return ImportPlan(
         studies=[
             StudyPlan(
-                study_name="b180",
+                study_name="synthetic-01",
                 vendor="ensite",
                 waveforms=WaveformPlan(files=[_WF_NAME], include=include),
             )

@@ -192,8 +192,7 @@ pulse-ep-export-openep --map-id 12 [-o map12.mat] [--no-points]
 ```
 
 Writes one stored map as an [OpenEP](https://openep.io) `userdata` MATLAB
-file, so a map from either vendor can go through OpenEP's analyses — it parses
-CARTO and Precision itself but not EnSite X.
+file, so that stored maps from either vendor can be analysed in OpenEP.
 
 | Flag | Default | Notes |
 | ---- | ------- | ----- |

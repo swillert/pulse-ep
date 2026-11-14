@@ -128,3 +128,30 @@ function testInvalidSelectionsAndIDs(t)
     t.verifyError(@() pe.useToken(''),'pulse_ep:InvalidToken');
     t.verifyTrue(pe.isLoggedIn());
 end
+
+function testOpenEpAreaFromStoredFaceMeans(t)
+    pe = t.TestData.client;
+    id = t.TestData.cfg.ensite.map;
+    scalar = 'voltage_bipolar';
+    mesh = pe.loadMap(id, 'Include', {'mesh', 'fields'}, 'ScalarName', scalar);
+    faces = mesh.faces;
+    edge1 = mesh.vertices(faces(:,2),:) - mesh.vertices(faces(:,1),:);
+    edge2 = mesh.vertices(faces(:,3),:) - mesh.vertices(faces(:,1),:);
+    faceAreaCm2 = vecnorm(cross(edge1, edge2, 2), 2, 2) / 200;
+    faceMean = mean(mesh.scalars(faces), 2);
+    bins = [0 0.5; 0.5 5];
+    expected = zeros(size(bins, 1), 1);
+    for i = 1:size(bins, 1)
+        below = faceMean < bins(i, 2);
+        above = faceMean > bins(i, 1);
+        expected(i) = sum(faceAreaCm2(above & below));
+    end
+    actual = pe.areas(id, bins, 'ScalarName', scalar, 'Method', 'openep');
+    t.verifyEqual(actual(:), expected, 'AbsTol', 1e-9);
+    direct = pe_areas_per_interval(t.TestData.base, t.TestData.token, id, ...
+                                  bins, scalar, [], 'openep');
+    t.verifyEqual(actual(:), direct(:));
+    masked = pe.areas(id, bins, 'ScalarName', scalar, 'Method', 'openep', 'Distance', 0);
+    t.verifyLessThanOrEqual(masked(:), actual(:) + 1e-9);
+end
+

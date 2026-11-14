@@ -15,6 +15,8 @@ class ColormapWidget {
         this.clipping = true; // Initialize with default clipping option
         this.formClipping = true; // Initialize form clipping option
         this.currentDistance = 5;
+        this.areaMethod = 'piecewise_linear';
+        this.scalarRequestNumber = 0;
     }
 
     /**
@@ -26,6 +28,7 @@ class ColormapWidget {
      * quantity whenever the current one is not among them.
      */
     async loadScalarsForMap(mapId) {
+        const requestNumber = ++this.scalarRequestNumber;
         const select = document.getElementById('datatype-select');
         let payload;
         try {
@@ -39,6 +42,7 @@ class ColormapWidget {
             return;
         }
 
+        if (requestNumber !== this.scalarRequestNumber) return;
         const scalars = payload.scalars || [];
         if (select) {
             select.innerHTML = '';
@@ -87,14 +91,17 @@ class ColormapWidget {
         const formClippingCheckbox = document.getElementById('form-clipping');
         const distanceInput = document.getElementById('distance-input');
 
-        if (distanceInput) {
-            distanceInput.addEventListener('input', (e) => {
-                this.currentDistance = parseFloat(e.target.value);
-                this.emitColormapChanged(); // Re-emit the event with the new distance value
-            });
-        } else {
-            console.error('Distance input element not found');
-        }
+        const methodSelect = document.getElementById('area-method-select');
+        methodSelect.addEventListener('change', () => {
+            this.areaMethod = methodSelect.value;
+            if (this.areaMethod === 'openep') {
+                this.currentDistance = null;
+            } else if (this.currentDistance === null) {
+                this.currentDistance = 5;
+            }
+            distanceInput.value = this.currentDistance ?? '';
+            this.emitColormapChanged();
+        });
 
         if (!colormapSelect || !datatypeSelect || !colormapCanvas || !addColormapButton || !editColormapButton || !saveColormapButton || !deleteColormapButton || !cancelColormapButton || !colormapForm || !colorList || !addColorButton || !useGradientButton || !isRelativeButton || !clippingButton || !formClippingCheckbox) {
             console.error('One or more elements are missing');
@@ -109,9 +116,10 @@ class ColormapWidget {
             this.emitColormapChanged();
         });
 
-        distanceInput.addEventListener('input', (e) => {
-            this.currentDistance = parseFloat(e.target.value);
-            this.emitColormapChanged(); // Re-emit the event with the new distance value
+        distanceInput.addEventListener('change', () => {
+            if (!distanceInput.validity.valid) return;
+            this.currentDistance = distanceInput.value === '' ? null : distanceInput.valueAsNumber;
+            this.emitColormapChanged();
         });
 
         datatypeSelect.addEventListener('change', (e) => {
@@ -487,7 +495,7 @@ class ColormapWidget {
     }
 
     emitColormapChanged() {
-        this.eventEmitter.emit('colormapChanged', this.currentColormap, this.isRelative, this.clipping, this.currentDatatype, this.currentDistance, this.useGradient);
+        this.eventEmitter.emit('colormapChanged', this.currentColormap, this.isRelative, this.clipping, this.currentDatatype, this.currentDistance, this.useGradient, this.areaMethod);
     }
 }
 

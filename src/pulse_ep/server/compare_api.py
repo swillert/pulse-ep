@@ -12,7 +12,7 @@ import numpy as np
 from flask import Blueprint, jsonify, request
 from flask_jwt_extended import jwt_required
 
-from pulse_ep.core.comparison import compare_maps
+from pulse_ep.core.comparison import compare_maps, geometry_distances
 from pulse_ep.core.database import get_db_session
 from pulse_ep.core.models import EPMapModel
 
@@ -41,9 +41,11 @@ def compare():
         if map_a is None or map_b is None:
             return jsonify({"msg": "map not found"}), 404
         try:
+            a, b = map_a.to_epmap(), map_b.to_epmap()
+            geometry = geometry_distances(a, b) if data.get("include_geometry_qc", False) else None
             result = compare_maps(
-                map_a.to_epmap(),
-                map_b.to_epmap(),
+                a,
+                b,
                 scalar_name,
                 metric,
                 max_distance,
@@ -58,6 +60,8 @@ def compare():
         "n_masked": result.n_masked,
         "stats": result.stats(),
     }
+    if geometry is not None:
+        body["geometry_qc"] = geometry
     if include_delta:
         # NaN is not valid JSON — masked / missing correspondences become null
         body["delta"] = [None if not np.isfinite(x) else float(x) for x in result.delta]

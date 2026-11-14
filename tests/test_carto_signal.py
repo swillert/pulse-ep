@@ -23,12 +23,12 @@ from pulse_ep.core.importers.source import DirSource
 from pulse_ep.core.models import ingest_waveforms
 from pulse_ep.core.waveform import FilesystemStore
 
-MAP = "1-LA Sinus"
-START = 13140188
+MAP = "91-Synthetic LA sinus"
+START = 100_000  # Synthetic acquisition clock, in milliseconds.
 
 _CHANNELS = ["M1(1)", "M2(2)", "CS1(11)", "CS2(12)", "CS1-CS2(101)", "MCC_Abl_BiPolar_1(190)"]
 
-_POINT_XML = f"""<Point ID="1000" Date="04/12/24" Time="10:39:32">
+_POINT_XML = f"""<Point ID="1000" Date="01/01/00" Time="00:00:00">
     <Annotations StartTime="{START}" Reference_Annotation="2000" Map_Annotation="1926" />
     <WOI From="-170" To="146" />
     <Voltages Unipolar="1.601" Bipolar="0.605" />

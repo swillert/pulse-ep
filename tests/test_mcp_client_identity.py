@@ -66,3 +66,15 @@ def test_an_ordinary_403_is_still_an_ordinary_error():
         client.get_json("/epmaps/set_attributes")
     assert not isinstance(raised.value, MCPDisabled)
     assert "admin only" in str(raised.value)
+
+
+def test_map_attributes_follow_the_batch_endpoint_contract(monkeypatch):
+    client = _client()
+
+    def batch(path, body):
+        assert path == "/epmaps/get_attributes"
+        assert body == {"map_ids": [12]}
+        return {"attributes": {"12": {"chamber": "LA"}}}
+
+    monkeypatch.setattr(client, "post_json", batch)
+    assert client.attributes(12) == {"attributes": {"chamber": "LA"}}

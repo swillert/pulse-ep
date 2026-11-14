@@ -7,6 +7,7 @@ from scipy.spatial import cKDTree
 from pulse_ep.core import interpolation
 from pulse_ep.core import plot_proc as plot_proc
 from pulse_ep.core.scalar_field import ScalarField
+from pulse_ep.core.surface_area import AREA_METHODS, linear_interval_areas, openep_interval_areas
 
 
 class EPMap:
@@ -46,6 +47,7 @@ class EPMap:
         self.uni_imp_frc: np.ndarray | None = uni_imp_frc
         self.xyz: np.ndarray | None = xyz
         self.pv_mesh: pv.PolyData | None = pv_mesh
+        self._display_source_indices: np.ndarray | None = None
         # Vendor-neutral named per-vertex scalar fields, each carrying its
         # declared ``kind`` (see :class:`ScalarField`). Both importers
         # register conditioned fields here, named by the quantity they hold.
@@ -142,6 +144,7 @@ class EPMap:
     def generate_anatomical_pv_mesh(self, simplify: bool = True) -> pv.PolyData:
         faces = np.pad(self.triangles, ((0, 0), (1, 0)), "constant", constant_values=3)
         self.pv_mesh = pv.PolyData(self.vertices, faces)  # Store pv_mesh in the instance variable
+        self._display_source_indices = None
         if simplify:
             self.repair_and_simplify_mesh()
         return self.pv_mesh
@@ -270,6 +273,9 @@ class EPMap:
         self.pv_mesh.point_data[scalar_name] = scalar_values
 
         # Normalize the scalar values in the range [0, 1]
+        if not np.isfinite(scalar_values).any():
+            self.pv_mesh.point_data[f"{scalar_name}-norm"] = scalar_values.copy()
+            return
         min_value = np.nanmin(scalar_values)
         max_value = np.nanmax(scalar_values)
         if max_value - min_value != 0:
@@ -344,13 +350,11 @@ class EPMap:
         # positions at all — an EnSite X mesh carrying only per-vertex fields —
         # has nothing to mask against, so its values pass through unmasked
         # rather than the whole map failing to render.
-        if self.measurement_positions() is None:
-            # Generating the mesh simplifies it and resamples the registered
-            # fields onto the new vertices, so a scalar array fetched before
-            # that no longer matches. Re-resolve it rather than trusting the
-            # caller's ordering.
-            if len(scalar) != self.pv_mesh.n_points and scalar_name in self.scalar_fields:
-                scalar = self.scalar_fields[scalar_name].values
+        # Display vertices may be fewer or differently ordered. Resolve them
+        # from the current source field on every call, including after a mask.
+        if self._display_source_indices is not None and len(scalar) == len(self.vertices):
+            scalar = scalar[self._display_source_indices]
+        if distance_threshold is None or self.measurement_positions() is None:
             self.set_scalars(scalar_name, scalar)
             return self.pv_mesh, scalar
 
@@ -371,7 +375,7 @@ class EPMap:
         interpolated_scalars[mask] = scalar[mask]
 
         # Set scalar values for the mesh points
-        self.pv_mesh.point_data[scalar_name] = interpolated_scalars
+        self.set_scalars(scalar_name, interpolated_scalars)
 
         # Return the mesh with interpolated scalars
         return self.pv_mesh, interpolated_scalars
@@ -451,56 +455,31 @@ class EPMap:
                 "Mesh data not loaded. Please load the mesh before running this method."
             )
 
-        # Step 1: Repair the mesh using pymeshfix
-        print("Repairing mesh...")
-        vertices = self.pv_mesh.points
-        faces = self.pv_mesh.faces.reshape((-1, 4))[:, 1:]
-        meshfix = pymeshfix.MeshFix(vertices, faces)
-        meshfix.repair()  # This repairs non-manifold edges, fills holes, etc.
-        repaired_vertices, repaired_faces = meshfix.points, meshfix.faces
+        # Each display mesh is derived from the source triangulation. MeshFix
+        # may remove isolated open surfaces, including a valid single face.
+        original = self.pv_mesh
+        faces = original.faces.reshape((-1, 4))[:, 1:]
+        display = original
+        if len(faces) > 1:
+            meshfix = pymeshfix.MeshFix(original.points, faces)
+            meshfix.repair()
+            if meshfix.points.size and meshfix.faces.size:
+                repaired = pv.PolyData.from_regular_faces(meshfix.points, meshfix.faces)
+                reduced = repaired.decimate_pro(target_reduction_ratio)
+                if reduced.n_cells and reduced.n_points:
+                    display = reduced
 
-        # Step 2: Simplify the mesh
-        print(f"Simplifying mesh with target reduction ratio: {target_reduction_ratio}")
-        repaired_pv_mesh = pv.PolyData(
-            repaired_vertices, np.hstack([np.full((repaired_faces.shape[0], 1), 3), repaired_faces])
-        )
-        simplified_mesh = repaired_pv_mesh.decimate_pro(target_reduction_ratio)
-
-        # Step 3: Interpolate scalar data back onto the simplified mesh
-        print("Interpolating scalar data onto simplified mesh...")
-        original_points = self.pv_mesh.points  # Original mesh vertices
-        simplified_points = simplified_mesh.points  # Simplified mesh vertices
-
-        # Create KDTree from original points for nearest neighbor search
-        kdtree_original = cKDTree(original_points)
-
-        # Query the KDTree to find the closest points on the original mesh
-        _, nearest_indices = kdtree_original.query(simplified_points)
-
-        # Step 4: Re-map every per-vertex scalar via nearest neighbour so the
-        # simplified mesh keeps its data. Handles the legacy CARTO ``act_bip``
-        # layout and any vendor-neutral registered fields alike.
+        if display is original and self._display_source_indices is None:
+            nearest = np.arange(original.n_points)
+        else:
+            _, nearest = cKDTree(self.vertices).query(display.points)
+        self._display_source_indices = nearest
         if self.act_bip is not None:
-            simplified_scalars_0 = self.act_bip[:, 0][nearest_indices]
-            simplified_scalars_1 = self.act_bip[:, 1][nearest_indices]
-            simplified_mesh.point_data["act_bip_0"] = simplified_scalars_0
-            simplified_mesh.point_data["act_bip_1"] = simplified_scalars_1
-            self.act_bip = np.column_stack([simplified_scalars_0, simplified_scalars_1])
-
-        if self.scalar_fields:
-            remapped: dict[str, ScalarField] = {}
-            for name, field in self.scalar_fields.items():
-                mask = field.status_mask[nearest_indices] if field.status_mask is not None else None
-                remapped[name] = ScalarField(
-                    field.values[nearest_indices], field.kind, field.unit, mask, field.source
-                )
-                simplified_mesh.point_data[name] = remapped[name].values
-            self.scalar_fields = remapped
-
-        # Replace the original mesh with the simplified one
-        self.pv_mesh = simplified_mesh
-
-        print("Mesh repair and simplification completed.")
+            display.point_data["act_bip_0"] = self.act_bip[nearest, 0]
+            display.point_data["act_bip_1"] = self.act_bip[nearest, 1]
+        for name, field in self.scalar_fields.items():
+            display.point_data[name] = field.values[nearest]
+        self.pv_mesh = display
 
     def get_average_face_scalars(
         self, scalar_name: str | None = None, pv_mesh: pv.core.pointset.PolyData | None = None
@@ -625,7 +604,7 @@ class EPMap:
 
         # Resolve the requested scalar (defaults to the map's primary
         # quantity — see ``primary_scalar``).
-        scalar_data = self.get_scalar(scalar_name)
+        scalar_data = self.get_scalar(scalar_name).astype(float, copy=True)
 
         # Calculate the 98th percentile value
         # threshold = np.nanpercentile(scalar_data, 98)
@@ -651,9 +630,6 @@ class EPMap:
             if max_value != 0:
                 scalar_data = (scalar_data / max_value) * 100
                 max_value = np.nanmax(scalar_data)
-
-        # Set both the original and normalized scalar values
-        self.set_scalars(scalar_name, scalar_data)
 
         # Interpolate data
         pv_mesh, scalar_data = self.interpolate_scalar_values(
@@ -834,19 +810,38 @@ class EPMap:
             self.pv_mesh.cell_data["Area"] = areas["Area"]
 
     def calculate_areas_for_intervals(
-        self, intervals: list, scalar_name: str | None = None, distance: float | None = None
+        self,
+        intervals: list,
+        scalar_name: str | None = None,
+        distance: float | None = None,
+        *,
+        method: str = "triangle_mean",
     ) -> list:
         """
         Prepare the mesh and calculate the areas for a given list of intervals.
 
         :param intervals: List of (min_value, max_value) tuples defining the intervals.
         :param scalar_name: Scalar attribute name; defaults to the map's primary scalar.
-        :param distance: Optional maximum distance to set color values.
+        :param distance: Maximum Euclidean distance (mm) from a surface vertex to the
+            nearest projected measurement vertex. None disables this mask.
+        :param method: triangle_mean assigns whole faces by their finite vertex mean.
+            piecewise_linear integrates scalar bands on faces with three finite values.
+            openep assigns complete faces whose three finite vertex values have a mean
+            strictly between each pair of bounds (openep-core c808521, map method).
+            The distance mask, if requested, is applied before any of these rules.
         :return: List of areas corresponding to each interval.
         """
         scalar_name = scalar_name or self.primary_scalar()
         if scalar_name is None:
             raise ValueError("This map has no scalar fields for interval area analysis.")
+
+        if distance is not None and (np.isnan(distance) or distance < 0):
+            raise ValueError("The measurement-distance threshold must be a nonnegative number.")
+        if method not in AREA_METHODS:
+            raise ValueError("Area method must be triangle_mean, piecewise_linear or openep.")
+        for lower, upper in intervals:
+            if np.isnan(lower) or np.isnan(upper) or lower > upper:
+                raise ValueError("Each interval needs ordered numeric lower and upper bounds.")
 
         # Generate anatomical_pv_mesh and interpolate scalar values
         pv_mesh = self.generate_anatomical_pv_mesh(simplify=False)
@@ -861,6 +856,14 @@ class EPMap:
         pv_mesh, scalar_data = self.interpolate_scalar_values(
             scalar_data, scalar_name=scalar_name, distance_threshold=distance
         )
+
+        if method in ("piecewise_linear", "openep"):
+            self.precompute_areas()
+            face_values = scalar_data[self.triangles]
+            face_areas = self.pv_mesh.cell_data["Area"]
+            if method == "openep":
+                return openep_interval_areas(face_values, face_areas, intervals)
+            return linear_interval_areas(face_values, face_areas, intervals)
 
         # Adjacent bins share no boundary values; include the final upper edge.
         final_upper = max((hi for _, hi in intervals), default=None)

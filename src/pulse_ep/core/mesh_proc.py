@@ -39,7 +39,7 @@ def _section_body(data, section_name):
         stripped = data[i].strip()
         if stripped.startswith(";"):
             names = stripped.lstrip("; ").split()
-        elif "=" in stripped:
+        elif stripped.startswith("[") or "=" in stripped:
             break
         i += 1
     return names, i
@@ -80,7 +80,7 @@ class CartoMesh:
     vertices: np.ndarray
     triangle_areas: np.ndarray
     is_vertex_at_edge: np.ndarray
-    act_bip: np.ndarray
+    act_bip: np.ndarray | None
     normals: np.ndarray
     uni_imp_frc: np.ndarray | None
     #: per-vertex scalar columns of ``[VerticesColorsSection]``, by name
@@ -126,13 +126,12 @@ def parse_carto_mesh(filename) -> CartoMesh:
 
     _, vertices_index = _section_body(data, "[VerticesSection]")
     _, triangles_index = _section_body(data, "[TrianglesSection]")
-    color_names, vertex_colors_index = _section_body(data, "[VerticesColorsSection]")
 
     # Vertices — stop at first non-'=' line (section boundary), then batch-parse
     v_lines = _section_lines(data, vertices_index)
     if not v_lines:
         raise ValueError("No vertices found.")
-    vertices = np.loadtxt(io.StringIO("\n".join(v_lines)), usecols=(0, 1, 2))
+    vertices = np.loadtxt(io.StringIO("\n".join(v_lines)), usecols=(0, 1, 2), ndmin=2)
     print(f"Vertices found: {len(vertices)}")
 
     # Triangles — stop at first non-'=' line, filter active triangles (column 6 >= 0)
@@ -140,19 +139,35 @@ def parse_carto_mesh(filename) -> CartoMesh:
     if not t_lines:
         raise ValueError("No triangles found.")
     # Load columns 0,1,2 (vertex indices) and column 6 (active flag)
-    tri_cols = np.loadtxt(io.StringIO("\n".join(t_lines)), usecols=(0, 1, 2, 6), dtype=int)
+    tri_cols = np.loadtxt(io.StringIO("\n".join(t_lines)), usecols=(0, 1, 2, 6), dtype=int, ndmin=2)
     active_mask = tri_cols[:, 3] >= 0
     triangles = tri_cols[active_mask, :3]
     if len(triangles) == 0:
         raise ValueError("No active triangles found.")
     print(f"Faces found: {len(triangles)}")
 
-    # Vertex colors — stop at first non-'=' line, replace sentinel -10000 with NaN
-    c_lines = _section_lines(data, vertex_colors_index)
-    if not c_lines:
-        raise ValueError("No vertex colors found.")
-    vertex_colors = np.loadtxt(io.StringIO("\n".join(c_lines)))
-    vertex_colors[vertex_colors == -10000] = np.nan
+    # Geometry-only exports explicitly declare zero colours and omit their section.
+    # If the header promises electrical data, a missing section must still fail.
+    declared_colors = next(
+        (
+            int(line.partition("=")[2])
+            for line in data[:vertices_index]
+            if line.partition("=")[0].strip().casefold() == "numvertexcolors"
+        ),
+        None,
+    )
+    if declared_colors == 0:
+        color_names = []
+        vertex_colors = np.empty((len(vertices), 0))
+    else:
+        color_names, vertex_colors_index = _section_body(data, "[VerticesColorsSection]")
+        c_lines = _section_lines(data, vertex_colors_index)
+        if not c_lines:
+            raise ValueError("No vertex colors found.")
+        vertex_colors = np.loadtxt(io.StringIO("\n".join(c_lines)), ndmin=2)
+        if len(vertex_colors) != len(vertices):
+            raise ValueError("Vertex color row count differs from vertex count.")
+        vertex_colors[vertex_colors == -10000] = np.nan
     print(f"Colors found: {len(vertex_colors)} x {vertex_colors.shape[1]} ({color_names})")
 
     # Per-vertex flags (EML / extEML / SCAR). Optional: older exports and
@@ -170,6 +185,9 @@ def parse_carto_mesh(filename) -> CartoMesh:
 
     # Cleanup: drop vertices not referenced by any active triangle
     referenced_vertices = np.unique(triangles)  # already sorted
+
+    if referenced_vertices[0] < 0 or referenced_vertices[-1] >= len(vertices):
+        raise ValueError("Active triangle references a vertex outside the mesh.")
 
     filtered_vertices = vertices[referenced_vertices]
     filtered_vertex_colors = vertex_colors[referenced_vertices]

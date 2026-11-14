@@ -15,7 +15,7 @@ pytest.importorskip(
 
 @pytest.fixture
 def client(monkeypatch):
-    monkeypatch.setenv("PULSE_EP_JWT_SECRET_KEY", "test-only")
+    monkeypatch.setenv("PULSE_EP_JWT_SECRET_KEY", "local-test-key-for-signature-verification")
     from pulse_ep.server import app as app_module
 
     app_module.app.config.update(TESTING=True)
@@ -23,9 +23,9 @@ def client(monkeypatch):
 
 
 def _settings(enabled: bool):
-    from types import SimpleNamespace
+    from pulse_ep.core.config import Settings
 
-    return SimpleNamespace(mcp_enabled=enabled)
+    return Settings(_env_file=None, mcp_enabled=enabled)
 
 
 def test_an_mcp_request_is_refused_where_the_deployment_says_no(client, monkeypatch):

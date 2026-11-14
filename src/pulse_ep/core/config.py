@@ -53,6 +53,11 @@ def _env_file_path() -> str:
 #: model, and that must be the direction that sends nothing.
 TRUE_VALUES = frozenset({"1", "true", "yes", "on"})
 
+# Publicly distributed examples must never be used to sign access tokens.
+JWT_KEY_PLACEHOLDERS = frozenset(
+    {"", "pulse-ep-dev-insecure-jwt-secret-CHANGE-ME", "replace-me-with-a-random-48-byte-token"}
+)
+
 
 class Settings(BaseSettings):
     """Validated application settings for pulse-ep.
@@ -90,12 +95,16 @@ class Settings(BaseSettings):
     debug: bool = Field(default=False, description="Enable Flask debug mode (development only).")
 
     # --- Security -------------------------------------------------------
+    allow_self_registration: bool = Field(
+        default=False,
+        description="Allow standard-account self-registration. Disable to require administrator provisioning.",
+    )
     jwt_secret_key: SecretStr | None = Field(
         default=None,
         description=(
             "Symmetric key used to sign JWT access tokens. Required for "
-            "production; if absent the server falls back to a clearly "
-            "insecure dev placeholder and logs a warning."
+            "multi-worker deployments; if absent the process uses a temporary "
+            "random development key and emits a warning."
         ),
     )
     bcrypt_log_rounds: int = Field(
@@ -156,7 +165,7 @@ class Settings(BaseSettings):
             return [origin.strip() for origin in v.split(",") if origin.strip()]
         return v
 
-    @field_validator("debug", "mcp_enabled", mode="before")
+    @field_validator("debug", "mcp_enabled", "allow_self_registration", mode="before")
     @classmethod
     def _coerce_bool(cls, v: object) -> object:
         if isinstance(v, str):

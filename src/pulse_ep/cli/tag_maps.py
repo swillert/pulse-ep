@@ -5,7 +5,7 @@ Detection layers (in order of priority):
   1. Name-based  — atrium (LA/RA), region, map type
   2. Data-based  — pacemapping detection (ACT sign-flipped values in [0, 100])
   3. Coordinate-based — for Vera sub-regions: compute offset Δ from the study's
-                        "Vera alles" centroid; thresholds derived from real data.
+                        "reference map" centroid; thresholds derived from real data.
 
 Usage
 -----
@@ -215,7 +215,7 @@ _ANT_Z_THRESH = +5.0  # ΔZ > +5 → superior (characteristic of anterior)
 
 def coord_detect_part(map_xyz, reference_centroid) -> str | None:
     """
-    Classify a Vera sub-region map based on its offset from the 'Vera alles'
+    Classify a Vera sub-region map based on its offset from the 'reference map'
     centroid.  Returns a region label or None if classification is uncertain.
 
     Δ = centroid(map_xyz) - reference_centroid
@@ -339,7 +339,7 @@ def main(argv: list[str] | None = None):
             maps = [m for m in maps if args.study.lower() in m.study_name.lower()]
         print(f"Processing {len(maps)} maps\n")
 
-        # Pre-compute per-study "Vera alles" reference centroids
+        # Pre-compute per-study "reference map" reference centroids
         vera_refs: dict[str, np.ndarray | None] = {}
         for m in maps:
             if re.search(r"\bVERA\b.*\bALLES\b|\bVERA\s+ALLES\b", m.map_name.upper()):

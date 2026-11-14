@@ -97,12 +97,17 @@
       <div class="sub">${esc(sp.vendor || '')} · ${esc((sp.provenance || {}).software_version || '')}</div>
 
       <div class="section"><h3>Maps (${maps.length})</h3>
-        <table><thead><tr><th>Import</th><th>Name</th><th>Part</th><th>Verts</th><th>Fields</th><th>Points</th></tr></thead>
+        <table><thead><tr><th>Import</th><th>Name</th><th>Part</th><th>Verts</th><th>Fields</th>${sp.vendor === 'carto' ? '<th>LAT quantity</th>' : ''}<th>Points</th></tr></thead>
         <tbody>${maps.map((m, i) => `
           <tr>
             <td><input type="checkbox" data-map="${i}" data-k="include" ${m.include ? 'checked' : ''}></td>
             <td>${esc(m.map_name)}</td><td>${esc(m.part || '')}</td>
             <td>${m.n_vertices ?? ''}</td><td>${esc((Object.keys(m.scalar_fields || {})).join(', '))}</td>
+            ${sp.vendor === 'carto' ? `<td><select data-quantity-for="${i}" aria-label="CARTO LAT quantity">
+              <option value="">Infer from sign (ambiguous)</option>
+              <option value="activation_time" ${m.carto_primary_kind === 'activation_time' ? 'selected' : ''}>Activation time (ms)</option>
+              <option value="pacemap_score" ${m.carto_primary_kind === 'pacemap_score' ? 'selected' : ''}>Pace-match score (%)</option>
+            </select></td>` : ''}
             <td><input type="checkbox" data-map="${i}" data-k="include_points" ${m.include_points ? 'checked' : ''}
                  ${(m.points_files || []).length ? '' : 'disabled'}></td>
           </tr>`).join('')}</tbody></table>
@@ -127,6 +132,8 @@
     // bind edits back into the plan object
     detailEl.querySelectorAll('input[data-map]').forEach((el) =>
       el.addEventListener('change', () => { maps[+el.dataset.map][el.dataset.k] = el.checked; }));
+    detailEl.querySelectorAll('select[data-quantity-for]').forEach((el) =>
+      el.addEventListener('change', () => { maps[+el.dataset.quantityFor].carto_primary_kind = el.value || null; }));
     const bind = (id, set) => { const e = document.getElementById(id); if (e) e.addEventListener('change', () => set(e.checked)); };
     bind('wfInc', (v) => { wf.include = v; });
     bind('ppInc', (v) => { sp.include_placed_points = v; });

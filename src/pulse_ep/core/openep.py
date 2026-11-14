@@ -84,7 +84,7 @@ def _column(epmap: EPMap, kind: str, n: int) -> tuple[np.ndarray, str | None]:
 
 
 def _surface_activation_kind(epmap: EPMap) -> str:
-    """Use real LAT where present; otherwise encode a pace map in that slot."""
+    """Determine which source quantity the raw point annotations represent."""
     kinds = {f.kind for f in epmap.scalar_fields.values()}
     if ACTIVATION_TIME not in kinds and PACEMAP_SCORE in kinds:
         return PACEMAP_SCORE
@@ -101,33 +101,20 @@ def _point_activation_kind(point, surface_kind: str) -> str:
 
 
 def surface_arrays(epmap: EPMap) -> tuple[dict[str, np.ndarray], list[str]]:
-    """Surface slots, retaining CARTO's negative-score pace-mapping convention.
-
-    A pace score of 90% becomes -90 in ``act_bip(:,1)``. A declared LAT field
-    takes precedence on mixed maps; it keeps its sign and is converted to ms. The notes
-    and ``userdata.pulse_ep`` distinguish score encoding from activation time.
-    """
+    """Populate positional slots only with the physiological quantities OpenEP expects."""
     n = 0 if epmap.vertices is None else len(epmap.vertices)
     arrays: dict[str, np.ndarray] = {}
     notes: list[str] = []
-    activation_kind = _surface_activation_kind(epmap)
     mapped_kinds = set()
     for slot, kinds in SURFACE_SLOTS.items():
         columns = []
         for kind in kinds:
-            source_kind = activation_kind if kind == ACTIVATION_TIME else kind
-            mapped_kinds.add(source_kind)
-            values, problem = _column(epmap, source_kind, n)
-            if source_kind == PACEMAP_SCORE:
-                values = -np.abs(values)
-                notes.append(
-                    "act_bip(:,1): pacemap_score encoded as negative score (%), "
-                    "not activation time (ms)"
-                )
+            mapped_kinds.add(kind)
+            values, problem = _column(epmap, kind, n)
             if problem:
                 notes.append(f"{slot}: {problem}")
             elif not np.isfinite(values).any():
-                notes.append(f"{slot}: no {source_kind} on this map")
+                notes.append(f"{slot}: no {kind} on this map")
             columns.append(values)
         arrays[slot] = np.column_stack(columns) if columns else np.empty((n, 0))
 
@@ -226,9 +213,8 @@ def electric_arrays(epmap: EPMap) -> tuple[dict, list[str]]:
     """``userdata.electric`` for a map's measurement points.
 
     Positions, the operator's tags, the vendor point ids, bipolar and unipolar
-    voltages, and available annotation components. Pace-mapping annotations
-    encode the negative score in ``mapAnnot - referenceAnnot``, matching the
-    surface convention. Missing scores remain NaN.
+    voltages, and available annotation components. Pace scores are retained in ``signalProps``.
+    Their measurement points have no derived map activation annotation.
 
     ``egmSurfX`` and ``barDirection`` are the point projected onto the surface
     and the normal there; both are computed rather than stored, so they are
@@ -276,33 +262,16 @@ def electric_arrays(epmap: EPMap) -> tuple[dict, list[str]]:
         [[_annotation(p, ("woi_from",)), _annotation(p, ("woi_to",))] for p in points]
     ).reshape(n, 2)
 
-    # Reconstruct the annotation difference from the declared score, not
-    # from overloaded raw annotations (which may contain an unscored beat).
-    # Preserve the reference offset when present. A score with no reference
-    # uses zero as an encoding origin, not as an acquired timing landmark.
+    # Never let OpenEP's timing functions interpret a percentage as LAT.
+    # Preserve the recorded reference and the separately typed score.
     surface_kind = _surface_activation_kind(epmap)
-    encoded = 0
-    zero_references = 0
-    for i, point in enumerate(points):
-        if _point_activation_kind(point, surface_kind) != PACEMAP_SCORE:
-            continue
-        score = _measure(point, PACEMAP_SCORE)
-        ref = electric["annotations"]["referenceAnnot"][i]
-        if np.isfinite(score) and not np.isfinite(ref):
-            ref = 0.0
-            electric["annotations"]["referenceAnnot"][i] = ref
-            zero_references += 1
-        electric["annotations"]["mapAnnot"][i] = ref - abs(score)
-        encoded += 1
-    if encoded:
+    score_points = [
+        _point_activation_kind(point, surface_kind) == PACEMAP_SCORE for point in points
+    ]
+    electric["annotations"]["mapAnnot"][np.asarray(score_points, dtype=bool)] = np.nan
+    if any(score_points):
         notes.append(
-            f"electric.annotations: {encoded} pace-mapping points use "
-            "mapAnnot - referenceAnnot = negative score (%); missing scores stay NaN"
-        )
-    if zero_references:
-        notes.append(
-            f"electric.annotations: {zero_references} pace-mapping points use a zero "
-            "reference solely to encode the score; no acquired reference was available"
+            "electric: pace-match scores are in signalProps; map timing is missing for these points"
         )
 
     if epmap.vertices is not None and n:
@@ -473,10 +442,8 @@ def to_userdata(
     Triangle indices are **1-based** here. pulse-ep counts vertices from zero,
     MATLAB from one, and this is the boundary between them.
 
-    ``userdata.notes`` records missing quantities and the negative-score
-    pace-mapping convention. ``userdata.pulse_ep`` records the source kinds
-    and encoding, because OpenEP's positional activation slot carries either
-    activation times or negative pace scores.
+    Named pace-match percentages are carried in signalMaps and signalProps.
+    The standard activation slot and annotation difference are reserved for timing.
     """
     vertices = np.empty((0, 3)) if epmap.vertices is None else np.asarray(epmap.vertices, float)
     triangles = (
@@ -518,6 +485,9 @@ def to_userdata(
         annotation = point.annotations or {}
         if annotation.get("annotation_unit") != "ms":
             continue
+        if _point_activation_kind(point, _surface_activation_kind(epmap)) == PACEMAP_SCORE:
+            electric["annotations"]["woi"][i] *= rate / 1000
+            continue
         ref = signal_metadata.get("reference_samples", np.full(len(points), np.nan))[i]
         if not np.isfinite(ref):
             ref = 0.0
@@ -525,8 +495,6 @@ def to_userdata(
         electric["annotations"]["referenceAnnot"][i] = ref
         electric["annotations"]["mapAnnot"][i] = ref + lat_ms[i] * rate / 1000
         electric["annotations"]["woi"][i] *= rate / 1000
-        if _point_activation_kind(point, _surface_activation_kind(epmap)) == PACEMAP_SCORE:
-            electric["annotations"]["mapAnnot"][i] = ref - abs(_measure(point, PACEMAP_SCORE))
     if reconstructed:
         electric_notes.append(
             f"annotations: {reconstructed} points use a zero origin to encode LAT; no waveform-aligned reference sample available"
@@ -547,11 +515,9 @@ def to_userdata(
     return {
         "systemName": {"ensite": "ensitex"}.get(system_name, system_name or ""),
         "pulse_ep": {
-            "surface_activation_kind": activation_kind,
-            "surface_activation_encoding": (
-                "negative_score" if activation_kind == PACEMAP_SCORE else "identity"
-            ),
-            "surface_activation_unit": "%" if activation_kind == PACEMAP_SCORE else "ms",
+            "surface_activation_kind": ACTIVATION_TIME,
+            "surface_activation_encoding": "identity",
+            "surface_activation_unit": "ms",
             "point_activation_kinds": [
                 _point_activation_kind(point, activation_kind)
                 for point in (epmap.measurement_points or [])

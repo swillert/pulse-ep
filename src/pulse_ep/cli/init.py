@@ -5,7 +5,7 @@ The quickstart is fifteen commands, and the ones that are easy to forget are
 the ones whose absence looks like a different bug: without
 ``pulse-ep-populate-colormaps`` the viewer shows no colours and the
 troubleshooting page has an entry for it; without a real
-``PULSE_EP_JWT_SECRET_KEY`` the server runs on a loudly-warned placeholder;
+``PULSE_EP_JWT_SECRET_KEY`` the server uses a process-local signing key;
 a waveform store that differs between import and server silently serves 404s.
 
 So this asks what it cannot work out, writes ``.env``, and runs the rest.
@@ -88,12 +88,12 @@ def env_values(database_url: str, waveform_dir: str, drop_dir: str, mcp_enabled:
     """The settings a fresh installation needs, with the secret generated.
 
     Generated, never asked for: a JWT key nobody typed is a key nobody
-    reused, and the alternative is the loudly-warned development placeholder
-    the server falls back to when the variable is unset.
+    reused. A shared key allows all server workers to verify issued tokens.
     """
     return {
         "PULSE_EP_DATABASE_URL": database_url,
         "PULSE_EP_JWT_SECRET_KEY": secrets.token_urlsafe(48),
+        "PULSE_EP_ALLOW_SELF_REGISTRATION": "0",
         "PULSE_EP_WAVEFORM_STORE_DIR": waveform_dir,
         "PULSE_EP_DROP_DIR": drop_dir,
         "PULSE_EP_MCP_ENABLED": "1" if mcp_enabled else "0",
@@ -111,6 +111,10 @@ def write_env(path: Path, values: dict, ask: Asker) -> tuple[bool, dict]:
         existing = _read_env(path)
         keep = not ask.yes(f"{path} exists. Replace it?", default=False)
         if keep:
+            from pulse_ep.core.config import JWT_KEY_PLACEHOLDERS
+
+            if existing.get("PULSE_EP_JWT_SECRET_KEY") in JWT_KEY_PLACEHOLDERS:
+                del existing["PULSE_EP_JWT_SECRET_KEY"]
             print(f"  keeping {path} ({len(existing)} settings)")
             # Persist absent keys as well: returning generated defaults only
             # in memory would leave the next server process unconfigured.

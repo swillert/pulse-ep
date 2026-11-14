@@ -29,7 +29,7 @@ def test_the_name_is_removed_wherever_it_is_embedded():
         {
             "study_name": REAL,
             "note": f"imported from {REAL} on tuesday",
-            "waveforms": [{"segment": f"{REAL}/2-RA SR_ECG_Export_13500280"}],
+            "waveforms": [{"segment": f"{REAL}/92-Synthetic RA test_ECG_Export_13500280"}],
         }
     )
     assert REAL not in repr(scrubbed)
@@ -51,7 +51,7 @@ def test_paths_and_free_text_fields_are_redacted():
     anon = Anonymiser()
     scrubbed = anon.scrub(
         {
-            "mesh_file": "/data/uksh/2024/2-RA SR.mesh",
+            "mesh_file": "/data/uksh/2024/92-Synthetic RA test.mesh",
             "data_uri": "some study/P1_13500280.parquet",
             "operator": "Dr. Someone",
             "notes": "redo case",
@@ -71,7 +71,7 @@ def test_measurements_pass_through_untouched():
     anon = Anonymiser()
     anon.learn(12, REAL)
     payload = {
-        "map_name": "2-1-ReRA Pace posterior",  # anatomy and protocol, not a person
+        "map_name": "2-1-Synthetic Chamber Alpha",  # anatomy and protocol, not a person
         "scalars": [{"name": "voltage_bipolar", "unit": "mV", "min": 0.05, "max": 4.2}],
         "series": {"CS1-CS2": [-0.228, 0.11, 0.42]},
         "vendor": "carto",

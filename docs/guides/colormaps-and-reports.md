@@ -58,7 +58,7 @@ affect the appearance compared with another application.
 
 ## Excel reports
 
-A report saves map IDs, colormap, scalar and measurement-distance settings.
+A report saves map IDs, colormap, scalar, area method and measurement-distance settings. New reports in the browser select `piecewise_linear`. Stored reports without a method continue to use `triangle_mean`.
 Install the `figures` extra for Excel generation.
 
 1. `POST /save_report` stores the configuration and returns a success message.
@@ -75,6 +75,15 @@ the viewer's min–max colour normalisation. Use absolute voltage intervals for
 physical voltage thresholds; do not interpret a relative column as a clinical
 voltage threshold without specifying its reference.
 
+The **Analysis settings** worksheet records the estimator, interval rule,
+measurement cutoff, effective scalar field and unit for each map, and whether
+the map had measurement positions available to apply the cutoff. Choosing
+OpenEP clears the cutoff for comparison on the native stored field. A blank
+cutoff selects the unmasked field for any estimator. An explicit zero retains
+only vertices coincident with a projected measurement vertex. New reports
+retain the numeric boundaries in effect at creation. Older reports use the
+boundaries of their saved colormap at generation.
+
 Generated files are written to `PULSE_EP_REPORTS_DIR`. Deleting a report removes
 its database row; it does not automatically remove an already generated file.
 
@@ -83,7 +92,6 @@ its database row; it does not automatically remove an already generated file.
 `POST /calculate_areas_for_intervals` calculates areas synchronously. The
 viewer, R, MATLAB and Jupyter examples call this same operation. Histograms
 and independent geometric calculations can instead use downloaded raw arrays.
-Adjacent bins are half-open except for the greatest upper endpoint, which is
-included. Empty bins return zero.
+Select `piecewise_linear` for areas of the linearly interpolated surface or `openep` to reproduce the same stored map in MATLAB. The latter excludes both endpoints in every bin. The report includes the area method and distance setting alongside its results. Empty bins return zero.
 
 See the [REST API reference](../reference/rest-api.md) for request and response shapes.

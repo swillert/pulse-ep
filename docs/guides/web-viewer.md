@@ -24,7 +24,7 @@ press **Save** to persist the definition. There is no drag-to-save colourbar.
 
 The viewer sends adjacent numeric colormap intervals to the shared
 `/calculate_areas_for_intervals` operation and displays the returned areas
-beside the mesh. Areas are in cm² and use unsimplified geometry. For basic
+beside the mesh. New analyses select the contour method (`piecewise_linear`). Choose OpenEP to reproduce whole-face, strict-interval areas, or choose the legacy finite-vertex mean to repeat earlier pulse-ep results. OpenEP starts with no additional distance mask; a numeric radius can be applied explicitly. Areas are in cm² and use unsimplified geometry. For basic
 bipolar-voltage analysis, choose `voltage_bipolar` and an absolute scale such
 as `viridis_0_3_mV`. Relative display normalisation changes the colours; it
 does not rescale the numeric interval request. Use absolute intervals when

@@ -77,11 +77,17 @@ pe_list_maps <- function(token, study_id, base_url = NULL) {
 #' Returns a numeric vector of areas in cm^2, zero for empty bins.
 pe_areas_per_interval <- function(token, map_id, intervals,
                                   scalar_name = NULL, distance = 5.0,
-                                  base_url = NULL) {
+                                  base_url = NULL, method = "triangle_mean") {
+  if (missing(distance) && identical(method, "openep")) distance <- NULL
+  if (!is.null(distance) &&
+      (!is.numeric(distance) || length(distance) != 1L || !is.finite(distance) || distance < 0)) {
+    stop("Distance must be a nonnegative finite number or NULL.")
+  }
   payload <- list(
     map_id      = map_id,
     scalar_name = scalar_name,
     distance    = distance,
+    method      = method,
     intervals   = intervals
   )
   resp <- request(pe_base_url(base_url)) |>
@@ -93,9 +99,23 @@ pe_areas_per_interval <- function(token, map_id, intervals,
     # by default, which silently altered every interval boundary sent here —
     # enough to move a computed area by ~0.01 cm^2 against the same request
     # from MATLAB.
-    req_body_raw(toJSON(payload, auto_unbox = TRUE, digits = NA)) |>
+    req_body_raw(toJSON(payload, auto_unbox = TRUE, digits = NA, null = "null")) |>
     req_perform()
   data <- resp_body_json(resp, simplifyVector = TRUE)
+  legacy <- !("method" %in% names(data))
+  if (!identical(if (legacy) "triangle_mean" else data$method, method)) {
+    stop("The server did not confirm the selected area method.")
+  }
+  if ("distance_threshold_mm" %in% names(data)) {
+    radius <- data$distance_threshold_mm
+    if (!(is.null(distance) && is.null(radius)) &&
+        !(is.numeric(radius) && length(radius) == 1L && is.finite(radius) &&
+          !is.null(distance) && radius == distance)) {
+      stop("The server returned a different area radius.")
+    }
+  } else if (!legacy) {
+    stop("The server did not confirm the selected area radius.")
+  }
   as.numeric(unlist(data$areas))
 }
 

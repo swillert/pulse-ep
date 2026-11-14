@@ -15,17 +15,17 @@ _AUTOMARK = (
     "Export Data Element: AutoMark_Data\n"
     "RF Episode,Lesion ID,Date,Time,Seconds since 1/1/1970,Microseconds,"
     "NavX ABL-D X (mm),NavX ABL-D Y (mm),NavX ABL-D Z (mm),Ampere Power (W)\n"
-    "1,5,d,t,0,0,10.0,20.0,30.0,25.5\n"
-    "1,6,d,t,0,0,11.0,21.0,31.0,30.0\n"
+    "1,5,01/01/1970,00:00:00,0,0,10.0,20.0,30.0,25.5\n"
+    "1,6,01/01/1970,00:00:00,0,0,11.0,21.0,31.0,30.0\n"
     "\n"
     "RF Episode,Lesion ID,Date,Time,Seconds since 1/1/1970,Microseconds,ABL D EKG (mV)\n"
-    "1,5,d,t,0,0,0.1\n"
+    "1,5,01/01/1970,00:00:00,0,0,0.1\n"
 )
 
 _LESIONS = (
     "Export Data Element: Lesions\n"
     "Text,Type,Surface,x,y,z,xt,yt,zt,xw,yw,zw,Proj Distance,Display,Visible,R,G,B,Diameter,Timestamp,Annotation\n"
-    "L1,3DE,[N/A],-17.2,-105.7,42.3,-17.2,-105.7,42.3,-17.2,-105.7,42.3,1.88,1,1,1,1,0,5.0,13:16:37,note\n"
+    "L1,3DE,[N/A],-17.2,-105.7,42.3,-17.2,-105.7,42.3,-17.2,-105.7,42.3,1.88,1,1,1,1,0,5.0,00:00:01,note\n"
 )
 
 

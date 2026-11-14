@@ -6,7 +6,7 @@ patient data.
 ```
 carto/synthetic_study/    <map>.mesh, Study.xml, <map>_Points_Export.xml
                           + 64 point exports + one electrode position file each
-ensite/synthetic_study/   Contact_Mapping_Model.xml (SJM_DIF_5.0)
+ensite/synthetic_study/   Contact_Mapping_Model-bipolar.xml (SJM_DIF_5.0)
                           + Contact_Mapping/Map_PP_bi.csv
 ```
 
@@ -43,7 +43,7 @@ camera matrix to the identity.
 ### File names
 
 The names are part of the format, so they match the real ones:
-`Contact_Mapping_Model.xml`, `Contact_Mapping/Map_PP_bi.csv`, `<map>.mesh`,
+`Contact_Mapping_Model-bipolar.xml`, `Contact_Mapping/Map_PP_bi.csv`, `<map>.mesh`,
 `<map>_Points_Export.xml`, `<map>_P<id>_Point_Export.xml`,
 `<map>_<connector>_Eleclectrode_Positions_OnAnnotation_<t>.txt`. The map name
 carries spaces and hyphens as in the original (`1-1-1-Synthetic Left Atrium`) —

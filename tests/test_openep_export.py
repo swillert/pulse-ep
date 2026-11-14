@@ -54,19 +54,18 @@ def test_quantities_land_in_the_slots_that_mean_them():
     np.testing.assert_allclose(act_bip[:, 1], [0.1, 0.2, 0.3, 0.4])
 
 
-def test_pace_scores_use_negative_activation_values_with_explicit_metadata():
+def test_pace_scores_export_separately_from_activation_times():
     epmap = _map(voltage_bipolar=[0.1, 0.2, 0.3, 0.4])
-    scores = np.array([90.0, -80, 0, np.nan])
+    scores = np.array([90.0, 80, 0, np.nan])
     epmap.register_scalar(PACEMAP_SCORE, scores.copy(), kind=PACEMAP_SCORE)
     u = to_userdata(epmap)
-    np.testing.assert_allclose(u["surface"]["act_bip"][:, 0], [-90, -80, 0, np.nan])
+    assert np.isnan(u["surface"]["act_bip"][:, 0]).all()
     np.testing.assert_allclose(u["surface"]["act_bip"][:, 1], [0.1, 0.2, 0.3, 0.4])
     np.testing.assert_allclose(epmap.get_scalar(PACEMAP_SCORE), scores)
-    assert u["pulse_ep"]["surface_activation_kind"] == PACEMAP_SCORE
-    assert u["pulse_ep"]["surface_activation_encoding"] == "negative_score"
-    assert u["pulse_ep"]["surface_activation_unit"] == "%"
-    assert any("negative score (%)" in n for n in u["notes"])
-    assert not any("not representable" in n and PACEMAP_SCORE in n for n in u["notes"])
+    field = next(m for m in u["surface"]["signalMaps"] if m["kind"] == PACEMAP_SCORE)
+    np.testing.assert_allclose(field["map"], scores)
+    assert field["unit"] == "%"
+    assert u["pulse_ep"]["surface_activation_unit"] == "ms"
 
 
 def test_a_missing_quantity_is_a_gap_with_a_reason():
@@ -76,7 +75,7 @@ def test_a_missing_quantity_is_a_gap_with_a_reason():
     assert any("no voltage_unipolar" in n for n in u["notes"])
 
 
-def test_pace_point_annotations_encode_scores_and_leave_unscored_beats_missing():
+def test_pace_point_scores_leave_timing_missing():
     epmap = _map(pacemap_score=[90, 80, 70, 60])
     scored = MeasurementPoint(
         position=np.array([0.5, 0.5, 0]),
@@ -92,12 +91,13 @@ def test_pace_point_annotations_encode_scores_and_leave_unscored_beats_missing()
     u = to_userdata(epmap)
     annotations = u["electric"]["annotations"]
     np.testing.assert_allclose(
-        annotations["mapAnnot"] - annotations["referenceAnnot"], [-90, np.nan]
+        annotations["mapAnnot"] - annotations["referenceAnnot"], [np.nan, np.nan]
     )
     np.testing.assert_array_equal(annotations["referenceAnnot"], [1250, 1250])
     np.testing.assert_array_equal(annotations["woi"][0], [-200, 50])
     assert scored.annotations["map"] == 1160  # source data is unchanged
-    assert any("2 pace-mapping points" in note for note in u["notes"])
+    score = next(p for p in u["electric"]["signalProps"] if p["kind"] == PACEMAP_SCORE)
+    np.testing.assert_allclose(score["value"], [90, np.nan])
 
 
 def test_point_semantics_control_annotations_on_a_mixed_map():
@@ -113,7 +113,7 @@ def test_point_semantics_control_annotations_on_a_mixed_map():
         points.append(point)
     epmap.measurement_points = points
     annotations = to_userdata(epmap)["electric"]["annotations"]
-    assert annotations["mapAnnot"][0] - annotations["referenceAnnot"][0] == -90
+    assert np.isnan(annotations["mapAnnot"][0])
     assert annotations["mapAnnot"][1] - annotations["referenceAnnot"][1] == -90
 
 
@@ -126,18 +126,18 @@ def test_real_lat_keeps_precedence_and_sign_on_a_mixed_surface():
     assert u["pulse_ep"]["surface_activation_unit"] == "ms"
 
 
-def test_a_point_score_without_raw_annotations_gets_a_declared_encoding_origin():
+def test_a_point_score_without_raw_annotations_remains_untimed():
     epmap = _map(pacemap_score=[90, 80, 70, 60])
     point = MeasurementPoint(position=np.array([0.5, 0.5, 0]))
     point.add(PACEMAP_SCORE, 87.5, PACEMAP_SCORE)
     epmap.measurement_points = [point]
     u = to_userdata(epmap)
     annotations = u["electric"]["annotations"]
-    np.testing.assert_allclose(annotations["referenceAnnot"], [0])
-    np.testing.assert_allclose(annotations["mapAnnot"], [-87.5])
+    assert np.isnan(annotations["referenceAnnot"]).all()
+    assert np.isnan(annotations["mapAnnot"]).all()
     assert np.isnan(annotations["woi"]).all()
     assert u["pulse_ep"]["point_activation_kinds"] == [PACEMAP_SCORE]
-    assert any("zero reference solely to encode the score" in n for n in u["notes"])
+    assert u["electric"]["signalProps"][0]["value"][0] == 87.5
     assert point.annotations == {}
 
 
@@ -166,7 +166,7 @@ def test_named_fields_keep_duplicate_kinds_original_scores_and_validity():
     fields = {f["name"]: f for f in u["surface"]["signalMaps"]}
     assert set(fields) == set(epmap.scalar_fields)
     np.testing.assert_array_equal(fields["pacemap_score"]["map"], [90, 80, 70, 60])
-    np.testing.assert_array_equal(u["surface"]["act_bip"][:, 0], [-90, -80, -70, -60])
+    assert np.isnan(u["surface"]["act_bip"][:, 0]).all()
     np.testing.assert_allclose(fields["micro custom"]["map"], [0.1, np.nan, 0.3, 0.4])
     assert fields["micro custom"]["source"] == "vendor:channel"
     np.testing.assert_array_equal(fields["micro custom"]["statusMask"], [True, False, True, False])

@@ -1,3 +1,10 @@
+{% macro area_method_select(id) -%}
+<select id="{{ id }}">
+  <option value="piecewise_linear" selected>Contour (recommended)</option>
+  <option value="openep">OpenEP (strict triangle mean)</option>
+  <option value="triangle_mean">Legacy finite-vertex mean</option>
+</select>
+{%- endmacro %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -61,9 +68,11 @@
               <!-- filled from /epmaps/<id>/scalars — the quantities the
                    selected map actually carries, which differ per vendor -->
               <select id="datatype-select"></select>
+              <label for="area-method-select">Area method</label>
+              {{ area_method_select('area-method-select') }}
               <label style="display:flex;align-items:center;gap:4px;font-size:13px;color:var(--text-2)">
                 <i class="fas fa-circle-notch" style="color:var(--text-3)"></i>
-                <input type="number" id="distance-input" step="0.1" value="5" min="0.1" style="width:60px">
+                <input type="number" id="distance-input" step="0.1" value="5" min="0" placeholder="None" aria-label="Measurement distance in millimetres, blank for no cutoff" title="Measurement distance in mm. Clear for no cutoff." style="width:60px">
               </label>
               <div class="cm-sep"></div>
               <button id="add-colormap-button"    class="btn-icon" title="New colormap"><i class="fas fa-plus"></i></button>
@@ -269,9 +278,14 @@
           <select id="groupDatatype"></select>
         </div>
         <div class="form-group" style="flex:1">
-          <label for="groupDistance">Distance (mm)</label>
-          <input type="number" id="groupDistance" value="5" min="0" step="0.5">
+          <label for="groupDistance">Measurement cutoff (mm)</label>
+          <input type="number" id="groupDistance" value="5" min="0" step="any" placeholder="Unmasked">
+          <small>Leave blank to use the full stored field.</small>
         </div>
+      </div>
+      <div class="form-group">
+        <label for="groupAreaMethod">Interval-area method</label>
+        {{ area_method_select('groupAreaMethod') }}
       </div>
       <div id="saveGroupSummary" style="
         background:var(--accent-dim); border-radius:var(--r-sm);

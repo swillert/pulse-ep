@@ -12,7 +12,7 @@ from pulse_ep.core.placed_point import MARKER, PlacedPoint
 _LESIONS = (
     "Export Data Element: Lesions\n"
     "Text,Type,Surface,x,y,z,xt,yt,zt,xw,yw,zw,Proj Distance,Display,Visible,R,G,B,Diameter,Timestamp,Annotation\n"
-    "L1,3DE,[N/A],-17.2,-105.7,42.3,-17.2,-105.7,42.3,-17.2,-105.7,42.3,1.88,1,1,1,1,0,5.0,13:16:37,note\n"
+    "L1,3DE,[N/A],-17.2,-105.7,42.3,-17.2,-105.7,42.3,-17.2,-105.7,42.3,1.88,1,1,1,1,0,5.0,00:00:01,note\n"
 )
 
 

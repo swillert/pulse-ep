@@ -23,13 +23,6 @@
         <label for="password">Password</label>
         <input type="password" id="password" placeholder="Choose a password" required autocomplete="new-password">
       </div>
-      <div class="form-group">
-        <label for="role">Role</label>
-        <select id="role" required>
-          <option value="user">User</option>
-          <option value="admin">Admin</option>
-        </select>
-      </div>
       <button type="submit" class="btn-primary btn-full" id="submitBtn">Create Account</button>
     </form>
 
@@ -47,8 +40,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             username: document.getElementById('username').value,
-            password: document.getElementById('password').value,
-            role: document.getElementById('role').value
+            password: document.getElementById('password').value
           })
         });
         if (response.ok) {

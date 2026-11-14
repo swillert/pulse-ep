@@ -105,7 +105,11 @@ def _is_study_catalogue(path: str) -> bool:
 
 
 def _import_single_study(
-    file_path: str, map_filter: str, dry_run: bool, store_dir: str | None = None
+    file_path: str,
+    map_filter: str,
+    dry_run: bool,
+    store_dir: str | None = None,
+    primary_kind: str | None = None,
 ) -> None:
     """
     Import one CARTO study (maps + points) into the DB.
@@ -224,7 +228,11 @@ def _import_single_study(
                 # asks what quantities a map carries sees none.
                 _neutral = EPMap(map_name=map_name, study_name=study_name)
                 register_carto_scalars(
-                    _neutral, act_bip, colors=mesh.colors, attributes=mesh.attributes
+                    _neutral,
+                    act_bip,
+                    colors=mesh.colors,
+                    attributes=mesh.attributes,
+                    primary_kind=primary_kind,
                 )
 
                 epmap_model = EPMapModel(
@@ -272,7 +280,7 @@ def _import_single_study(
                 # import path and was silently null on the other.
                 for row in measurement_points_to_models(
                     carto_points_to_measurements(
-                        point_dicts, primary_kind=point_primary_kind(_neutral)
+                        point_dicts, primary_kind=primary_kind or point_primary_kind(_neutral)
                     ),
                     map_id=epmap_model.id,
                 ):
@@ -429,6 +437,11 @@ def _build_parser() -> argparse.ArgumentParser:
         metavar="PATH",
         help="WaveformStore root directory (used with --waveforms).",
     )
+    p.add_argument(
+        "--lat-quantity",
+        choices=["activation_time", "pacemap_score"],
+        help="Interpret the overloaded CARTO LAT slot for the selected maps (ms or negative-encoded percent).",
+    )
     return p
 
 
@@ -486,6 +499,7 @@ def main(argv: list[str] | None = None) -> int:
             args.map_filter,
             args.dry_run,
             store_dir=args.store_dir if args.waveforms else None,
+            primary_kind=args.lat_quantity,
         )
 
     if args.progress:

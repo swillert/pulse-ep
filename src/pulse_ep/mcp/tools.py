@@ -6,9 +6,9 @@ where the decisions live, and it stays testable without the SDK installed.
 
 Two rules shape every result here:
 
-**Nothing leaves without passing the anonymiser.** Each tool ends in
-``self.anon.envelope(self.anon.scrub(...))``, so protection is not something a
-new tool can forget to opt into.
+Structured replies can redact study names and selected metadata. Local
+download paths are returned to the client. Point CSV and original Parquet
+downloads can retain source labels and metadata.
 
 **Bulk data goes to a file, not into the conversation.** A mesh is tens of
 thousands of vertices and a signal window is 2500 samples of 78 channels.
@@ -280,7 +280,7 @@ class Tools:
                 "n_channels": int(wave.data.shape[1]),
                 "sample_rate": wave.sample_rate,
                 "channels": list(wave.channels),
-                "unit": "mV",
+                **_waveform_units(wave, wave.channels),
             }
         )
         return self.anon.envelope(
@@ -295,7 +295,8 @@ class Tools:
         min_value: float,
         max_value: float,
         scalar_name: str | None = None,
-        distance: float = 5.0,
+        distance: float | None | str = "default",
+        method: str = "triangle_mean",
     ) -> dict:
         """Surface area of the map between two values of a quantity.
 
@@ -311,6 +312,7 @@ class Tools:
             [[float(min_value), float(max_value)]],
             scalar_name=scalar_name,
             distance=distance,
+            method=method,
         )
         areas = result.get("areas") or [None]
         return self.anon.envelope(
@@ -318,7 +320,8 @@ class Tools:
                 "map_id": int(map_id),
                 "scalar_name": scalar_name,
                 "range": [float(min_value), float(max_value)],
-                "distance_threshold_mm": distance,
+                "distance_threshold_mm": result["distance_threshold_mm"],
+                "method": result["method"],
                 "area": areas[0],
                 "unit": "cm2",
                 "area_unit": "cm^2",
@@ -442,7 +445,7 @@ class Tools:
                 {
                     "waveform_id": int(waveform_id),
                     "sample_rate": wave.sample_rate,
-                    "unit": "mV",
+                    **_waveform_units(wave, known),
                     "n_samples_in_window": int(len(data)),
                     "decimation": step,
                     "samples_returned": len(next(iter(series.values()), [])),
@@ -463,6 +466,13 @@ class Tools:
                 }
             )
         )
+
+
+def _waveform_units(wave, channels: list[str]) -> dict:
+    """Keep the scalar unit field when every selected channel shares it."""
+    units = {name: wave.unit(name) for name in channels}
+    distinct = set(units.values())
+    return {"units": units, "unit": distinct.pop() if len(distinct) == 1 else None}
 
 
 def _annotated_channels(points: list[dict]) -> list[str]:

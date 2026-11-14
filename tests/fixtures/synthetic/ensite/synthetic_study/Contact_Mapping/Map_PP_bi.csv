@@ -17,7 +17,7 @@ Data starts in row,59
 Map name:,synthetic map
 Map type:,PP_bi
 Spatial outlier filter status:,Original Unfiltered,
-# mapping pts:,3306,(sorted in order of acceptance: first to last)
+# mapping pts:,64,(sorted in order of acceptance: first to last)
 # map params:,12
 param:,Interior Projection Dist (mm),Exterior Projection Dist (mm),Interpolation Dist (mm),Cardiac-Triggered? (0 if not),Independent Scoring Interval? (1 if set),Frac Threshold (min # detections),Segment Length (sec),Ref alg for activation detection,Ref2 alg for activation detection,Ref sensitivity (-1 if automatic),Rov alg for activation detection,Rov Sensitivity (mV)
 value:,10,7,10,1,1,3,1,Min,Max,-1,Last Deflection,0.3

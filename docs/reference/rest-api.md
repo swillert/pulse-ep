@@ -3,7 +3,7 @@
 The pulse-ep HTTP API exposes everything the bundled viewer (and every
 [cross-language example](../examples/index.md)) consumes. All endpoints
 except `/login_user`, the static UI routes (`/`, `/login`, `/register`,
-`/dashboard`, `/import`) and standard-user registration require a JWT access token.
+`/dashboard`, `/import`) and optional standard-user self-registration require a JWT access token.
 
 Default base URL: `http://127.0.0.1:5000` (configurable via
 `PULSE_EP_HOST` / `PULSE_EP_PORT`).
@@ -45,10 +45,12 @@ The token must accompany every subsequent request as
 
 ### `POST /register_user`
 
-Create a new user. Registration is open — the bundled UI has a page for it —
-but an unauthenticated caller may only ever create a plain `user`. Naming a
-privileged role requires an administrator's token; `pulse-ep-create-user`
-bootstraps the first one.
+When `PULSE_EP_ALLOW_SELF_REGISTRATION=0`, all account creation requires an
+administrator's token. The endpoint returns HTTP 401 for a missing token
+and 403 for a standard or read-only account. This is also the default when the
+setting is absent. With self-registration explicitly enabled, visitors may create a standard
+`user`. Only an administrator may create an `admin` or `readonly` account.
+Use `pulse-ep-create-user` to bootstrap the first administrator.
 
 ```http
 POST /register_user
@@ -252,8 +254,7 @@ its default. Driven by `AttributeMetadata`.
 
 ### `POST /calculate_areas_for_intervals`
 
-The platform's signature reduction: total surface area falling into each
-user-supplied score bin.
+Calculate the area of each interval on the stored surface. This request measures bipolar voltage using contour integration on fully supported triangles within 5 mm of a projected measurement site.
 
 ```http
 POST /calculate_areas_for_intervals
@@ -262,21 +263,16 @@ Content-Type: application/json
 
 {
   "map_id": 12,
-  "scalar_name": "act",
+  "scalar_name": "voltage_bipolar",
   "distance": 5.0,
-  "intervals": [[50, 60], [60, 70], [70, 80], [80, 90], [90, 100]]
+  "method": "piecewise_linear",
+  "intervals": [[0.0, 0.5], [0.5, 1.0]]
 }
 ```
 
-```json
-{ "areas": [0.81, 1.46, 2.84, 3.91, 3.32] }
-```
+The response carries `areas` (cm², in request order), `method` and `distance_threshold_mm`. Set `distance` to `null` to use the unmasked stored field. With an omitted distance, explicit `openep` uses the unmasked field; the other REST modes use the historical 5 mm cutoff. Empty bins return zero.
 
-Areas are in cm²; empty bins return `0`. Triangles use the mean of their
-finite vertex values; triangles with none are excluded. Adjacent bins are
-left-closed and right-open, except the greatest upper endpoint in the request,
-which is included. Geometry is unsimplified; hold the distance setting fixed
-when comparing results.
+
 
 ## Colormaps
 
@@ -326,7 +322,8 @@ Async clinical Excel generation.
   "report_name": "AF-2024-01 LA pacemaps",
   "colormap_id": 3,
   "colormap_name": "pacemap_clinical",
-  "datatype":    "act",
+  "datatype":    "pacemap_score",
+  "method":      "piecewise_linear",
   "distance":    5.0,
   "map_ids":     [12, 13, 14, 15],
   "additional_data": { "indication": "AF redo" }
@@ -334,7 +331,13 @@ Async clinical Excel generation.
 ```
 
 Returns `{"message":"Report saved successfully."}` with status 200.
-Use `GET /reports` to retrieve the saved report ID.
+Use `GET /reports` to retrieve the saved report ID. The returned
+`additional_data.method` and `additional_data.distance` identify the calculation
+the report worker reuses. Omitting `method` retains `triangle_mean` for
+existing clients. Omitting `distance` selects 5 mm, except with `openep` where
+it selects the full field. Explicit `null` disables the cutoff for any method
+and `0` retains only projected measurement vertices on maps with positions.
+New reports save the numeric interval boundaries in `area_interval_bounds`.
 
 ### `GET /reports`
 
@@ -607,7 +610,10 @@ inside every mesh response.
 
 ### Interval boundary convention
 
-Adjacent area intervals are left-closed and right-open (`[lo, hi)`), except
-that the largest upper endpoint in a request is included. Thus a shared
-boundary belongs to its upper bin exactly once. Intentionally overlapping
-intervals remain independent queries. Areas use whole-triangle means.
+| `method` | Which triangles contribute | Interval rule |
+|---|---|---|
+| `piecewise_linear` | Area inside the voltage contours of the linear interpolant; all three vertices must be finite. | Includes lower bound; also includes the largest upper bound in the request. |
+| `openep` | Full triangle if all three vertices are finite and their mean lies inside the interval. | Both bounds are strict in every interval; a face mean equal to a shared edge contributes to neither bin. |
+| `triangle_mean` | Full triangle assigned by the mean of its finite vertices; partly supported faces may contribute. | Same bin edges as `piecewise_linear`. This is the default for requests without a method. |
+
+Overlapping intervals are independent queries. Contour integration implements a piecewise-linear model on the supplied triangles. Subtracting or comparing methods is meaningful only when the surface, scalar units and mask are specified. For native compatibility, use the [OpenEP stored-map example](../guides/openep.md#reproduce-the-stored-map-area-in-pulse-ep).

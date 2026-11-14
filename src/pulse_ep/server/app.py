@@ -1,5 +1,6 @@
 import os
 import re
+import secrets
 import threading
 import warnings
 
@@ -18,7 +19,7 @@ from flask_jwt_extended import (
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm.attributes import flag_modified
 
-from pulse_ep.core.config import get_settings
+from pulse_ep.core.config import JWT_KEY_PLACEHOLDERS, get_settings
 from pulse_ep.core.database import get_db_session
 from pulse_ep.core.epmap import EPMap
 from pulse_ep.core.models import (
@@ -31,6 +32,7 @@ from pulse_ep.core.models import (
     UserModel,
 )
 from pulse_ep.core.scalar_field import default_unit
+from pulse_ep.core.surface_area import AREA_METHODS
 from pulse_ep.server.roles import ADMIN, ROLES, USER, admin_only, writes
 
 _settings = get_settings()
@@ -38,20 +40,21 @@ _settings = get_settings()
 REPORTS_DIR = _settings.reports_dir
 os.makedirs(REPORTS_DIR, exist_ok=True)
 
-_DEV_JWT_PLACEHOLDER = "pulse-ep-dev-insecure-jwt-secret-CHANGE-ME"  # noqa: S105
-_jwt_secret = _settings.resolved_jwt_secret_key
-if _jwt_secret is None:
+
+def _signing_key(configured: str | None) -> str:
+    if configured and configured not in JWT_KEY_PLACEHOLDERS:
+        return configured
     warnings.warn(
-        "PULSE_EP_JWT_SECRET_KEY is not set — using an insecure development "
-        "placeholder. Set a real secret before exposing this server to any "
-        "real users or networks.",
+        "Using a temporary process-local JWT signing key. Configure "
+        "PULSE_EP_JWT_SECRET_KEY with a generated secret for a shared deployment.",
         RuntimeWarning,
         stacklevel=2,
     )
-    _jwt_secret = _DEV_JWT_PLACEHOLDER
+    return secrets.token_urlsafe(48)
+
 
 app = Flask(__name__)
-app.config["JWT_SECRET_KEY"] = _jwt_secret
+app.config["JWT_SECRET_KEY"] = _signing_key(_settings.resolved_jwt_secret_key)
 app.config["BCRYPT_LOG_ROUNDS"] = _settings.bcrypt_log_rounds
 jwt = JWTManager(app)
 bcrypt = Bcrypt(app)
@@ -110,11 +113,15 @@ def index():
 
 @app.route("/login")
 def login():
-    return render_template("login.html")
+    return render_template(
+        "login.html", allow_self_registration=get_settings().allow_self_registration
+    )
 
 
 @app.route("/register")
 def register():
+    if not get_settings().allow_self_registration:
+        return redirect(url_for("login"))
     return render_template("register.html")
 
 
@@ -130,18 +137,13 @@ def import_review():
 
 @app.route("/register_user", methods=["POST"])
 def register_user():
-    """Create an account.
+    """Create a standard account by self-registration or provision any role as an administrator."""
+    allow_self_registration = get_settings().allow_self_registration
+    verify_jwt_in_request(optional=allow_self_registration)
+    caller = get_jwt().get("role")
+    if not allow_self_registration and caller != ADMIN:
+        return jsonify({"msg": "Only an administrator may create an account"}), 403
 
-    Registration is open — the bundled UI has a page for it — but an
-    unauthenticated caller may only ever create a plain ``user``. It used to
-    take the role straight from the request body with no authentication at
-    all, so anyone who could reach the server could mint themselves an
-    administrator; the REST reference has always described this endpoint as
-    admin-only.
-
-    An authenticated administrator may still name the role, and
-    ``pulse-ep-create-user`` remains the way to bootstrap the first one.
-    """
     data = request.get_json(silent=True)
     if not isinstance(data, dict):
         return jsonify({"msg": "A JSON object is required"}), 400
@@ -158,8 +160,6 @@ def register_user():
     if not isinstance(role, str) or not role:
         return jsonify({"msg": "A role string is required"}), 400
 
-    verify_jwt_in_request(optional=True)
-    caller = (get_jwt() or {}).get("role")
     if role != USER and caller != ADMIN:
         return jsonify({"msg": "Only an administrator may create a privileged account"}), 403
     if role not in ROLES:
@@ -578,11 +578,13 @@ def get_mesh_data():
     print(f"Received map_id: {map_id}, scalar_name: {scalar_name}")
 
     try:
-        distance = float(request.args.get("distance", default=5))
+        distance_arg = request.args.get("distance", "5")
+        distance = None if distance_arg == "none" else float(distance_arg)
+        if distance is not None and (not np.isfinite(distance) or distance < 0):
+            raise ValueError("invalid distance")
         print(f"Parsed distance: {distance}")
     except ValueError:
-        print("Invalid distance. It must be a number.")
-        return jsonify({"error": "Invalid distance. It must be a number."}), 400
+        return jsonify({"error": "Distance must be finite and nonnegative, or 'none'."}), 400
 
     try:
         map_id = int(map_id)
@@ -652,8 +654,10 @@ def get_mesh_data():
 
     # Echo the quantity that was used, so a client that omitted scalar_name
     # knows what it received.
+    field = ep_map.get_field(data.get("scalar_name"))
     response_data = {
         "scalar_name": data.get("scalar_name"),
+        "scalar_unit": field.unit if field else "",
         "mesh_data": mesh_data,
         "point_data": point_data,
     }
@@ -838,13 +842,21 @@ def get_distinct_attributes():
 def calculate_areas_for_intervals_endpoint():
     data = request.get_json()
 
-    if not data:
+    if not isinstance(data, dict) or not data:
         return jsonify({"error": "No input data provided"}), 400
 
     map_id = data.get("map_id")
     scalar_name = data.get("scalar_name") or None
-    distance = data.get("distance", 5)
     intervals = data.get("intervals")
+    method = data.get("method", "triangle_mean")
+    if method not in ("triangle_mean", "piecewise_linear", "openep"):
+        return jsonify({"error": "Unknown area method."}), 400
+    distance = data.get("distance", None if method == "openep" else 5.0)
+    if distance is not None and (
+        type(distance) not in (float, int)
+        or not 0 <= distance <= float(np.finfo(float).max)
+    ):
+        return jsonify({"error": "Distance must be finite and nonnegative, or null."}), 400
 
     if not intervals:
         return jsonify({"error": "Intervals must be provided."}), 400
@@ -862,7 +874,7 @@ def calculate_areas_for_intervals_endpoint():
     # Ensure intervals are iterable pairs
     try:
         areas = ep_map.calculate_areas_for_intervals(
-            intervals, scalar_name=scalar_name, distance=distance
+            intervals, scalar_name=scalar_name, distance=distance, method=method
         )
     except TypeError:
         return jsonify({"error": "Intervals should be pairs of min and max values."}), 400
@@ -872,7 +884,7 @@ def calculate_areas_for_intervals_endpoint():
     # Convert areas to JSON-compatible format, replacing NaN with None
     areas = [None if np.isnan(area) else area for area in areas]
 
-    mesh_data = {"areas": areas}
+    mesh_data = {"areas": areas, "method": method, "distance_threshold_mm": distance}
 
     # Convert mesh_data to JSON string
     json_raw = flask_json.dumps(mesh_data)
@@ -1035,19 +1047,34 @@ def save_report():
     """
     Save a new report with the provided data.
     """
-    data = request.json
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "A JSON report object is required."}), 400
 
-    # Extract data from the payload
     report_name = data.get("report_name")
     colormap_id = data.get("colormap_id")
     colormap_name = data.get("colormap_name")
     datatype = data.get("datatype") or None
-    distance = data.get("distance", 5.0)
     map_ids = data.get("map_ids", [])
     additional_data = data.get("additional_data", {})
+    if not isinstance(additional_data, dict):
+        return jsonify({"error": "additional_data must be an object."}), 400
+    method = data.get("method", additional_data.get("method", "triangle_mean"))
+    if method not in AREA_METHODS:
+        return jsonify({"error": f"Area method must be one of {', '.join(AREA_METHODS)}."}), 400
+    distance = data.get("distance", None if method == "openep" else 5.0)
+    if distance is not None:
+        try:
+            if isinstance(distance, bool):
+                raise ValueError
+            distance = float(distance)
+            if not np.isfinite(distance) or distance < 0:
+                raise ValueError
+        except (TypeError, ValueError):
+            return jsonify({"error": "Distance must be null or a finite nonnegative number."}), 400
 
     # Validate input
-    if not report_name:
+    if not isinstance(report_name, str) or not report_name.strip():
         return jsonify({"error": "Report name is required."}), 400
     if not isinstance(map_ids, list) or not map_ids:
         return jsonify({"error": "Map IDs must be a non-empty list."}), 400
@@ -1060,10 +1087,21 @@ def save_report():
             "colormap_name": colormap_name,
             "datatype": datatype,
             "distance": distance,
+            "method": method,
         }
     )
 
     with get_db_session() as session:
+        bounds = []
+        if colormap_id is not None:
+            try:
+                colormap = session.get(ColormapModel, int(colormap_id))
+            except (TypeError, ValueError):
+                colormap = None
+            if colormap is None:
+                return jsonify({"error": "Colormap not found."}), 400
+            bounds = list(colormap.intervals or [])
+        additional_data["area_interval_bounds"] = bounds
         try:
             # Create and save the report
             new_report = ReportModel(map_ids=map_ids, additional_data=additional_data)
@@ -1103,20 +1141,21 @@ def _build_report_excel(report_id):
             additional = dict(report.additional_data or {})
             report_name = additional.get("report_name", f"report_{report_id}")
             datatype = additional.get("datatype") or None
-            distance = float(additional.get("distance", 5.0))
+            analysis = report.analysis_settings()
+            method = analysis["method"]
+            distance = analysis["distance"]
+            if distance is not None:
+                distance = float(distance)
             colormap_id = additional.get("colormap_id")
             map_ids = list(report.map_ids)
 
-            interval_pairs = []
-            interval_labels = []
-            if colormap_id:
-                cm = session.query(ColormapModel).filter_by(id=int(colormap_id)).first()
-                if cm and cm.intervals and len(cm.intervals) >= 2:
-                    ivs = list(cm.intervals)
-                    interval_pairs = [(ivs[i], ivs[i + 1]) for i in range(len(ivs) - 1)]
-                    interval_labels = [
-                        f"{ivs[i]:.1f}–{ivs[i + 1]:.1f}" for i in range(len(ivs) - 1)
-                    ]
+            bounds = additional.get("area_interval_bounds")
+            if bounds is None:
+                # Reports saved before snapshots used the current colormap on every run.
+                colormap = session.get(ColormapModel, int(colormap_id)) if colormap_id else None
+                bounds = list(colormap.intervals or []) if colormap else []
+            interval_pairs = list(zip(bounds[:-1], bounds[1:], strict=True))
+            interval_labels = [f"{float(lo)}–{float(hi)}" for lo, hi in interval_pairs]
 
             ep_maps = {}
             meta_info = {}
@@ -1134,6 +1173,7 @@ def _build_report_excel(report_id):
 
         # --- heavy computation (outside DB session) ---
         rows = []
+        map_settings = []
         for mid in map_ids:
             if mid not in ep_maps:
                 rows.append(
@@ -1151,41 +1191,52 @@ def _build_report_excel(report_id):
                 continue
             try:
                 ep = ep_maps[mid]
+                scalar_name = datatype or ep.primary_scalar()
+                values = ep.get_scalar(scalar_name) if scalar_name else None
+                field_name = next(
+                    (name for name, field in ep.scalar_fields.items() if field.values is values),
+                    scalar_name,
+                )
+                field = ep.scalar_fields.get(field_name)
+                masked = distance is not None and ep.measurement_positions() is not None
+                map_settings.append((mid, field_name, field.unit if field else None, masked))
                 area_values = ep.calculate_areas_for_intervals(
-                    interval_pairs, scalar_name=datatype, distance=distance
+                    interval_pairs, scalar_name=datatype, distance=distance, method=method
                 )
                 total_area = ep.area_of_surface()
                 min_s, max_s, avg_s, std_s = ep.get_scalar_statistics(scalar_name=datatype)
 
-                # ── relative interval areas ──
-                # Same colormap intervals, but boundaries interpreted as
-                # fractions of this map's max score
-                rel_pairs = [
-                    (lo / 100.0 * float(max_s), hi / 100.0 * float(max_s))
-                    for lo, hi in interval_pairs
-                ]
-                rel_area_values = ep.calculate_areas_for_intervals(
-                    rel_pairs, scalar_name=datatype, distance=distance
-                )
+                # Relative thresholds need a positive finite reference. Keep
+                # absolute results for fields with no such reference.
+                if np.isfinite(max_s) and max_s > 0:
+                    rel_pairs = [
+                        (lo / 100.0 * float(max_s), hi / 100.0 * float(max_s))
+                        for lo, hi in interval_pairs
+                    ]
+                    rel_area_values = ep.calculate_areas_for_intervals(
+                        rel_pairs, scalar_name=datatype, distance=distance, method=method
+                    )
+                else:
+                    rel_area_values = [None] * len(interval_pairs)
 
                 row = {
                     "ID": mid,
                     "Study": ep.study_name,
                     "Map Name": ep.map_name,
-                    "Total Area (cm²)": round(float(total_area), 4),
-                    "Min": round(float(min_s), 4),
-                    "Max": round(float(max_s), 4),
-                    "Mean": round(float(avg_s), 4),
-                    "Std": round(float(std_s), 4),
+                    "Total Area (cm²)": float(total_area),
+                    "Min": float(min_s),
+                    "Max": float(max_s),
+                    "Mean": float(avg_s),
+                    "Std": float(std_s),
                 }
                 for label, a_abs, a_rel in zip(interval_labels, area_values, rel_area_values):  # noqa: B905
                     row[f"{label} (abs)"] = (
-                        round(float(a_abs), 4)
+                        float(a_abs)
                         if a_abs is not None and not np.isnan(a_abs)
                         else None
                     )
                     row[f"{label} (rel)"] = (
-                        round(float(a_rel), 4)
+                        float(a_rel)
                         if a_rel is not None and not np.isnan(a_rel)
                         else None
                     )
@@ -1214,9 +1265,38 @@ def _build_report_excel(report_id):
             + attr_keys
         )
 
+        if any("Error" in row for row in rows) and "Error" not in headers:
+            headers.append("Error")
+
         wb = openpyxl.Workbook()
         ws = wb.active
-        ws.title = report_name[:31]
+        # Preserve the display name in the workbook while respecting Excel's name limits.
+        sheet_name = re.sub(r"[\\/*?:\[\]]", "_", report_name).strip("'")[:31]
+        ws.title = sheet_name if sheet_name and sheet_name.casefold() != "analysis settings" else "Results"
+        settings = wb.create_sheet("Analysis settings")
+        rules = {
+            "triangle_mean": "Whole faces, mean of finite vertices; lower bound included, upper excluded except the largest.",
+            "piecewise_linear": "Linear contours on faces with three finite vertices; constant faces include the lower bound and the largest upper bound.",
+            "openep": "Whole faces with three finite vertices. The face mean must lie strictly between the bounds of each interval.",
+        }
+        settings.append(("Area method", method))
+        settings.append(("Interval rule", rules[method]))
+        settings.append(("Distance cutoff (mm)", "Unmasked" if distance is None else distance))
+        settings.append(("Mask rule", "Exclude vertices farther than the cutoff from a projected measurement vertex. A map without measurement positions is unmasked."))
+        settings.append(("Interval areas", "cm². Absolute bounds use the map scalar unit. Relative bounds use percentages of the map maximum. Relative cells are blank without a positive finite maximum."))
+        settings.append(("Total area", "Geometric surface area in cm², including regions without scalar measurements."))
+        settings.append(())
+        settings.append(("Map ID", "Scalar field", "Scalar unit", "Mask applied"))
+        for settings_row in map_settings:
+            settings.append(settings_row)
+        settings.column_dimensions["A"].width = 24
+        settings.column_dimensions["B"].width = 82
+        settings.column_dimensions["C"].width = 16
+        settings.column_dimensions["D"].width = 16
+        for row in range(1, 7):
+            settings.cell(row, 1).font = Font(bold=True)
+            settings.cell(row, 2).alignment = Alignment(wrap_text=True, vertical="center")
+            settings.row_dimensions[row].height = 34
 
         header_fill = PatternFill("solid", fgColor="1A1D2E")
         for col, h in enumerate(headers, start=1):
@@ -1232,7 +1312,9 @@ def _build_report_excel(report_id):
             width = max((len(str(c.value)) if c.value is not None else 0) for c in col)
             ws.column_dimensions[col[0].column_letter].width = min(width + 4, 40)
 
-        safe_name = report_name.replace(" ", "_")
+        from werkzeug.utils import secure_filename
+
+        safe_name = secure_filename(report_name) or "report"
         filename = f"{report_id}_{safe_name}.xlsx"
         filepath = os.path.join(REPORTS_DIR, filename)
         wb.save(filepath)

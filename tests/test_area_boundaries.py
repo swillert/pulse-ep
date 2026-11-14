@@ -39,3 +39,20 @@ def test_adjacent_bins_count_boundary_triangles_once(monkeypatch):
     assert m.calculate_areas_for_intervals([(1, 2), (0, 1)], "voltage_bipolar") == pytest.approx(
         areas[::-1]
     )
+
+
+@pytest.mark.parametrize(
+    ("intervals", "distance"),
+    [([(1, 0)], 5), ([(np.nan, 1)], 5), ([(0, 1)], -1), ([(0, 1)], np.nan)],
+)
+def test_invalid_interval_queries_do_not_return_zero_area(intervals, distance):
+    with pytest.raises(ValueError):
+        _map().calculate_areas_for_intervals(intervals, "voltage_bipolar", distance)
+
+
+def test_positive_infinite_distance_retains_all_vertices():
+    model = _map()
+    model.xyz = np.asarray([[0.0, 0.0, 0.0]])
+    assert model.calculate_areas_for_intervals(
+        [(0, 2)], "voltage_bipolar", np.inf
+    ) == pytest.approx([0.015])

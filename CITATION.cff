@@ -25,14 +25,11 @@ authors:
   - family-names: Lian
     given-names: Evgeny
     affiliation: "Department of Internal Medicine III, Cardiology and Internal Intensive Care Medicine, University Hospital Schleswig-Holstein, Campus Kiel, Kiel University, Germany"
-version: 0.6.0
-date-released: "2026-09-08"
+version: 0.6.0+softx.r1.1
 license: MIT
 repository-code: "https://github.com/swillert/pulse-ep"
-doi: "10.5281/zenodo.22675729"
 identifiers:
-  # The top-level DOI identifies version 0.6.0. This concept DOI groups
-  # all releases and resolves to the latest archived version.
+  # This identifier groups archived public releases. The local revision is identified by its source archive hash.
   - description: "Concept DOI — resolves to the latest pulse-ep release"
     type: doi
     value: "10.5281/zenodo.20263542"
@@ -46,5 +43,3 @@ keywords:
   - mesh-analysis
   - open-source
   - cardiology
-# The SoftwareX manuscript is in preparation. Cite this software release
-# until the accepted article has a bibliographic record and DOI.

@@ -52,6 +52,34 @@ class ComparisonResult:
         }
 
 
+def geometry_distances(map_a, map_b) -> dict:
+    """Bidirectional nearest-vertex distances, in mm, before comparison.
+
+    These measure proximity and sampling. Coincident vertices can still represent
+    different anatomical locations after a tangential shift.
+    """
+    a = np.asarray(map_a.vertices, dtype=float)
+    b = np.asarray(map_b.vertices, dtype=float)
+    for points in (a, b):
+        if (
+            points.ndim != 2
+            or points.shape[1] != 3
+            or not len(points)
+            or not np.isfinite(points).all()
+        ):
+            raise ValueError("Geometry checks require nonempty, finite 3-D vertex coordinates.")
+
+    def directed(source, target):
+        distances = cKDTree(target).query(source)[0]
+        return {
+            "median_mm": float(np.median(distances)),
+            "p95_mm": float(np.quantile(distances, 0.95)),
+            "max_mm": float(distances.max()),
+        }
+
+    return {"a_to_b": directed(a, b), "b_to_a": directed(b, a)}
+
+
 def _mesh_graph(vertices: np.ndarray, triangles: np.ndarray):
     """Sparse, symmetric edge graph with euclidean edge lengths as weights."""
     edges = np.vstack([triangles[:, [0, 1]], triangles[:, [1, 2]], triangles[:, [2, 0]]])

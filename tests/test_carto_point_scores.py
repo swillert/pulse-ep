@@ -237,8 +237,9 @@ NumVertexColors        = 3
        3 =      4.00000      2.00000    -60.00000
 """
 
-_POINT_XML = """<Point ID="{pid}" Date="04/11/24" Time="10:52:04">
-    <Annotations StartTime="7867689" Reference_Annotation="2000" Map_Annotation="{map_ann}" />
+# All synthetic point windows share the same acquisition clock.
+_POINT_XML = """<Point ID="{pid}" Date="01/01/00" Time="00:00:00">
+    <Annotations StartTime="100000" Reference_Annotation="2000" Map_Annotation="{map_ann}" />
     <WOI From="13" To="100" />
     <Voltages Unipolar="3.363" Bipolar="4.155" />
 </Point>"""
@@ -281,3 +282,32 @@ def test_a_pace_map_import_yields_scores_and_tags(tmp_path):
     assert points["9"].tags == ["Scar", "99"] and points["11"].tags == []
     assert all("activation_time" not in p.measurements for p in points.values())
     np.testing.assert_allclose(points["8"].position, [1.0, 0.0, 0.0])
+
+
+def test_reviewed_quantity_applies_to_negative_lat_and_preserves_named_paso():
+    from pulse_ep.core.epmap import EPMap
+    from pulse_ep.core.importers.carto import point_primary_kind, register_carto_mesh_scalars
+    from pulse_ep.core.importers.plan import (
+        ImportPlan,
+        MapPlan,
+        StudyPlan,
+        plan_from_dict,
+        plan_to_dict,
+    )
+
+    for kind, expected in [(ACTIVATION_TIME, [-90.0, -80.0]), (PACEMAP_SCORE, [90.0, 80.0])]:
+        plan = ImportPlan(
+            studies=[
+                StudyPlan("study", "carto", maps=[MapPlan("map", [], carto_primary_kind=kind)])
+            ]
+        )
+        restored = plan_from_dict(plan_to_dict(plan))
+        selected = restored.studies[0].maps[0].carto_primary_kind
+        epmap = EPMap("map", "study")
+        register_carto_mesh_scalars(
+            epmap, {"LAT": [-90.0, -80.0], "Paso": [92.0, 0.0]}, primary_kind=selected
+        )
+        lat = next(f for f in epmap.scalar_fields.values() if f.source == "carto:LAT")
+        assert lat.kind == point_primary_kind(epmap) == kind
+        np.testing.assert_array_equal(lat.values, expected)
+        np.testing.assert_array_equal(epmap.get_scalar(PACEMAP_SCORE), [92.0, 0.0])

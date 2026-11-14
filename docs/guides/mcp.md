@@ -115,6 +115,12 @@ stored file paths, so replacing a single field would not be enough.
 | Map names, quantities, units, values, signals | Generally retained; map names and arbitrary fields still require review for identifiers |
 | Every answer | carries `"anonymized": true` |
 
+The flag describes the JSON redaction setting. Download tools write files
+on the MCP host and return the local destination path. The point CSV includes
+source identifiers and tags, and the waveform tool saves the stored Parquet
+bytes, including their metadata. Treat both the download directory and
+subsequent client uploads as part of the project's data perimeter.
+
 Resolving an alias is one query on the machine that holds the data:
 
 ```sql
@@ -202,7 +208,7 @@ UI, where a person is present.
 | `list_studies` | Which studies exist (id, alias, vendor). |
 | `list_maps(study_id)` | A study's maps, and how many points each really holds. |
 | `map_summary(map_id)` | What the map measured: quantities, kinds, units, ranges, attributes. |
-| `area_of_range(map_id, min, max, …)` | Surface area between two values — the low-voltage / scar-area question. |
+| `area_of_range(map_id, min, max, …)` | Surface area in a scalar interval. Choose `method="piecewise_linear"` for contours or `method="openep"` for strict whole-face areas. Record `distance_threshold_mm` and `method` with the result. |
 | `compare_maps(a, b, scalar_name, metric)` | Difference statistics between two maps; `metric="geodesic"` measures along the surface. |
 | `read_points(map_id, limit, offset)` | The acquisition points and their measurements, paged (`limit=0` = all). |
 | `list_waveforms(map_id, limit, offset)` | Which signal windows were recorded (metadata only, paged). |
@@ -219,15 +225,18 @@ The MCP host needs file access and code execution to analyse these downloads;
 the language model itself does not execute calculations merely by receiving
 a path. `fetch_map(inline=True)` can return the full map directly when needed.
 
-Filenames are reduced to basenames and downloaded metadata is passed through
-the same configured redaction process as tool responses. Numerical data remain
-sensitive where institutional rules say so. File download alone does not
-transmit the full file to a model provider, but later host actions may do so.
+Downloads use local basenames. The exported map JSON passes through the
+configured field redaction. Point CSV and original Parquet files retain
+source metadata as described under study identity above. Client uploads
+can transfer downloaded content to a model provider.
 
 `read_points` defaults to 200 points (`limit=0` means all); `list_waveforms`
 defaults to 25 rows and uses a positive limit. `read_waveform` defaults to at
 most 400 returned samples per selected channel, while its statistics use every
 finite sample in the requested interval.
+Both waveform tools return stored per-channel `units`. The summary `unit`
+is populated when all selected channels share a unit and is null for a
+mixed or empty selection. Missing calibration is recorded as `unknown`.
 
 ### The remaining limits
 

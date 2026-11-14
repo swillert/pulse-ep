@@ -20,7 +20,7 @@ from pulse_ep.core.waveform import UNKNOWN_UNIT
 _PREAMBLE = """Export File Version: 5.2
 Export Data Element: {element}
 Exported from Software Version: 6.0.0.683129
-Export from Study: 70538697-25b4-43bd-854c-a9000da6fa96
+Export from Study: 00000000-0000-4000-8000-000000000001
 Export from Segment: Segment A
 Export User Comments: Add comments here
 Export Duration (h:m:s.msec): 00:00:00.150
@@ -38,16 +38,16 @@ ABLATION_IN_PROGRESS : 2
 _ONE_SENSOR = (
     "t_dws,t_secs,t_usecs,t_ref,reliability,totalForce,forceTimeIntegral,alphaAngle,"
     "thetaAngle,cavityDistance1,thermocouple1Temp,ablationCurrent,qStatus\n"
-    " 14:43:09.815,1782225789,814522,0,1,12.5,427,60,267,3.2,37.1,0,0\n"
-    " 14:43:09.835,1782225789,834522,0.02,1,13.0,431,61,268,3.1,37.2,0,0\n"
-    " 14:43:09.855,1782225789,854522,0.04,1,13.4,436,62,269,3.0,37.2,0,0\n"
+    " 00:01:00.815,946684860,814522,0,1,12.5,427,60,267,3.2,37.1,0,0\n"
+    " 00:01:00.835,946684860,834522,0.02,1,13.0,431,61,268,3.1,37.2,0,0\n"
+    " 00:01:00.855,946684860,854522,0.04,1,13.4,436,62,269,3.0,37.2,0,0\n"
 )
 
 _TWO_SENSORS = (
     "t_dws,t_secs,t_usecs,t_ref,reliability,totalForce_0,alphaAngle_0,cavityDistance1_0,"
     "totalForce_1,alphaAngle_1,cavityDistance1_1\n"
-    " 14:43:09.815,1782225789,814522,0,1,12.5,60,3.2,8.1,44,5.0\n"
-    " 14:43:09.835,1782225789,834522,0.02,1,13.0,61,3.1,8.4,45,4.9\n"
+    " 00:01:00.815,946684860,814522,0,1,12.5,60,3.2,8.1,44,5.0\n"
+    " 00:01:00.835,946684860,834522,0.02,1,13.0,61,3.1,8.4,45,4.9\n"
 )
 
 

@@ -12,8 +12,8 @@ The real exports stay outside the repository; only the generated fixtures are
 committed. This is a development tool, not part of the package.
 
     python tools/make_synthetic_fixtures.py \
-        --ensite "data/ensite/2026_07_09_08_55_30.zip" \
-        --carto  /tmp/carto-export \
+        --ensite /path/to/ensite-export \
+        --carto /path/to/carto-export \
         --out    tests/fixtures/synthetic
 """
 
@@ -85,13 +85,13 @@ def _numbers(el, values, per_line: int | None = None) -> None:
         el.text = " " + " ".join(f"{v:g}" for v in flat) + " "
 
 
-def build_ensite(real_zip: str, out_dir: Path) -> None:
+def build_ensite(real_zip: str, out_dir: Path, *, resolution: int = 32, n_points: int = 64) -> None:
     """A DIF export whose structure is the real file's, with synthetic content."""
     src = source_for(real_zip)
     dif_name = sorted(src.list("*Contact_Mapping_Model*.xml"))[0]
     root = etree.fromstring(src.open(dif_name).read())
 
-    verts, tris, volts, _lat = synthetic_mesh()
+    verts, tris, volts, _lat = synthetic_mesh(resolution)
     n_v, n_t = len(verts), len(tris)
 
     for comment in root.xpath("//comment()"):
@@ -120,8 +120,8 @@ def build_ensite(real_zip: str, out_dir: Path) -> None:
     put("Map_color", np.zeros(n_v), n_v)
     put("Map_status", np.zeros(n_v), n_v)  # 0 = valid
     put("Normals", verts / np.linalg.norm(verts, axis=1, keepdims=True), n_v, per_line=3)
-    put("Polygons", tris + 1, n_t * 2, per_line=3)  # DIF indices are 1-based
-    put("Surface_of_origin", np.zeros(n_t * 2), n_t * 2)
+    put("Polygons", tris + 1, n_t, per_line=3)  # DIF indices are 1-based
+    put("Surface_of_origin", np.zeros(n_t), n_t)
     put("Color_high_low", [float(volts.max()), float(volts.min())], 2)
 
     labels = root.find(".//Labels")
@@ -133,14 +133,14 @@ def build_ensite(real_zip: str, out_dir: Path) -> None:
         sig.text = ""
 
     out = _fresh(out_dir / "ensite" / "synthetic_study")
-    (out / "Contact_Mapping_Model.xml").write_bytes(
+    (out / "Contact_Mapping_Model-bipolar.xml").write_bytes(
         etree.tostring(root, xml_declaration=True, encoding="UTF-8", pretty_print=False)
     )
-    _ensite_points(src, out, verts, volts)
-    print(f"  EnSite X: {n_v} vertices, {n_t * 2} triangles -> {out}")
+    _ensite_points(src, out, verts, volts, n_points)
+    print(f"  EnSite X: {n_v} vertices, {n_t} triangles -> {out}")
 
 
-def _ensite_points(src, out: Path, verts, volts) -> None:
+def _ensite_points(src, out: Path, verts, volts, n_points: int) -> None:
     """A Map_PP_bi.csv keeping the real preamble and column header."""
     pp_name = next((n for n in src.list("*Map_PP_*.csv")), None)
     if pp_name is None:
@@ -158,12 +158,13 @@ def _ensite_points(src, out: Path, verts, volts) -> None:
         ln = re.sub(r"(Export from Study:).*", r"\1 synthetic", ln)
         ln = re.sub(r"(Export files Stored in Dir:).*", r"\1 /synthetic/", ln)
         ln = re.sub(r"(Map name:,).*", r"\1synthetic map", ln)
+        ln = re.sub(r"(# mapping pts:,)\d+", rf"\g<1>{n_points}", ln)
         clean.append(ln)
 
     cols = [c.strip() for c in header.split(",")]
     idx = {c: i for i, c in enumerate(cols)}
     rng = np.random.default_rng(20260906)
-    take = rng.choice(len(verts), size=min(64, len(verts)), replace=False)
+    take = rng.choice(len(verts), size=n_points, replace=False)
 
     rows = []
     for k, vi in enumerate(take):
@@ -192,7 +193,7 @@ def _ensite_points(src, out: Path, verts, volts) -> None:
     )
 
 
-def build_carto(real_dir: str, out_dir: Path) -> None:
+def build_carto(real_dir: str, out_dir: Path, *, resolution: int = 32, n_points: int = 64) -> None:
     """A CARTO export whose section headers are copied from the real file.
 
     The section preambles are taken verbatim — they are format documentation,
@@ -202,11 +203,11 @@ def build_carto(real_dir: str, out_dir: Path) -> None:
     """
     real = Path(real_dir)
     # Real CARTO map names carry spaces and dash-separated indices
-    # ("1-1-1-ReLA PaceMap anterior"). A fixture named "1-Synthetic" would
+    # ("1-1-1-Synthetic Chamber Beta"). A fixture named "1-Synthetic" would
     # never exercise a path with a space in it, which is every real export.
     MAP = "1-1-1-Synthetic Left Atrium"  # noqa: N806
     real_lines = next(real.glob("*.mesh")).read_text(errors="ignore").splitlines()
-    verts, tris, volts, lat = synthetic_mesh()
+    verts, tris, volts, lat = synthetic_mesh(resolution)
     normals = verts / np.linalg.norm(verts, axis=1, keepdims=True)
 
     def section(name):
@@ -270,7 +271,7 @@ def build_carto(real_dir: str, out_dir: Path) -> None:
 
     pts = etree.Element("Points", Map_Name=MAP, Map_Index="1", Date="01/01/26", Time="00:00:00")
     rng = np.random.default_rng(20260101)
-    idx = rng.choice(len(verts), size=64, replace=False)
+    idx = rng.choice(len(verts), size=n_points, replace=False)
     for k, vi in enumerate(idx):
         pid, start = 1000 + k, 10000000 + k * 1000
         pfile = f"{MAP}_P{pid}_Point_Export.xml"

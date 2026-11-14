@@ -51,7 +51,7 @@ fprintf('Map id %d\n', mapId);
 
 % --- 2. Fetch it as userdata -------------------------------------------
 % pe_to_openep prints userdata.notes itself, including missing quantities
-% and negative-score encoding for pace maps.
+% and separately named pace-mapping scores.
 userdata = pe_to_openep(baseURL, token, mapId);
 
 % --- 3. What came across ------------------------------------------------
@@ -114,12 +114,7 @@ else
     end
 
     figure;
-    if strcmp(userdata.pulse_ep.surface_activation_kind, 'pacemap_score') && ...
-            any(isfinite(userdata.surface.act_bip(:,1))) && ~isempty(userdata.electric.egmX)
-        drawMap(userdata, 'type', 'act');
-        cb = findall(gcf, 'Type', 'ColorBar');
-        cb.Label.String = 'Pace-match score (negative %)';
-    elseif any(isfinite(bipolar)) && ~isempty(userdata.electric.egmX)
+    if any(isfinite(bipolar)) && ~isempty(userdata.electric.egmX)
         drawMap(userdata, 'type', 'bip');
     else
         drawMap(userdata, 'type', 'none');

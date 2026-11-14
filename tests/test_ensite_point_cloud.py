@@ -23,7 +23,7 @@ from pulse_ep.core.waveform import UNKNOWN_UNIT
 _CLOUD = """Export File Version: 5.16
 Export Data Element: Model_Point_Cloud
 Exported from Software Version: 6.0.0.683129
-Export from Study: 70538697-25b4-43bd-854c-a9000da6fa96
+Export from Study: 00000000-0000-4000-8000-000000000001
 Export from Segment: N/A
 Export Start Time (h:m:s.msec): N/A
 Field Scaling: off
@@ -32,10 +32,10 @@ Number of waves (columns): 8
 Number of samples (rows): 4
 
 Time,raw_x,raw_y,raw_z,trn_x,trn_y,trn_z,respiration_phase
-11:52:57.695,130.415,-54.239,104.847,140.415,-154.239,404.847,EXPIRATION
-11:52:57.775,129.471,-55.151,109.600,139.471,-155.151,409.600,EXPIRATION
-11:52:58.695,132.146,-53.818,105.380,142.146,-153.818,405.380,INSPIRATION
-11:53:57.695,134.565,-52.461,100.636,144.565,-152.461,400.636,UNKNOWN
+00:00:00.000,130.415,-54.239,104.847,140.415,-154.239,404.847,EXPIRATION
+00:00:00.080,129.471,-55.151,109.600,139.471,-155.151,409.600,EXPIRATION
+00:00:01.000,132.146,-53.818,105.380,142.146,-153.818,405.380,INSPIRATION
+00:01:00.000,134.565,-52.461,100.636,144.565,-152.461,400.636,UNKNOWN
 EOF
 """
 

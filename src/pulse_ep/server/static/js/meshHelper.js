@@ -10,6 +10,9 @@ export class MeshHelper {
         this.currentMapName = 'unknown';
         this.currentStudyName = 'unknown';
         this.currentColormap = 'jet';
+        this.currentDistance = 5;
+        this.areaMethod = 'piecewise_linear';
+        this.meshRequestNumber = 0;
         this.isRelative = true;  // see ColormapWidget
         this.clipping = true;
         this.currentDatatype = null; // set from the map's own scalars
@@ -36,7 +39,10 @@ export class MeshHelper {
         // Omit scalar_name entirely when none is chosen yet, so the server
         // picks the map's own primary quantity. Interpolating a null here sent
         // the literal string "null", which no map has a field for.
-        const params = new URLSearchParams({ map_id: mapId, distance: this.currentDistance });
+        const requestNumber = ++this.meshRequestNumber;
+        const overlay = document.getElementById('overlay-text');
+        if (overlay) overlay.textContent = '';
+        const params = new URLSearchParams({ map_id: mapId, distance: this.currentDistance ?? 'none' });
         if (this.currentDatatype) params.set('scalar_name', this.currentDatatype);
         const url = `/get_mesh_data?${params}`;
 
@@ -53,10 +59,7 @@ export class MeshHelper {
             const data = await response.json();
             console.log('Mesh data received:', data);
 
-            // Always clear first. This used to be skipped on a reload, so
-            // changing the datatype or colormap added another mesh on top of
-            // the previous one instead of replacing it.
-            this.clearScene();
+            if (requestNumber !== this.meshRequestNumber) return;
 
             // Fetch the colormap data once and use it for both mesh and points
             const colormapResponse = await fetch(`/colormaps/${this.currentColormap}`, {
@@ -64,6 +67,8 @@ export class MeshHelper {
             });
             const colormapData = await colormapResponse.json();
 
+            if (requestNumber !== this.meshRequestNumber) return;
+            this.clearScene();
             console.log('Colormap data fetched:', colormapData);
             console.log('Intervals:', colormapData.intervals);
 
@@ -95,14 +100,14 @@ export class MeshHelper {
                         maxScalar: maxScalar,
                     });
 
-                    const intervals = colormapData.intervals.map((interval, index) => {
-                        if (index < colormapData.intervals.length - 1) {
-                            return [interval, colormapData.intervals[index + 1]];
-                        }
-                    }).filter(Boolean);
-
-                    console.log('Intervals for area calculation:', intervals);
-                    await this.calculateAreasForIntervals(mapId, intervals);
+                    const intervals = this.areaIntervals(colormapData.intervals, minScalar, maxScalar);
+                    if (intervals.length) {
+                        await this.calculateAreasForIntervals(mapId, intervals, requestNumber,
+                            data.scalar_name ?? this.currentDatatype, data.scalar_unit ?? '');
+                    } else if (overlay) {
+                        overlay.textContent = 'Interval areas unavailable for a constant relative scale.';
+                    }
+                    if (requestNumber !== this.meshRequestNumber) return;
 
                 } else {
                     console.warn('No valid scalar data found in mesh data.');
@@ -226,14 +231,14 @@ export class MeshHelper {
             const range = maxValue - minValue;
             scalarData = scalarData.map(val => {
                 if (val !== null && !isNaN(val)) {
-                    return (val - minValue) / range;
+                    return range > 0 ? (val - minValue) / range : 0;
                 }
                 return val;
             });
 
             // Normalize intervals
             const intervalRange = maxInterval - minInterval;
-            intervals = intervals.map(interval => (interval - minInterval) / intervalRange);
+            intervals = intervals.map(interval => intervalRange > 0 ? (interval - minInterval) / intervalRange : 0);
         }
 
         const linearColor = new THREE.Color();
@@ -254,7 +259,8 @@ export class MeshHelper {
                         if (scalar >= intervals[j] && scalar <= intervals[j + 1]) {
                             if (this.useGradient) {
                                 // Interpolate between colors if gradient is active
-                                const t = (scalar - intervals[j]) / (intervals[j + 1] - intervals[j]);
+                                const width = intervals[j + 1] - intervals[j];
+                                const t = width > 0 ? (scalar - intervals[j]) / width : 0;
                                 color = [
                                     colormapColors[j][0] + t * (colormapColors[j + 1][0] - colormapColors[j][0]),
                                     colormapColors[j][1] + t * (colormapColors[j + 1][1] - colormapColors[j][1]),
@@ -280,9 +286,24 @@ export class MeshHelper {
         return colors;
     }
 
-    async calculateAreasForIntervals(mapId, intervals) {
+    areaIntervals(stops, minScalar, maxScalar) {
+        if (stops.length < 2) return [];
+        let bounds = stops;
+        if (this.isRelative) {
+            const lo = Math.min(...stops);
+            const width = Math.max(...stops) - lo;
+            if (width <= 0 || maxScalar <= minScalar) return [];
+            bounds = stops.map(stop => minScalar + (stop - lo) / width * (maxScalar - minScalar));
+        }
+        return bounds.slice(1).map((upper, i) => [bounds[i], upper]);
+    }
+
+    async calculateAreasForIntervals(mapId, intervals, requestNumber = this.meshRequestNumber,
+                                    scalar = this.currentDatatype, unit = '') {
         const token = localStorage.getItem('token');
         const url = '/calculate_areas_for_intervals';
+        const method = this.areaMethod;
+        const distance = this.currentDistance;
 
         try {
             const response = await fetch(url, {
@@ -295,36 +316,47 @@ export class MeshHelper {
                     map_id: mapId,
                     intervals: intervals,
                     // omitted when unset — the server resolves the map's primary
-                    ...(this.currentDatatype ? { scalar_name: this.currentDatatype } : {}),
-                    distance: this.currentDistance
+                    ...(scalar ? { scalar_name: scalar } : {}),
+                    distance,
+                    method
                 })
             });
 
-            if (!response.ok) {
-                throw new Error('Failed to calculate areas: ' + response.statusText);
-            }
-
             const data = await response.json();
-            this.displayIntervalsAndAreas(intervals, data.areas);
+            if (!response.ok) throw new Error(data.error || response.statusText);
+            const legacy = !Object.hasOwn(data, 'method');
+            if ((legacy ? 'triangle_mean' : data.method) !== method) {
+                throw new Error('The server did not confirm the selected area method.');
+            }
+            if (Object.hasOwn(data, 'distance_threshold_mm') ? data.distance_threshold_mm !== distance : !legacy) {
+                throw new Error('The server did not confirm the selected area radius.');
+            }
+            if (requestNumber === this.meshRequestNumber) {
+                this.displayIntervalsAndAreas(intervals, data.areas, method, distance, scalar, unit);
+            }
         } catch (error) {
-            console.error('Error calculating areas for intervals:', error);
+            if (requestNumber === this.meshRequestNumber) {
+                document.getElementById('overlay-text').textContent = 'Interval areas unavailable: ' + error.message;
+            }
         }
     }
 
-    displayIntervalsAndAreas(intervals, areas) {
+    displayIntervalsAndAreas(intervals, areas, method, distance, scalar, unit) {
         const overlayText = document.getElementById('overlay-text');
         if (!overlayText) {
             console.error('Overlay text element not found');
             return;
         }
 
-        let content = 'Intervals and Areas:\n';
+        const support = distance === null ? 'no distance cutoff' : `distance ≤ ${distance} mm`;
+        let content = `Interval areas (cm²), ${method}, ${support}\n`;
+        if (scalar) content += unit ? `${scalar} (${unit})\n` : `${scalar}\n`;
         for (let i = 0; i < intervals.length; i++) {
             content += `Interval: ${intervals[i].join(' - ')}, Area: ${areas[i]}\n`;
         }
 
         // Ensuring that new lines are rendered correctly in the overlayText
-        overlayText.innerHTML = content.replace(/\n/g, '<br/>');
+        overlayText.textContent = content;
     }
 
     /**

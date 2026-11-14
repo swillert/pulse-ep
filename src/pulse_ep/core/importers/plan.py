@@ -27,6 +27,14 @@ class MapPlan:
     include_points: bool = True  # per-point measurements (default on)
     issues: list[str] = field(default_factory=list)
 
+    # None preserves the release heuristic on historical plans. Explicit
+    # choices come from the acquisition protocol and apply only to this map.
+    carto_primary_kind: str | None = None
+
+    def __post_init__(self):
+        if self.carto_primary_kind not in (None, "activation_time", "pacemap_score"):
+            raise ValueError(f"Invalid CARTO LAT quantity: {self.carto_primary_kind!r}")
+
 
 @dataclass
 class WaveformPlan:

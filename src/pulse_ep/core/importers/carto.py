@@ -46,7 +46,9 @@ CARTO_SOURCE = "carto"
 CARTO_PRIMARY_COLUMN = "LAT"
 
 
-def classify_primary_scalar(values: np.ndarray) -> tuple[str, np.ndarray]:
+def classify_primary_scalar(
+    values: np.ndarray, primary_kind: str | None = None
+) -> tuple[str, np.ndarray]:
     """Decode CARTO's overloaded primary scalar slot.
 
     Export sentinels (absolute value ``>= CARTO_SENTINEL``) are masked to
@@ -61,6 +63,15 @@ def classify_primary_scalar(values: np.ndarray) -> tuple[str, np.ndarray]:
     """
     v = np.asarray(values, dtype=float).copy()
     v[np.abs(v) >= CARTO_SENTINEL] = np.nan
+
+    if primary_kind == ACTIVATION_TIME:
+        return ACTIVATION_TIME, v
+    if primary_kind == PACEMAP_SCORE:
+        # This override applies to CARTO's negative-score LAT encoding only.
+        v[(v < -100) | (v > 0)] = np.nan
+        return PACEMAP_SCORE, -v
+    if primary_kind is not None:
+        raise ValueError(f"Unsupported CARTO LAT quantity: {primary_kind!r}")
 
     finite = v[~np.isnan(v)]
     if finite.size and -100 <= finite.min() < 0 and finite.max() <= 0:
@@ -93,7 +104,9 @@ def _register_unique(epmap, name: str, values: np.ndarray, kind: str, token: str
     epmap.register_scalar(name, values, kind=kind, source=f"{CARTO_SOURCE}:{token}")
 
 
-def register_carto_mesh_scalars(epmap, colors: dict, attributes: dict | None = None) -> None:
+def register_carto_mesh_scalars(
+    epmap, colors: dict, attributes: dict | None = None, primary_kind: str | None = None
+) -> None:
     """Register the **named** per-vertex columns of a CARTO mesh.
 
     The mesh file declares what each column holds (``Unipolar``, ``LAT``,
@@ -121,11 +134,12 @@ def register_carto_mesh_scalars(epmap, colors: dict, attributes: dict | None = N
 
         kind = resolve(CARTO_MESH_COLORS, token)
         if kind == ACTIVATION_TIME:
-            kind, values = classify_primary_scalar(values)
+            kind, values = classify_primary_scalar(values, primary_kind)
         elif kind == PACEMAP_SCORE:
             finite = values[np.isfinite(values)]
-            if finite.size and finite.max() < 0:
+            if finite.size and finite.min() < 0 and finite.max() <= 0:
                 values = -values  # same negative-sign convention as the LAT slot
+            values[(values < 0) | (values > 100)] = np.nan
         _register_unique(epmap, field_name(kind, token), values, kind, token)
 
     # Per-vertex flags (EML / extEML / SCAR): a marked region, not a
@@ -143,6 +157,7 @@ def register_carto_scalars(
     act_bip: np.ndarray | None,
     colors: dict | None = None,
     attributes: dict | None = None,
+    primary_kind: str | None = None,
 ) -> None:
     """Register CARTO's per-vertex scalars as vendor-neutral fields.
 
@@ -157,12 +172,12 @@ def register_carto_scalars(
     EnSite X map answers to. The old names still resolve through
     ``EPMap.get_scalar`` for studies imported before this change.
     """
-    if colors:
-        register_carto_mesh_scalars(epmap, colors, attributes)
+    if colors or (attributes and act_bip is None):
+        register_carto_mesh_scalars(epmap, colors or {}, attributes, primary_kind)
         return
     if act_bip is None:
         return
-    kind, primary = classify_primary_scalar(act_bip[:, 0])
+    kind, primary = classify_primary_scalar(act_bip[:, 0], primary_kind)
     epmap.register_scalar(field_name(kind), primary, kind=kind)
     epmap.register_scalar(field_name(VOLTAGE_BIPOLAR), act_bip[:, 1], kind=VOLTAGE_BIPOLAR)
 
@@ -541,7 +556,7 @@ def _waveform_plan(source: ImportSource, map_names: list[str]) -> WaveformPlan:
     )
 
 
-def populate_carto_mesh(epmap, mesh_file: str) -> None:
+def populate_carto_mesh(epmap, mesh_file: str, primary_kind: str | None = None) -> None:
     """Read a CARTO ``.mesh`` file into ``epmap`` (geometry + scalar fields).
 
     Replaces the former ``EPMap.process_carto_mesh_file`` — mesh parsing is a
@@ -558,7 +573,13 @@ def populate_carto_mesh(epmap, mesh_file: str) -> None:
     epmap.act_bip = mesh.act_bip  # legacy storage (figures / tag_maps read this)
     epmap.normals = mesh.normals
     epmap.uni_imp_frc = mesh.uni_imp_frc
-    register_carto_scalars(epmap, mesh.act_bip, colors=mesh.colors, attributes=mesh.attributes)
+    register_carto_scalars(
+        epmap,
+        mesh.act_bip,
+        colors=mesh.colors,
+        attributes=mesh.attributes,
+        primary_kind=primary_kind,
+    )
 
 
 class CartoImporter:
@@ -628,7 +649,13 @@ class CartoImporter:
         map_filter = (
             "^(?:" + "|".join(re.escape(n) for n in sorted(selected)) + ")$" if selected else None
         )
-        decoded = self._parse(source, map_filter) if selected else []
+        overrides = {
+            (sp.study_name, m.map_name): m.carto_primary_kind
+            for sp in plan.studies
+            for m in sp.maps
+            if m.include and m.carto_primary_kind
+        }
+        decoded = self._parse(source, map_filter, overrides) if selected else []
         by_name = {study.name: study for study in decoded}
         result = []
         for sp in plan.studies:
@@ -663,14 +690,18 @@ class CartoImporter:
     def parse(self, source: ImportSource) -> list[Study]:
         return self._parse(source, None)
 
-    def _parse(self, source: ImportSource, map_filter: str | None) -> list[Study]:
+    def _parse(self, source: ImportSource, map_filter: str | None, overrides=None) -> list[Study]:
         # The existing readers are path-based, so make the data local first
         # (a directory is returned as-is; a ZIP/upload is extracted to temp).
         from pulse_ep.core.importer import discover_carto_exports, import_studies
 
         root = source.materialize()
         study_xmls = discover_carto_exports(root)
-        studies = import_studies(study_xmls, map_filter=map_filter) if study_xmls else []
+        studies = (
+            import_studies(study_xmls, map_filter=map_filter, primary_kinds=overrides)
+            if study_xmls
+            else []
+        )
         studies = [s for s in studies if s is not None]
         for study in studies:
             study.vendor = "carto"

@@ -18,10 +18,13 @@ clients still authenticate with pulse-ep JWTs.
 | Change map attributes through REST | | | ✓ |
 | Register an `admin` or `readonly` account through REST | | | ✓ |
 
-**Standard-user self-registration is open.** Anyone who can reach
-`/register_user` can create a `user` account. Creating an administrator does
-not disable that endpoint. Restrict network access or apply an external
-access-control policy before storing clinical data in a shared deployment.
+All REST account creation requires an administrator token by default.
+The login page directs prospective users to their administrator.
+Installations that previously allowed public registration can restore it
+by setting `PULSE_EP_ALLOW_SELF_REGISTRATION=1` and restarting the service.
+In that mode, visitors can create a standard `user` account with read and
+write access across the database. Changing the registration policy preserves
+existing accounts.
 
 ## Create or update an account
 

@@ -74,8 +74,8 @@ export default class ReportGeneratorController {
 
     const n        = r.map_ids?.length ?? 0;
     const cm       = r.colormap_name || '—';
-    const datatype = r.additional_data?.datatype || 'act';
-    const distance = r.additional_data?.distance ?? 5;
+    const datatype = r.additional_data?.datatype || 'Primary field of each map';
+    const {method, distance} = r.additional_data;
     const status   = r.additional_data?.status;   // generating | ready | error | undefined
     const hasFile  = status === 'ready' && !!r.additional_data?.excel_file;
 
@@ -98,7 +98,7 @@ export default class ReportGeneratorController {
       <div class="report-card-body">
         <div class="row"><i class="fas fa-map-marker-alt"></i><span>${n} map${n !== 1 ? 's' : ''}</span></div>
         <div class="row"><i class="fas fa-palette"></i><span>${cm}</span></div>
-        <div class="row"><i class="fas fa-wave-square"></i><span>${datatype.toUpperCase()} · ${distance} mm</span></div>
+        <div class="row"><i class="fas fa-wave-square"></i><span class="analysis-setting"></span></div>
       </div>
       <div class="report-card-footer">
         <button class="btn-run" ${status === 'generating' ? 'disabled' : ''}>
@@ -109,6 +109,8 @@ export default class ReportGeneratorController {
         <button class="btn-del"><i class="fas fa-trash"></i></button>
       </div>`;
 
+    card.querySelector('.analysis-setting').textContent =
+      `${datatype} · ${method} · ${distance === null ? 'unmasked' : `${distance} mm`}`;
     card.querySelector('.btn-run').addEventListener('click', () => this._generate(r.id, r.report_name, card));
     card.querySelector('.btn-del').addEventListener('click', () => this._delete(r.id, card));
     card.querySelector('.btn-dl')?.addEventListener('click', () => this._download(r.id, r.report_name));

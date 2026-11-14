@@ -50,6 +50,11 @@ export default class DataManagementController {
       ?.addEventListener('click', () => this._closeModal('saveGroupModal'));
     document.getElementById('confirmSaveGroup')
       ?.addEventListener('click', () => this._saveGroup());
+    document.getElementById('groupAreaMethod')?.addEventListener('change', e => {
+      const cutoff = document.getElementById('groupDistance');
+      if (e.target.value === 'openep') cutoff.value = '';
+      else if (cutoff.value === '') cutoff.value = '5';
+    });
 
     document.getElementById('refreshGroupsBtn')
       ?.addEventListener('click', () => this.loadGroups());
@@ -311,6 +316,24 @@ export default class DataManagementController {
       }
     } catch (_) {}
 
+    const scalarSelect = document.getElementById('groupDatatype');
+    scalarSelect.replaceChildren(new Option('Primary field of each map', ''));
+    try {
+      const lists = await Promise.all(Array.from(this.selectedIds, async id => {
+        const response = await this._api('GET', `/epmaps/${id}/scalars`);
+        return response.ok ? (await response.json()).scalars : [];
+      }));
+      for (const field of lists[0]) {
+        if (lists.every(fields => fields.some(f => f.name === field.name && f.unit === field.unit))) {
+          const label = field.unit ? `${field.name} (${field.unit})` : field.name;
+          scalarSelect.add(new Option(label, field.name));
+        }
+      }
+    } catch (_) {
+      toast('Common scalar fields could not be loaded. Each map’s primary field is available.');
+    }
+    document.getElementById('groupAreaMethod').value = 'piecewise_linear';
+    document.getElementById('groupDistance').value = '5';
     const n = this.selectedIds.size;
     document.getElementById('saveGroupSummaryText').textContent =
       `${n} map${n !== 1 ? 's' : ''} will be added to this group.`;
@@ -323,8 +346,11 @@ export default class DataManagementController {
     const cmSel    = document.getElementById('groupColormap');
     const cmId     = cmSel.value || null;
     const cmName   = cmId ? cmSel.options[cmSel.selectedIndex].text : null;
-    const datatype = document.getElementById('groupDatatype')?.value || 'act';
-    const distance = parseFloat(document.getElementById('groupDistance')?.value || '5') || 5;
+    const datatype = document.getElementById('groupDatatype').value || null;
+    const method = document.getElementById('groupAreaMethod').value;
+    const cutoff = document.getElementById('groupDistance');
+    if (!cutoff.reportValidity()) return;
+    const distance = cutoff.value === '' ? null : cutoff.valueAsNumber;
     const mapIds   = Array.from(this.selectedIds);
 
     if (!name) { toast('Please enter a group name', 'error'); return; }
@@ -337,6 +363,7 @@ export default class DataManagementController {
       colormap_id:   cmId,
       colormap_name: cmName,
       datatype,
+      method,
       distance,
       map_ids:       mapIds,
       additional_data: {}
@@ -402,7 +429,11 @@ export default class DataManagementController {
         <div class="group-card-meta">
           <span><i class="fas fa-map-marker-alt"></i> ${n} map${n !== 1 ? 's' : ''}</span>
           <span><i class="fas fa-palette"></i> ${cm}</span>
+          <span class="analysis-setting"></span>
         </div>`;
+      const {method, distance} = g.additional_data;
+      card.querySelector('.analysis-setting').textContent =
+        `${method} · ${distance === null ? 'unmasked' : `${distance} mm`}`;
       const runBtn = card.querySelector('.run');
       runBtn.addEventListener('click', () => this._runGroup(g.id, g.report_name, runBtn));
       card.querySelector('.del').addEventListener('click', () => this._deleteGroup(g.id, card));

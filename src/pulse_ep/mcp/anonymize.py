@@ -17,8 +17,8 @@ no mapping table to keep in sync and to lose: the id is already the handle
 every surface uses, and whoever operates the deployment resolves it in one
 query. A random token would only add a second secret to store.
 
-What is *not* anonymised, deliberately: map names (``1-LA Sinus``,
-``2-1-ReRA Pace posterior``) are anatomy and protocol, they identify a
+What is *not* anonymised, deliberately: map names (``91-Synthetic LA sinus``,
+``2-1-Synthetic Chamber Alpha``) are anatomy and protocol, they identify a
 chamber and not a person — and hiding them would leave the model unable to
 say anything useful about a study. Vendor, quantities, geometry and signal
 values are likewise measurements, not identifiers.

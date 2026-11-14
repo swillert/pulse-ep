@@ -78,7 +78,7 @@ def import_carto_points(path, carto_point_export_filenames):
     )
 
 
-def import_studies(file_path, map_filter=None):
+def import_studies(file_path, map_filter=None, primary_kinds=None):
     """
     Import a study from Carto data.
 
@@ -87,12 +87,12 @@ def import_studies(file_path, map_filter=None):
     :return: The imported study object.
     """
     if isinstance(file_path, str):
-        study = import_carto(file_path, filter=map_filter)
+        study = import_carto(file_path, filter=map_filter, primary_kinds=primary_kinds)
         return [study]
     elif isinstance(file_path, list):
         studies = []
         for path in file_path:
-            study = import_carto(path, filter=map_filter)
+            study = import_carto(path, filter=map_filter, primary_kinds=primary_kinds)
             if study is not None:
                 studies.append(study)
         return studies
@@ -135,7 +135,7 @@ def fill_tags(point_dicts: list[dict], tags_per_point, tag_names: dict[int, str]
         pd["tags"] = [tag_names.get(t, str(t)) for t in tags_per_point[i]]
 
 
-def import_carto(filename: str, filter=None):
+def import_carto(filename: str, filter=None, primary_kinds=None):
     """
     Import Carto data and convert it into a format suitable for further analysis.
 
@@ -198,7 +198,8 @@ def import_carto(filename: str, filter=None):
 
             # Import Mesh file into the map (geometry + vendor-neutral scalars)
             carto_mesh_file = os.path.join(path, filenames[map_index])
-            populate_carto_mesh(epmap, carto_mesh_file)
+            primary_kind = (primary_kinds or {}).get((study.name, epmap.map_name))
+            populate_carto_mesh(epmap, carto_mesh_file, primary_kind=primary_kind)
 
             # Import Carto Points
             carto_points_file = os.path.join(path, epmap.map_name + "_Points_Export.xml")
@@ -241,7 +242,7 @@ def import_carto(filename: str, filter=None):
                     xml_proc.get_tag_names(xml_tree),
                 )
                 epmap.measurement_points = carto_points_to_measurements(
-                    point_dicts, primary_kind=point_primary_kind(epmap)
+                    point_dicts, primary_kind=primary_kind or point_primary_kind(epmap)
                 )
             except Exception as point_conv_error:
                 print(f"Warning: no vendor-neutral points for {epmap.map_name}: {point_conv_error}")

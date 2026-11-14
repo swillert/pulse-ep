@@ -70,6 +70,16 @@ whose times all lie in [-100, 0] can still be ambiguous. Check the quantity,
 sign and source provenance against the acquisition system before analysis.
 Shared field names do not validate a map's clinical interpretation.
 
+In a reviewed import, select the LAT quantity separately for each map.
+Choose activation time when the protocol measured physiological timing, even
+if all values fall between −100 and 0 ms. Choose pace-match percentage for
+a protocol that wrote a negative score into LAT. The corresponding point
+annotations follow the same choice. On the command line, apply
+`--lat-quantity activation_time` or `--lat-quantity pacemap_score` to a
+known homogeneous subset selected with `--map-filter`. The automatic mode
+retains the sign heuristic for older workflows. The named Paso channel is
+independent of this choice.
+
 ## Optional signals
 
 ```bash

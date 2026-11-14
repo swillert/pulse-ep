@@ -135,6 +135,8 @@ nav:
   - Guides:
       - Importing CARTO studies: guides/carto-import.md
       - Importing EnSite X studies: guides/ensite-import.md
+      - Synthetic study collection: guides/synthetic-study-collection.md
+      - Scaling benchmark: guides/scaling-benchmark.md
       - Masking and interpolation: guides/interpolation.md
       - The web viewer: guides/web-viewer.md
       - The MCP server: guides/mcp.md

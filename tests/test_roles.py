@@ -20,8 +20,13 @@ from pulse_ep.server.roles import ADMIN, READONLY, ROLES, USER  # noqa: E402
 
 @pytest.fixture
 def http(monkeypatch):
-    monkeypatch.setenv("PULSE_EP_JWT_SECRET_KEY", "test-only")
+    monkeypatch.setenv("PULSE_EP_JWT_SECRET_KEY", "local-test-key-for-signature-verification")
+    from pulse_ep.core.config import Settings
     from pulse_ep.server import app as app_module
+
+    monkeypatch.delenv("PULSE_EP_ALLOW_SELF_REGISTRATION", raising=False)
+    settings = Settings(_env_file=None)
+    monkeypatch.setattr(app_module, "get_settings", lambda: settings)
 
     # Exceptions must become responses, not propagate: a read endpoint reached
     # without a database is a 500, and "not 403" is exactly what these tests
@@ -126,8 +131,7 @@ def test_registration_cannot_mint_an_administrator(http):
         response = client.post(
             "/register_user", json={"username": "mallory", "password": "x", "role": ADMIN}
         )
-    assert response.status_code == 403
-    assert "administrator" in response.get_json()["msg"]
+    assert response.status_code == 401
 
 
 def test_an_administrator_may_name_the_role(http, monkeypatch):
@@ -175,7 +179,7 @@ def test_an_unknown_role_is_refused_by_name(http):
 )
 def test_invalid_login_and_registration_bodies_are_client_errors(http, path, body):
     with http.test_client() as client:
-        response = client.post(path, json=body)
+        response = client.post(path, json=body, headers=_auth(http, ADMIN))
     assert response.status_code == 400
     assert response.is_json
 
@@ -200,6 +204,91 @@ def test_duplicate_username_is_a_client_error(http, monkeypatch):
 
     monkeypatch.setattr(app_module, "get_db_session", duplicate_session)
     with http.test_client() as client:
-        response = client.post("/register_user", json={"username": "existing", "password": "x"})
+        response = client.post(
+            "/register_user",
+            json={"username": "existing", "password": "x"},
+            headers=_auth(http, ADMIN),
+        )
     assert response.status_code == 400
     assert "already exists" in response.get_json()["msg"]
+
+
+@pytest.mark.parametrize(
+    ("allow_self_registration", "role", "status"),
+    [
+        (False, None, 401),
+        (False, READONLY, 403),
+        (False, USER, 403),
+        (False, ADMIN, 201),
+        (True, None, 201),
+    ],
+)
+def test_registration_policy(http, monkeypatch, allow_self_registration, role, status):
+    from sqlalchemy import create_engine, select
+    from sqlalchemy.orm import Session
+
+    from pulse_ep.core.config import Settings
+    from pulse_ep.core.models import UserModel
+    from pulse_ep.server import app as app_module
+
+    # The isolated users table suffices for registration and login.
+    engine = create_engine("sqlite://")
+    UserModel.__table__.create(engine)
+    monkeypatch.setattr(app_module, "get_db_session", lambda: Session(engine))
+    settings = Settings(_env_file=None, allow_self_registration=allow_self_registration)
+    monkeypatch.setattr(app_module, "get_settings", lambda: settings)
+    credentials = {"username": "researcher", "password": "verification-only"}
+    with http.test_client() as client:
+        headers = _auth(http, role) if role else {}
+        result = client.post("/register_user", headers=headers, json=credentials)
+        assert result.status_code == status
+        login = client.post("/login_user", json=credentials)
+        assert login.status_code == (200 if status == 201 else 401)
+        page = client.get("/login")
+        assert (b'href="/register"' in page.data) is allow_self_registration
+        registration = client.get("/register")
+        if allow_self_registration:
+            assert b'id="registerForm"' in registration.data
+        else:
+            assert registration.status_code == 302
+            assert registration.location == "/login"
+    with Session(engine) as session:
+        roles = session.scalars(select(UserModel.role)).all()
+        assert roles == ([USER] if status == 201 else [])
+    engine.dispose()
+
+
+@pytest.mark.parametrize("value", ["0", "false", "invalid"])
+def test_explicit_self_registration_setting_only_opens_for_recognized_values(monkeypatch, value):
+    from pulse_ep.core.config import Settings
+
+    monkeypatch.setenv("PULSE_EP_ALLOW_SELF_REGISTRATION", value)
+    assert Settings(_env_file=None).allow_self_registration is False
+
+
+@pytest.mark.parametrize("requested_role", [ADMIN, READONLY])
+def test_open_registration_still_requires_an_admin_to_assign_roles(
+    http, monkeypatch, requested_role
+):
+    from pulse_ep.core.config import Settings
+    from pulse_ep.server import app as app_module
+
+    settings = Settings(_env_file=None, allow_self_registration=True)
+    monkeypatch.setattr(app_module, "get_settings", lambda: settings)
+    result = http.test_client().post(
+        "/register_user", json={"username": "guest", "password": "testing", "role": requested_role}
+    )
+    assert result.status_code == 403
+
+
+@pytest.mark.parametrize("configured", [None, "", "replace-me-with-a-random-48-byte-token"])
+def test_missing_or_public_template_secret_uses_a_random_process_key(configured):
+    from pulse_ep.server.app import _signing_key
+
+    with pytest.warns(RuntimeWarning, match="process-local") as warnings:
+        first = _signing_key(configured)
+        second = _signing_key(configured)
+    assert len(warnings) == 2
+    assert first != second
+    assert len(first) >= 43
+    assert _signing_key(first) == first

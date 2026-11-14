@@ -57,8 +57,9 @@ settings are listed separately in the [MCP guide](../guides/mcp.md).
 | `PULSE_EP_HOST`                   | `127.0.0.1`           | string              | Bind address for `pulse-ep-server`; the Docker gunicorn command also reads it.                    |
 | `PULSE_EP_PORT`                   | `5000`                | int                 | HTTP port.                                                        |
 | `PULSE_EP_DEBUG`                  | `false`               | bool                | Flask debug mode. **Never enable in production.**                 |
-| `PULSE_EP_JWT_SECRET_KEY`         | _dev placeholder_     | `SecretStr`         | Signs JWT access tokens. **Required for any non-dev deployment.** |
+| `PULSE_EP_JWT_SECRET_KEY`         | temporary, process-local | `SecretStr`         | Use a generated persistent key shared by the server workers. |
 | `PULSE_EP_BCRYPT_LOG_ROUNDS`      | `12`                  | int (4–20)          | bcrypt cost factor. Higher values increase password-hashing work.        |
+| `PULSE_EP_ALLOW_SELF_REGISTRATION` | `false` | bool | Set to `1` to allow visitors to register a standard account. |
 | `PULSE_EP_CORS_ORIGINS`           | `*`                   | comma-separated     | Allowed CORS origins.                                             |
 | `PULSE_EP_REPORTS_DIR`            | `reports`             | path                | Directory for generated Excel / KML reports.                      |
 | `PULSE_EP_DROP_DIR` | `drop` | path | Directory scanned by the import queue on request. |
@@ -101,11 +102,11 @@ PULSE_EP_CORS_ORIGINS=https://app.example.com,https://staging.example.com
 
 !!! warning "About the JWT secret"
 
-    If `PULSE_EP_JWT_SECRET_KEY` is unset, the server falls back to an
-    obviously insecure dev placeholder **and** emits a `RuntimeWarning`
-    at import time. This keeps tests and import smoke checks green, but
-    it must never be relied on in production. Any non-test deployment
-    must set this variable.
+    A missing key or a public template value generates a temporary random
+    key for the current process and emits a warning. Tokens signed with
+    that key expire on restart and other workers cannot verify them.
+    Run `pulse-ep-init` to generate a persistent key or provision one
+    through your secret store.
 
 ### HTTP server
 
@@ -147,6 +148,7 @@ fresh read.
     PULSE_EP_JWT_SECRET_KEY=…
     PULSE_EP_CORS_ORIGINS=https://app.example.com
     PULSE_EP_BCRYPT_LOG_ROUNDS=12
+    PULSE_EP_ALLOW_SELF_REGISTRATION=0
     ```
 
     Run behind nginx / Caddy / Traefik on the same host. The reverse proxy

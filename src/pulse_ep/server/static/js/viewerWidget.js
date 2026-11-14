@@ -31,12 +31,13 @@ class ViewerWidget {
             meshHelper.loadMesh(mapId, mapName, studyName);
         });
 
-        this.eventEmitter.on('colormapChanged', (colormap, isRelative, clipping, datatype, distance, useGradient) => {
+        this.eventEmitter.on('colormapChanged', (colormap, isRelative, clipping, datatype, distance, useGradient, areaMethod) => {
             meshHelper.currentColormap = colormap;
             meshHelper.isRelative = isRelative;
             meshHelper.clipping = clipping;
             meshHelper.currentDatatype = datatype;
             meshHelper.currentDistance = distance;
+            meshHelper.areaMethod = areaMethod;
             meshHelper.useGradient = useGradient;
             if (meshHelper.currentMapId) {
                 meshHelper.reloadMesh();

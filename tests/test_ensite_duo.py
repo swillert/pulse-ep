@@ -13,7 +13,7 @@ _DUO = (
     "t_dws,t_secs,t_usecs,t_ref,Event ID,ID,Electrode ID,"
     "AutoMark Location X,AutoMark Location Y,AutoMark Location Z,PI,"
     "Expected Burst Count,Actual Burst Count,Average Force,Max Force,Therapy Setting,Duration\n"
-    "14:12:06,1,2,3,0,7,1,65.5,-151.1,-53.6,51.8,5,5,10.7,55.4,Nominal,8.4,\n"  # trailing comma
+    "00:00:01,1,2,3,0,7,1,65.5,-151.1,-53.6,51.8,5,5,10.7,55.4,Nominal,8.4,\n"  # trailing comma
 )
 
 

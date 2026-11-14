@@ -110,7 +110,7 @@ second time unless `--clear` is given.
 A dry run prints the plan:
 
 ```
-study 70538697-25b4-43bd-854c-a9000da6fa96  (vendor=ensite)
+study 00000000-0000-4000-8000-000000000001  (vendor=ensite)
   map Contact_Mapping_Model  verts=65739  fields=['voltage_bipolar']  point-files=8
   waveforms: 6 files ~3.3 MB (include=False)
 ```

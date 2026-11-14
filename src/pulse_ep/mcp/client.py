@@ -11,6 +11,7 @@ would be a second set of rules to keep right.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from math import isfinite
 
 import requests
 
@@ -125,18 +126,46 @@ class PulseEpClient:
         return self.get_json(f"/epmaps/{int(map_id)}/scalars")
 
     def attributes(self, map_id: int) -> dict:
-        return self.post_json("/epmaps/get_attributes", {"map_id": int(map_id)})
+        body = self.post_json("/epmaps/get_attributes", {"map_ids": [int(map_id)]})
+        # The batch endpoint uses JSON object keys, even for one requested map.
+        return {"attributes": (body.get("attributes") or {}).get(str(int(map_id))) or {}}
 
-    def areas(self, map_id: int, intervals: list, scalar_name=None, distance=5) -> dict:
-        return self.post_json(
+    def areas(
+        self,
+        map_id: int,
+        intervals: list,
+        scalar_name=None,
+        distance="default",
+        method="triangle_mean",
+    ) -> dict:
+        result = self.post_json(
             "/calculate_areas_for_intervals",
             {
                 "map_id": int(map_id),
                 "intervals": intervals,
                 "scalar_name": scalar_name,
-                "distance": distance,
+                **({} if distance == "default" else {"distance": distance}),
+                "method": method,
             },
         )
+        if result.get("method", "triangle_mean") != method:
+            raise PulseEpError("The server did not confirm the selected area method.")
+        expected_radius = (
+            (None if method == "openep" else 5.0) if distance == "default" else distance
+        )
+        if "distance_threshold_mm" not in result:
+            if "method" in result or method != "triangle_mean":
+                raise PulseEpError("The server did not confirm the selected area radius.")
+            # Original services returned only areas and applied the request radius.
+            result["distance_threshold_mm"] = expected_radius
+        applied_radius = result["distance_threshold_mm"]
+        if applied_radius != expected_radius or (
+            applied_radius is not None
+            and (type(applied_radius) not in (float, int) or not isfinite(applied_radius))
+        ):
+            raise PulseEpError("The server returned a different area radius.")
+        result.setdefault("method", "triangle_mean")
+        return result
 
     def compare(self, map_a_id: int, map_b_id: int, scalar_name: str, **options) -> dict:
         body = {

@@ -100,9 +100,10 @@ signals. Use that only for an intentional reset.
 ## Institutional deployment
 
 Use a generated JWT secret, non-default database credentials, restricted
-network access and TLS termination at a reverse proxy. The API permits
-standard-user self-registration and uses database-wide roles; the proxy or
-network must enforce the institution's access policy. Keep PostgreSQL and
+network access and TLS termination at a reverse proxy. Set
+`PULSE_EP_ALLOW_SELF_REGISTRATION=0` for administrator-provisioned accounts.
+API roles cover the entire database. Where study access must differ by
+project, use separate deployments and restrict who can reach each. Keep PostgreSQL and
 pgAdmin off public interfaces. MCP is disabled by default; review institutional
 rules before setting `PULSE_EP_MCP_ENABLED=1` and restarting the service.
 

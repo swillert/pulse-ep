@@ -131,7 +131,7 @@ def test_prepare_study_name_matches_what_commit_produces(tmp_path):
 def test_commit_only_imports_the_maps_the_reviewer_kept(tmp_path, monkeypatch):
     seen = {}
 
-    def fake_import_studies(xmls, map_filter=None):
+    def fake_import_studies(xmls, map_filter=None, primary_kinds=None):
         seen["filter"] = map_filter
         return []
 
@@ -198,7 +198,7 @@ def test_commit_applies_selections_per_study_and_exact_map_name(monkeypatch):
         Study("one", [EPMap("LA", "one"), EPMap("la", "one")]),
         Study("two", [EPMap("LA", "two")]),
     ]
-    monkeypatch.setattr(importer, "_parse", lambda source, map_filter: decoded)
+    monkeypatch.setattr(importer, "_parse", lambda source, map_filter, overrides: decoded)
     plan = ImportPlan(
         studies=[
             StudyPlan(

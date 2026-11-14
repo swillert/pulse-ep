@@ -109,7 +109,7 @@ separately installed analysis functions. Waveform channels can be selected
 for OpenEP ECG export; Parquet download retrieves the selected stored window
 in full. The toolbox does not claim arbitrary server-side slicing of signals.
 
-`pe.areas(mapId, intervals, 'ScalarName', name, 'Distance', 5)` calls the shared
+`pe.areas(mapId, intervals, 'ScalarName', name, 'Distance', 5, 'Method', 'piecewise_linear')` calls the shared
 server interval-area calculation; it does not implement another integrator.
 
 ## Direct functions remain supported

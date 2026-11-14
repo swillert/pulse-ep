@@ -23,7 +23,7 @@ from pulse_ep.core.waveform import UNKNOWN_UNIT
 _EXPORT = """Export File Version: 5.4
 Export Data Element: Electrode_Locations
 Exported from Software Version: 6.0.0.683129
-Export from Study: 70538697-25b4-43bd-854c-a9000da6fa96
+Export from Study: 00000000-0000-4000-8000-000000000001
 Export from Segment: Segment A
 Positional Reference Type: system
 
@@ -47,8 +47,8 @@ Number of waves (columns): 20
 Number of samples (rows): 2
 
 t_dws,t_secs,t_usecs,t_ref,reliability,c0x,c0y,c0z,c0_ds,c0_ps,c1x,c1y,c1z,c1_ds,c1_ps
- 14:43:09.815,1782225789,814522,0,1,48.162,-117.186,358.992,32,36864,48.029,-115.577,357.468,32,36864
- 14:43:09.825,1782225789,824522,0.01,1,48.423,-114.066,355.459,32,36864,49.215,-112.434,353.202,32,36864
+ 00:01:00.815,946684860,814522,0,1,48.162,-117.186,358.992,32,36864,48.029,-115.577,357.468,32,36864
+ 00:01:00.825,946684860,824522,0.01,1,48.423,-114.066,355.459,32,36864,49.215,-112.434,353.202,32,36864
 """
 
 
