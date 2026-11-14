@@ -149,7 +149,11 @@ def audit_ensite(name, data, counts):
     for volume, native in zip(reference, decoded, strict=True):
         ep = dif_to_epmap(native, parse_map_descriptor(name), "research-export", "ensite")
         xyz = np.array([float(t) for t in volume.findtext("Vertices").split()]).reshape(-1, 3)
-        faces = np.array([int(t) - 1 for t in volume.findtext("Polygons").split()]).reshape(-1, 3)
+        # Native DIF writes integer indices; the public fixture writes them as 3.0000.
+        polygons = np.array([float(t) for t in volume.findtext("Polygons").split()])
+        if not np.array_equal(polygons, np.round(polygons)):
+            raise ValueError("non-integral polygon index")
+        faces = polygons.astype(np.int64).reshape(-1, 3) - 1
         record_geometry(ep, xyz, faces, counts)
         raw_values = volume.findtext("Map_data", "").split()
         raw_status = volume.findtext("Map_status", "").split()

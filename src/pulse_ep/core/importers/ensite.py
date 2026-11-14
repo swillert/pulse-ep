@@ -9,8 +9,12 @@ Verified DIF quirks handled here (see the project notes):
 - ``<AP_MapViewMatrix>`` is a *display* transform and is NOT applied to the
   stored coordinates; ``<Rotation>/<Scaling>/<Translation>`` are kept as
   registration metadata (identity in the samples seen).
-- ``<Map_data>`` is one scalar per vertex (voltage, mV); ``<Map_status>``
-  codes ``0`` = valid, ``2`` = interpolated → per-scalar validity mask.
+- ``<Map_data>`` is one scalar per vertex. The file names its quantity only in
+  an XML comment in front of the element (``Data values at each vertex of DxL
+  map P-P Voltage (omni)``) and states no unit; see :func:`scalar_kind_for`.
+- ``<Map_status>`` codes, in the words of a 6.0.0.683129 export's own comment:
+  ``0=good, 1=scar (lowV_id), 2=unsampled (beyond InterpDist)``. Only ``0`` is
+  kept as valid in the per-scalar mask.
 """
 
 from __future__ import annotations
@@ -27,6 +31,7 @@ from lxml import etree
 from pulse_ep.core.epmap import EPMap
 from pulse_ep.core.importers.base import register_importer
 from pulse_ep.core.importers.lexicon import (
+    ENSITE_DIF_MAP_LABELS,
     ENSITE_DXL_CHANNELS,
     ENSITE_POINT_COLUMNS,
     ENSITE_POLARITY,
@@ -57,6 +62,8 @@ class DifVolume:
     triangles: np.ndarray  # (M, 3), 0-based
     normals: np.ndarray | None = None
     map_data: np.ndarray | None = None  # (N,) per-vertex scalar
+    #: What the export says the array holds, from the comment in front of it.
+    map_label: str | None = None
     status_mask: np.ndarray | None = None  # (N,) bool, True = valid (not interpolated)
     color_high_low: tuple[float, float] | None = None
     rotation: np.ndarray | None = None
@@ -95,6 +102,45 @@ def dif_volume_names(xml: bytes | str) -> list[str]:
     return names
 
 
+_MAP_LABEL = re.compile(r"Data values at each vertex of\s+(.+)", re.DOTALL)
+_MAP_LABEL_BYTES = re.compile(
+    rb"<!--\s*Data values at each vertex of\s+(.*?)\s*-->\s*<Map_data\b", re.DOTALL
+)
+
+
+def _map_label(map_data_element) -> str | None:
+    """The quantity named in the comment directly in front of ``<Map_data>``.
+
+    EnSite X writes ``<!-- Data values at each vertex of DxL map P-P Voltage
+    (omni) -->`` there. It is the only place a DIF file says what its numbers
+    are, and an element-tree lookup never sees it. Only comments immediately
+    preceding the element count, so a remark elsewhere in the volume cannot
+    type the array.
+    """
+    if map_data_element is None:
+        return None
+    node = map_data_element.getprevious()
+    while node is not None and isinstance(node, etree._Comment):
+        match = _MAP_LABEL.search(node.text or "")
+        if match:
+            return " ".join(match.group(1).split()) or None
+        node = node.getprevious()
+    return None
+
+
+def dif_map_label(xml: bytes | str) -> str | None:
+    """:func:`_map_label` of a file's first ``<Map_data>``, without parsing the mesh.
+
+    ``prepare`` uses it so that the plan shows the same quantity ``commit``
+    will store.
+    """
+    data = xml.encode() if isinstance(xml, str) else xml
+    match = _MAP_LABEL_BYTES.search(data)
+    if match is None:
+        return None
+    return " ".join(match.group(1).decode("utf-8", "replace").split()) or None
+
+
 def parse_dif(xml: bytes | str) -> list[DifVolume]:
     """Parse DIF XML bytes into one :class:`DifVolume` per ``<Volume>``."""
     data = xml.encode() if isinstance(xml, str) else xml
@@ -113,7 +159,8 @@ def parse_dif(xml: bytes | str) -> list[DifVolume]:
         if normals is not None:
             normals = normals.reshape(-1, 3)
 
-        map_data = _floats(vol.find("Map_data"))
+        map_data_element = vol.find("Map_data")
+        map_data = _floats(map_data_element)
         status = _floats(vol.find("Map_status"))
         status_mask = None if status is None else (status == 0.0)
 
@@ -131,6 +178,7 @@ def parse_dif(xml: bytes | str) -> list[DifVolume]:
                 triangles=triangles,
                 normals=normals,
                 map_data=map_data,
+                map_label=_map_label(map_data_element),
                 status_mask=status_mask,
                 color_high_low=color_high_low,
                 rotation=_floats(vol.find("Rotation")),
@@ -192,19 +240,55 @@ def parse_map_descriptor(filename: str) -> dict:
     return desc
 
 
-def scalar_kind_for(descriptor: dict) -> str:
-    """Use the quantity token or polarity convention recorded in the export name.
+def scalar_kind_for(descriptor: dict, map_label: str | None = None) -> str:
+    """The quantity of a DIF ``Map_data`` array, from the export's own statements.
 
-    A generic DIF model carries bare numbers in Map_data. The accompanying
-    DxL tables can describe several different quantities on the same geometry.
-    Neither those tables nor the numerical range identifies the surface field.
+    Two statements exist. The file name can carry a quantity token or a
+    polarity suffix (``…_LAT-bipolar``, ``…-unipolar``). The file itself names
+    the array in the comment in front of ``<Map_data>`` (``map_label``). The
+    name is consulted first, as before; a bare ``Contact_Mapping_Model.xml``
+    says nothing, and then a label listed in
+    :data:`~pulse_ep.core.importers.lexicon.ENSITE_DIF_MAP_LABELS` decides.
+
+    The accompanying DxL tables are not used: one map exports a table per
+    channel on the same geometry, so their presence does not say which channel
+    the surface shows. Nor is the numerical range. An array that neither the
+    name nor a known label identifies stays :data:`UNKNOWN`.
     """
     tokens = re.split(r"[_\-\s]+", descriptor.get("raw_name", "").casefold())
     quantities = {ENSITE_DXL_CHANNELS[t] for t in tokens if t in ENSITE_DXL_CHANNELS}
     if quantities:
         return quantities.pop() if len(quantities) == 1 else UNKNOWN
     polarity = descriptor.get("polarity")
-    return resolve(ENSITE_POLARITY, polarity) if polarity else UNKNOWN
+    kind = resolve(ENSITE_POLARITY, polarity) if polarity else UNKNOWN
+    if kind == UNKNOWN and map_label:
+        kind = resolve(ENSITE_DIF_MAP_LABELS, map_label)
+    return kind
+
+
+def _field_source(source: str, map_label: str | None) -> str:
+    """Provenance of a surface field, with the export's label for the array.
+
+    The kind vocabulary is coarser than the vendor's — an omnipolar
+    peak-to-peak voltage is stored as bipolar voltage — so the label is kept
+    verbatim beside it.
+    """
+    return f"{source} [DIF: {map_label}]" if map_label else source
+
+
+def _typing_issues(name: str, descriptor: dict, map_label: str | None) -> list[str]:
+    """Say so in the plan when a surface array could not be typed.
+
+    A field without a quantity has no unit, and a threshold applied to it means
+    nothing; the reviewer of the plan is the last person who can notice.
+    """
+    if scalar_kind_for(descriptor, map_label) != UNKNOWN:
+        return []
+    said = f"DIF label {map_label!r} is not in the lexicon" if map_label else "no DIF label"
+    return [
+        f"{Path(name).name}: Map_data quantity not identified (file name says nothing, {said}); "
+        "stored as 'ensite_map_data' without a unit"
+    ]
 
 
 def dif_to_epmap(volume: DifVolume, descriptor: dict, study_name: str, source: str) -> EPMap:
@@ -217,13 +301,13 @@ def dif_to_epmap(volume: DifVolume, descriptor: dict, study_name: str, source: s
         normals=volume.normals,
     )
     if volume.map_data is not None:
-        kind = scalar_kind_for(descriptor)
+        kind = scalar_kind_for(descriptor, volume.map_label)
         epmap.register_scalar(
             field_name(kind, "ensite_map_data"),
             volume.map_data,
             kind=kind,
             status_mask=volume.status_mask,
-            source=source,
+            source=_field_source(source, volume.map_label),
         )
     return epmap
 
@@ -297,13 +381,13 @@ def merge_dif_group(items: list[tuple[str, DifVolume]], study_name: str, source:
             raise GeometryMismatch(f"{name} geometry differs from {base_name}")
         if vol.map_data is None:
             continue
-        kind = scalar_kind_for(parse_map_descriptor(name))
+        kind = scalar_kind_for(parse_map_descriptor(name), vol.map_label)
         epmap.register_scalar(
             field_name(kind, "ensite_map_data"),
             vol.map_data,
             kind=kind,
             status_mask=vol.status_mask,
-            source=source,
+            source=_field_source(source, vol.map_label),
         )
     return epmap
 
@@ -724,6 +808,22 @@ _POINT_COLUMNS = ("pp", "unipoleMaxPP", "correctedLAT", "correlationCoefficient"
 _MAP_PP_SENTINEL = 9000.0  # adjTime uses 10000 as "no annotation"
 
 
+#: ``PP_omni``, ``LAT_omni``: the suffix of a map acquired with omnipolar
+#: (HD grid) electrograms. Decoded here and not in :func:`split_polarity`,
+#: which also groups DIF *files* into bi/uni pairs — an ``-omni`` file must not
+#: start merging into such a pair on the strength of a point-table fix.
+_DXL_OMNI_SUFFIX = re.compile(r"[-_ ]omni(?:polar)?$", re.IGNORECASE)
+
+
+def _dxl_channel(map_type: str) -> tuple[str, str | None]:
+    """``Map type:`` -> ``(channel token, polarity)``; polarity may be ``"omni"``."""
+    match = _DXL_OMNI_SUFFIX.search(map_type.strip())
+    if match:
+        return map_type.strip()[: match.start()], "omni"
+    channel, polarity = split_polarity(map_type)
+    return channel or map_type, polarity
+
+
 def _dxl_quantity(map_type: str) -> str:
     """The quantity a DxL ``Map type:`` denotes (e.g. ``CFEmean_bi`` -> cfe_mean).
 
@@ -740,8 +840,7 @@ def _dxl_quantity(map_type: str) -> str:
     to split on the last underscore itself, which is the arrangement that let
     grouping and the descriptor disagree about a filename once already.
     """
-    channel, polarity = split_polarity(map_type)
-    token = channel or map_type
+    token, polarity = _dxl_channel(map_type)
     if token.strip().casefold() in ENSITE_POLARITY_CHANNELS:
         return resolve(ENSITE_POLARITY, polarity or "")
     return resolve(ENSITE_DXL_CHANNELS, token)
@@ -764,8 +863,8 @@ def _dxl_measurement_name(map_type: str, kind: str, value_col: str) -> str:
     is suffixed, so the two can no longer collide.
     """
     name = field_name(kind, value_col)
-    channel, polarity = split_polarity(map_type)
-    if (channel or map_type).strip().casefold() in ENSITE_POLARITY_CHANNELS:
+    channel, polarity = _dxl_channel(map_type)
+    if channel.strip().casefold() in ENSITE_POLARITY_CHANNELS:
         return name
     return f"{name}_uni" if polarity == "unipolar" else name
 
@@ -1301,8 +1400,17 @@ class EnsiteImporter:
             issues = ["vertex counts differ across grouped files"] if len(distinct) > 1 else []
             scalar_fields = {}
             for f in files:
-                kind = scalar_kind_for(parse_map_descriptor(f))
+                descriptor = parse_map_descriptor(f)
+                # Only an untyped name needs the file read for its label.
+                label = None
+                if scalar_kind_for(descriptor) == UNKNOWN:
+                    try:
+                        label = dif_map_label(source.open(f).read())
+                    except OSError:
+                        label = None
+                kind = scalar_kind_for(descriptor, label)
                 scalar_fields[field_name(kind, "ensite_map_data")] = kind
+                issues += _typing_issues(f, descriptor, label)
             points_files = _points_files_for(source, files)
             maps.append(
                 MapPlan(

@@ -61,11 +61,18 @@ defaults change; they are listed under *Changed* and *Security*.
   shown. A report created in the browser without a chosen quantity uses each
   map's primary field instead of `act`.
 - EnSite X: the quantity of a DIF surface field is taken from the file name
-  only — a DxL token (`LAT`, `Score`, …) or a polarity suffix. A file named
-  `Contact_Mapping_Model.xml` now imports its `Map_data` as `ensite_map_data`
-  with kind `unknown` and no unit; 0.6.0 imported it as `voltage_bipolar` in
-  mV. Maps already stored keep their fields. A bipolar/unipolar pair is merged
-  into one map only when the triangles agree as well as the vertices.
+  (a DxL token such as `LAT` or `Score`, or a polarity suffix) and, when the
+  name says nothing, from the label the file itself carries in the comment
+  before `<Map_data>` ("Data values at each vertex of DxL map …"). The label
+  `P-P Voltage (omni)` maps to `voltage_bipolar` in mV and is kept verbatim in
+  the field's source. An array with neither is imported as `ensite_map_data`
+  with kind `unknown` and no unit, and the import plan reports it; 0.6.0 typed
+  every such array as `voltage_bipolar`. `_omni` point tables resolve like
+  `_bi` tables. Maps already stored keep their fields. A bipolar/unipolar pair
+  is merged into one map only when the triangles agree as well as the vertices.
+- SQLAlchemy is limited to the 2.0 series. Version 2.1 resolves a bare
+  `postgresql://` URL to psycopg 3, which is not a dependency, so
+  `pulse-ep-init` failed on a fresh install with the documented URL.
 - OpenEP export no longer writes pace-match scores into timing slots, which
   0.6.0 introduced: `surface.act_bip(:,1)` and `mapAnnot` are NaN where only a
   score was measured, and the scores are in `surface.signalMaps` and
@@ -92,6 +99,12 @@ defaults change; they are listed under *Changed* and *Security*.
   the file contains.
 
 ### Fixed
+
+- `tools/audit_native_surfaces.py` rejected the public EnSite X fixture, whose
+  polygon indices are written as `3.0000`; it now accepts integral values in
+  either notation. A test runs the audit on both public fixtures.
+- The `Map_status` codes of EnSite X are documented as the export states them
+  (0 good, 1 scar, 2 unsampled).
 
 - `interpolate_scalar_values(…, distance_threshold=None)` on a map with
   measurement positions returns the unmasked field instead of raising.

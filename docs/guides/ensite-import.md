@@ -11,7 +11,7 @@ and DxL CSV tables. pulse-ep reads these:
 
 | File | What it becomes |
 | ---- | --------------- |
-| `Contact_Mapping_Model*.xml` | An EP map: geometry plus its per-vertex voltage field. |
+| `Contact_Mapping_Model*.xml` | An EP map: geometry plus its per-vertex field (see [What the surface field is](#what-the-surface-field-is)). |
 | `Model_Groups.xml` | Chamber shells, as geometry-only anatomy maps. |
 | `difNNN.xml` | The CT segmentation — endocardium, wall-thickness shells, channels, fat infiltration — likewise as anatomy maps. |
 | `Contact_Mapping/Map_*.csv` | The map's measurement points, one DxL channel per file. |
@@ -37,6 +37,30 @@ identical geometry. pulse-ep merges them into **one** map carrying both
 `voltage_bipolar` and `voltage_unipolar`. If the grouped files turn out
 not to share vertices, they are kept separate instead of merged blindly.
 
+## What the surface field is
+
+A DIF file stores one number per vertex in `<Map_data>` and no unit. What
+the numbers are is stated in two places, and pulse-ep uses only these:
+
+1. **The file name**, when it carries a quantity token or a polarity suffix
+   (`…_LAT-bipolar.xml`, `…-unipolar.xml`).
+2. **The comment in front of `<Map_data>`**, when the name says nothing. A
+   bare `Contact_Mapping_Model.xml` from console build 6.0.0.683129 reads
+   `<!-- Data values at each vertex of DxL map P-P Voltage (omni) -->`; that
+   label is stored as `voltage_bipolar` in mV and kept verbatim in the
+   field's `source`, so the omnipolar origin stays visible.
+
+Labels are matched against a short list in the vendor lexicon
+(`ENSITE_DIF_MAP_LABELS`). A label that is not listed, or a file with
+neither statement, is imported as `ensite_map_data` with kind `unknown`
+and no unit, and the plan carries an issue saying so. The DxL point tables
+are not used for this: one map exports a table per channel on the same
+geometry, so their presence does not say which channel the surface shows.
+
+`<Map_status>` is kept as a validity mask. In the export's own words the
+codes are `0=good, 1=scar (lowV_id), 2=unsampled (beyond InterpDist)`;
+only `0` counts as valid.
+
 ## Measurement points
 
 A map exports its point set **once per DxL channel** — the same columns
@@ -45,7 +69,7 @@ merges them back into one set of points, each carrying every measurement:
 
 | `Map type:` | Quantity | Unit |
 | ----------- | -------- | ---- |
-| `PP_bi` / `PP_uni` / `PP_omni` | `voltage_bipolar` / `voltage_unipolar` | mV |
+| `PP_bi`, `PP_omni` / `PP_uni` | `voltage_bipolar` / `voltage_unipolar` | mV |
 | `LAT` | `activation_time` | ms |
 | `Score` | `map_score` | — |
 | `CFEmean` | `cfe_mean` | ms |
@@ -54,9 +78,11 @@ merges them back into one set of points, each carrying every measurement:
 | `PFreq` | `peak_frequency` | Hz |
 | `PNeg` | `voltage_peak_negative` | mV |
 
-A channel this list does not cover is still imported, under the export's
-own column name with kind `unknown`, so nothing is lost while the
-vocabulary catches up.
+The suffix after the channel (`_bi`, `_uni`, `_omni`) names the electrogram
+the channel was measured on. A channel this list does not cover — `CV`,
+`CVConfidence`, `CVEaConfidence` in an omnipolar export — is still imported,
+under the export's own column name with kind `unknown`, so nothing is lost
+while the vocabulary catches up.
 
 !!! warning "`adjTime` is not activation time"
 
