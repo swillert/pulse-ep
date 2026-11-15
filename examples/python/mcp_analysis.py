@@ -66,7 +66,12 @@ async def analyse(map_id: int):
                 "downloaded_points": len(rows),
                 "finite_point_values": len(values),
                 "point_voltage_median_mv": statistics.median(values),
-                "anonymized": all(x["anonymized"] for x in (summary, area, download)),
+                # The replies pass the anonymiser; the point CSV is the stored
+                # data and does not, which the download reply states.
+                "replies_anonymized": all(
+                    x.get("reply_anonymized", x["anonymized"]) for x in (summary, area, download)
+                ),
+                "downloaded_file_anonymized": download["file_anonymized"],
             }
 
 

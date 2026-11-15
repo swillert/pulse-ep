@@ -105,7 +105,7 @@ client can do.
 
 ```bash
 # Run a self-contained synthetic walkthrough — no database needed
-git clone https://github.com/swillert/pulse-ep.git
+git clone --branch v0.7.0 https://github.com/swillert/pulse-ep.git
 cd pulse-ep && pip install -e "."
 pulse-ep-demo
 ```
@@ -141,7 +141,7 @@ The DOI below is the *concept* DOI — it always resolves to the latest
 version; use a release's own DOI to pin an exact one. Machine-readable
 metadata is in
 [`CITATION.cff`](https://github.com/swillert/pulse-ep/blob/main/CITATION.cff),
-and the accompanying software paper is in preparation for *SoftwareX*.
+and the accompanying software paper is under review at *SoftwareX*.
 
 ```bibtex
 @software{willert_pulse_ep,

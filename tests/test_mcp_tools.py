@@ -163,7 +163,7 @@ class FakeClient:
             "map": {
                 "name": "2-1-Synthetic Chamber Alpha",
                 "study_name": REAL,
-                "mesh_file": "/data/uksh/2-1-Synthetic Chamber Alpha.mesh",
+                "mesh_file": "/data/site/2-1-Synthetic Chamber Alpha.mesh",
             },
             "study": {"id": 12, "name": REAL},
             "mesh_data": {
@@ -353,7 +353,7 @@ def test_a_written_file_is_anonymised_like_every_other_answer(tmp_path):
     text = (tmp_path / "map-1.json").read_text()
     assert REAL not in text
     assert "study/12" in text
-    assert "/data/uksh" not in text
+    assert "/data/site" not in text
 
 
 def test_fetch_map_inline_returns_the_payload_and_its_size(tmp_path):
@@ -427,16 +427,67 @@ def test_mcp_waveform_units_follow_the_stored_channels(tmp_path):
     assert tools.read_waveform(7, channels=["aux"])["unit"] == "unknown"
 
 
-def test_json_redaction_indicator_does_not_describe_the_downloaded_file(tmp_path):
+def test_a_reply_does_not_vouch_for_a_file_that_was_not_redacted(tmp_path):
+    """The stored Parquet keeps its metadata, so the reply must not say "anonymized"."""
     from pulse_ep.core.waveform import waveform_from_parquet
 
     wave = _window()
     wave.meta["patient_name"] = "synthetic sentinel"
     tools = Tools(FakeClient(wave), Anonymiser(), download_dir=tmp_path)
     result = tools.fetch_waveform(7)
-    assert result["anonymized"] is True
-    assert "synthetic sentinel" not in json.dumps(result)
+    # The file is the stored one …
     assert waveform_from_parquet(result["path"]).meta["patient_name"] == "synthetic sentinel"
+    # … and the reply says so, while its own fields are redacted.
+    assert result["anonymized"] is False
+    assert result["file_anonymized"] is False
+    assert result["reply_anonymized"] is True
+    assert "did not pass the anonymiser" in result["anonymization_note"]
+    assert "synthetic sentinel" not in json.dumps(result)
+
+
+def test_point_csv_reply_says_the_file_is_not_redacted(tmp_path):
+    tools = Tools(FakeClient(), Anonymiser(), download_dir=tmp_path)
+    result = tools.fetch_points(1)
+    assert "Scar" in Path(result["path"]).read_text()  # tags are written as stored
+    assert (result["anonymized"], result["reply_anonymized"], result["file_anonymized"]) == (
+        False,
+        True,
+        False,
+    )
+    assert "anonymization_note" in result
+
+
+def test_a_redacted_map_file_is_flagged_as_redacted(tmp_path):
+    tools = Tools(FakeClient(), Anonymiser(), download_dir=tmp_path)
+    result = tools.fetch_map(1)
+    assert (result["anonymized"], result["reply_anonymized"], result["file_anonymized"]) == (
+        True,
+        True,
+        True,
+    )
+    assert "anonymization_note" not in result
+
+
+def test_with_the_anonymiser_off_no_part_of_a_download_is_flagged_redacted(tmp_path):
+    tools = Tools(FakeClient(), Anonymiser(enabled=False), download_dir=tmp_path)
+    for result in (tools.fetch_map(1), tools.fetch_points(1), tools.fetch_waveform(7)):
+        assert (result["anonymized"], result["reply_anonymized"], result["file_anonymized"]) == (
+            False,
+            False,
+            False,
+        )
+        assert "anonymization_note" not in result
+
+
+@pytest.mark.parametrize("inline", [False, True])
+def test_fetch_map_redacts_the_study_name_in_a_session_that_never_listed_studies(tmp_path, inline):
+    """The first call of a session: the anonymiser has not been told any name yet."""
+    tools = Tools(FakeClient(), Anonymiser(), download_dir=tmp_path)
+    result = tools.fetch_map(1, inline=inline)
+    handed_over = json.dumps(result) + ("" if inline else Path(result["path"]).read_text())
+    assert result["anonymized"] is True
+    assert REAL not in handed_over
+    assert "study/12" in handed_over
 
 
 def test_a_filename_cannot_escape_the_download_directory(tmp_path):

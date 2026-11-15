@@ -49,7 +49,7 @@ native_cm2 = epmap.calculate_areas_for_intervals(
 )[0]
 ```
 
-For a new analysis that asks how much of a linearly interpolated voltage map is below threshold, select `piecewise_linear`. It clips each complete triangle at the isovalue. `triangle_mean` reproduces pulse-ep's historical use of partial faces. Report the scalar and its unit, interval boundaries, method and distance mask. The [worked example](../../examples/python/compare_interval_methods.py) runs all three on the two redistributable vendor fixtures without a database.
+For a new analysis that asks how much of a linearly interpolated voltage map is below threshold, select `piecewise_linear`. It clips each complete triangle at the isovalue. `triangle_mean` reproduces pulse-ep's historical use of partial faces. Report the scalar and its unit, interval boundaries, method and distance mask. The [worked example](https://github.com/swillert/pulse-ep/blob/main/examples/python/compare_interval_methods.py) runs all three on the two redistributable vendor fixtures without a database.
 
 The bundled demo runs these analyses and independently checks both areas:
 

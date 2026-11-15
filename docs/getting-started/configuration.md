@@ -57,7 +57,7 @@ settings are listed separately in the [MCP guide](../guides/mcp.md).
 | `PULSE_EP_HOST`                   | `127.0.0.1`           | string              | Bind address for `pulse-ep-server`; the Docker gunicorn command also reads it.                    |
 | `PULSE_EP_PORT`                   | `5000`                | int                 | HTTP port.                                                        |
 | `PULSE_EP_DEBUG`                  | `false`               | bool                | Flask debug mode. **Never enable in production.**                 |
-| `PULSE_EP_JWT_SECRET_KEY`         | temporary, process-local | `SecretStr`         | Use a generated persistent key shared by the server workers. |
+| `PULSE_EP_JWT_SECRET_KEY`         | _none_                | `SecretStr`         | Signs access tokens. Required under gunicorn (the Docker image): the service does not start there without it. `pulse-ep-server` falls back to a temporary key. |
 | `PULSE_EP_BCRYPT_LOG_ROUNDS`      | `12`                  | int (4–20)          | bcrypt cost factor. Higher values increase password-hashing work.        |
 | `PULSE_EP_ALLOW_SELF_REGISTRATION` | `false` | bool | Set to `1` to allow visitors to register a standard account. |
 | `PULSE_EP_CORS_ORIGINS`           | `*`                   | comma-separated     | Allowed CORS origins.                                             |
@@ -102,11 +102,21 @@ PULSE_EP_CORS_ORIGINS=https://app.example.com,https://staging.example.com
 
 !!! warning "About the JWT secret"
 
-    A missing key or a public template value generates a temporary random
-    key for the current process and emits a warning. Tokens signed with
-    that key expire on restart and other workers cannot verify them.
-    Run `pulse-ep-init` to generate a persistent key or provision one
-    through your secret store.
+    Every server process must sign with the same key, or one worker rejects
+    the tokens another issued. The key counts as missing when the variable is
+    unset, empty or one of the example values that this documentation and
+    earlier `.env.example` files showed.
+
+    - Behind **gunicorn** — the server of the Docker image, which starts two
+      workers — the application refuses to load without a key. gunicorn exits
+      with `Worker failed to boot`, and the log states the reason. uWSGI and
+      mod_wsgi are recognised in the same way; that path has not been run.
+    - The development server **`pulse-ep-server`** is a single process. Without
+      a key it warns and signs with a random key that ends at its restart.
+
+    Run `pulse-ep-init` to write a generated key into `.env`, or provision
+    one through your secret store. See the
+    [deployment security checklist](../guides/deployment-checklist.md#3-signing-key).
 
 ### HTTP server
 
@@ -152,18 +162,21 @@ fresh read.
     ```
 
     Run behind nginx / Caddy / Traefik on the same host. The reverse proxy
-    terminates TLS and forwards to `127.0.0.1:5000`.
+    terminates TLS and forwards to `127.0.0.1:5000`. Work through the
+    [deployment security checklist](../guides/deployment-checklist.md) before
+    opening the service to others.
 
 ??? example "Local development against a Docker Postgres"
 
     ```bash
     PULSE_EP_DATABASE_URL=postgresql://pulse:pulse@localhost:5432/pulse
-    PULSE_EP_JWT_SECRET_KEY=dev-only-not-secret
     PULSE_EP_DEBUG=1
     ```
 
     Bring up the database with `docker compose up -d`, then run the
-    server in-process with `pulse-ep-server`.
+    server in-process with `pulse-ep-server`. Without a key it signs with a
+    temporary one, so a restart ends every session; `pulse-ep-init` writes a
+    lasting key if that is inconvenient.
 
 ??? example "Migrating from a legacy pulse-ultimate `config.ini`"
 

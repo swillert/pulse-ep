@@ -20,7 +20,7 @@ independent surfaces:
 
 | Subpackage | Role |
 |---|---|
-| `pulse_ep.core` | Domain models (`EPMap`, `Study`, `ScalarField`, `MeasurementPoint`, `PlacedPoint`), SQLAlchemy ORM, mesh processing, area integration, geodesic distances (Heat Method), scattered-data `interpolation`, map-vs-map comparison, out-of-database `waveform` storage, the role vocabulary, the import queue and drop-directory watcher, typed config (`Settings`). |
+| `pulse_ep.core` | Domain models (`EPMap`, `Study`, `ScalarField`, `MeasurementPoint`, `PlacedPoint`), SQLAlchemy ORM, mesh processing, interval-area rules (`surface_area`: `triangle_mean`, `piecewise_linear`, `openep`, and the one check of the measurement-distance threshold), geodesic distances (Heat Method), scattered-data `interpolation`, map-vs-map comparison, the OpenEP export (`openep`, `openep_io`), out-of-database `waveform` storage, the role vocabulary, the import queue and drop-directory watcher, typed config (`Settings`). |
 | `pulse_ep.core.importers` | Everything vendor-specific: `carto`, `carto_signal` (its per-point ECG windows), `ensite`, the `lexicon` (per-vendor token → quantity), `source` (directory / ZIP / 7-Zip transport) and `plan` (the reviewable `ImportPlan`). |
 | `pulse_ep.server` | Flask app, JWT auth and role enforcement, REST API, the Three.js viewer and the import review UI (static frontend). |
 | `pulse_ep.mcp` | The MCP server: read-only tools for an AI client, the anonymiser that decides what may leave the deployment, and a REST client — it holds no privileged path of its own. |
@@ -91,17 +91,29 @@ Two rules keep the vocabulary honest:
 
 Value-based decoding — CARTO's sign convention for its overloaded primary
 slot, EnSite X's export sentinels — inspects data rather than names and
-stays in the vendor importer, not the lexicon.
+stays in the vendor importer, not the lexicon. Where values decide the
+quantity, the field says so: `ScalarField.kind_basis` is `declared` when
+the operator stated what the CARTO `LAT` slot holds and `inferred` when its
+sign did.
+
+The area of a scalar band is computed in one place, `core.surface_area`,
+on per-face vertex values and face areas; `EPMap.calculate_areas_for_intervals`
+applies the distance mask first and then one of its three rules, and the
+REST endpoint, the report worker and the MCP tool call that method. The
+reply names the field, kind and unit that were evaluated and whether the
+mask took effect.
 
 ## 5 Cross-cutting design choices
 
 - **Lazy initialisation everywhere.** Importing `pulse_ep` must not
   require a database connection or a configured server. `engine` and
   `Session` are constructed on first use; failure surfaces at the call
-  site, not at import time. The same pattern applies in
-  `pulse_ep.server.app` — the module is importable without a JWT
-  secret, falling back to a clearly insecure dev placeholder with a
-  runtime warning.
+  site, not at import time. `pulse_ep.server.app` is importable without
+  a JWT secret in a single process (tests, `pulse-ep-server`): it then
+  signs with a random key of that process and warns. Under a
+  multi-process WSGI server it is deliberately *not* importable without
+  one — a key per worker makes every worker reject the others' tokens,
+  so gunicorn fails at start instead of the service failing at random.
 - **12-factor configuration.** All settings live in
   `pulse_ep.core.config.Settings` (pydantic-settings). Resolution
   order: process env (`PULSE_EP_*`) → `.env` file → legacy

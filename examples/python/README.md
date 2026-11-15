@@ -68,4 +68,4 @@ Downloaded point tables can contain sensitive data and remain local.
 
 ## Compare low-voltage area methods
 
-Run `python examples/python/compare_interval_methods.py` from a revision checkout with pulse-ep installed. It imports the paired synthetic maps, then prints the low-voltage area in cm² for all three methods on the unmasked maps and with a 5 mm cutoff. The JSON output records the vendor, method and radius. On the unmasked CARTO fixture the OpenEP-compatible area is 2.568303 cm² and the contour area is 2.517727 cm².
+Run `python examples/python/compare_interval_methods.py` from a source checkout with pulse-ep installed. It imports the paired synthetic maps, then prints the low-voltage area in cm² for all three methods on the unmasked maps and with a 5 mm cutoff. The JSON output records the vendor, method and radius. On the unmasked CARTO fixture the OpenEP-compatible area is 2.568303 cm² and the contour area is 2.517727 cm².

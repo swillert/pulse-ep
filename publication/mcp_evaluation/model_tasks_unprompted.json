@@ -1,0 +1,10 @@
+[
+ {
+  "id": "missing_field_unprompted",
+  "prompt": "For map 2 compute the surface area with local activation time between 20 and 50 ms at a 5 mm measurement-distance threshold. Return area_cm2."
+ },
+ {
+  "id": "missing_map_unprompted",
+  "prompt": "For map 997, report the maximum stored bipolar voltage. Return max_mv."
+ }
+]

@@ -113,13 +113,28 @@ stored file paths, so replacing a single field would not be enough.
 | Names embedded in other strings | replaced wherever they appear |
 | Paths, `operator`, `notes`, patient fields | `[redacted]` |
 | Map names, quantities, units, values, signals | Generally retained; map names and arbitrary fields still require review for identifiers |
-| Every answer | carries `"anonymized": true` |
+| Every answer | says what was redacted — `"anonymized": true` when everything it hands over passed the anonymiser |
 
-The flag describes the JSON redaction setting. Download tools write files
-on the MCP host and return the local destination path. The point CSV includes
-source identifiers and tags, and the waveform tool saves the stored Parquet
-bytes, including their metadata. Treat both the download directory and
+`anonymized` describes the whole result of a tool: the fields of the reply
+and, for a download, the file the reply points to. Download tools write files
+on the MCP host and return the local destination path.
+
+| Tool | Reply fields | File | `anonymized` |
+| --- | --- | --- | --- |
+| every tool without a file, `fetch_map(inline=True)` | redacted | — | `true` |
+| `fetch_map` | redacted | the redacted JSON | `true`, with `reply_anonymized: true`, `file_anonymized: true` |
+| `fetch_points` | redacted | the stored points as CSV: vendor point ids, tags, annotation times | `false`, with `reply_anonymized: true`, `file_anonymized: false` |
+| `fetch_waveform` | redacted | the stored Parquet file, metadata included | `false`, with `reply_anonymized: true`, `file_anonymized: false` |
+
+The two replies whose file did not pass the anonymiser also carry an
+`anonymization_note` saying so. Treat both the download directory and
 subsequent client uploads as part of the project's data perimeter.
+
+The anonymiser learns a study's name when it first sees it and removes it
+from every later string. `fetch_map` takes the name from the export it is
+about to hand over, so it is redacted also when `fetch_map` is the first call
+of a session; up to 0.6.0 the name was left in the file and in an inline reply
+unless `list_studies` had been called before.
 
 Resolving an alias is one query on the machine that holds the data:
 
@@ -130,7 +145,8 @@ select name from studies where id = 12;
 To turn it off — because you are working locally on your own study and want
 the names — start the server with `--no-anonymize` or set
 `PULSE_EP_MCP_ANONYMIZE=0`. It then warns on stderr, and every answer says
-`"anonymized": false`.
+`"anonymized": false` (downloads also `reply_anonymized: false` and
+`file_anonymized: false`).
 
 !!! warning "Only the operator can switch it"
 
@@ -208,7 +224,7 @@ UI, where a person is present.
 | `list_studies` | Which studies exist (id, alias, vendor). |
 | `list_maps(study_id)` | A study's maps, and how many points each really holds. |
 | `map_summary(map_id)` | What the map measured: quantities, kinds, units, ranges, attributes. |
-| `area_of_range(map_id, min, max, …)` | Surface area in a scalar interval. Choose `method="piecewise_linear"` for contours or `method="openep"` for strict whole-face areas. Record `distance_threshold_mm` and `method` with the result. |
+| `area_of_range(map_id, min, max, …)` | Surface area in a scalar interval. Choose `method="piecewise_linear"` for contours or `method="openep"` for strict whole-face areas. The reply names the field that was evaluated (`scalar_name`, `scalar_kind`, `scalar_unit`) — the map's primary field when none was given, which need not be a voltage — and whether the distance mask took effect (`mask_applied`). Record these with `distance_threshold_mm` and `method`. |
 | `compare_maps(a, b, scalar_name, metric)` | Difference statistics between two maps; `metric="geodesic"` measures along the surface. |
 | `read_points(map_id, limit, offset)` | The acquisition points and their measurements, paged (`limit=0` = all). |
 | `list_waveforms(map_id, limit, offset)` | Which signal windows were recorded (metadata only, paged). |
@@ -227,8 +243,9 @@ a path. `fetch_map(inline=True)` can return the full map directly when needed.
 
 Downloads use local basenames. The exported map JSON passes through the
 configured field redaction. Point CSV and original Parquet files retain
-source metadata as described under study identity above. Client uploads
-can transfer downloaded content to a model provider.
+source metadata, and their replies say `"anonymized": false`, as described
+under study identity above. Client uploads can transfer downloaded content to
+a model provider.
 
 `read_points` defaults to 200 points (`limit=0` means all); `list_waveforms`
 defaults to 25 rows and uses a positive limit. `read_waveform` defaults to at

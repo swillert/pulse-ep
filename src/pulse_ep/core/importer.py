@@ -13,6 +13,10 @@ from pulse_ep.core.epmap import EPMap
 from pulse_ep.core.importers.carto import _is_study_catalogue, populate_carto_mesh
 from pulse_ep.core.study import Study
 
+#: Maps with fewer acquisition points are left out unless the caller says
+#: otherwise (see :func:`import_carto`).
+MIN_MAP_POINTS = 5
+
 
 def import_carto_points(path, carto_point_export_filenames):
     pointExport_WOI = []
@@ -78,21 +82,26 @@ def import_carto_points(path, carto_point_export_filenames):
     )
 
 
-def import_studies(file_path, map_filter=None, primary_kinds=None):
+def import_studies(file_path, map_filter=None, primary_kinds=None, min_points=MIN_MAP_POINTS):
     """
     Import a study from Carto data.
 
     :param file_path: Path to the study file or a single study file path.
     :param map_filter: handed over to import_carto for filtering maps that autoimport
+    :param min_points: handed over to import_carto
     :return: The imported study object.
     """
     if isinstance(file_path, str):
-        study = import_carto(file_path, filter=map_filter, primary_kinds=primary_kinds)
+        study = import_carto(
+            file_path, filter=map_filter, primary_kinds=primary_kinds, min_points=min_points
+        )
         return [study]
     elif isinstance(file_path, list):
         studies = []
         for path in file_path:
-            study = import_carto(path, filter=map_filter, primary_kinds=primary_kinds)
+            study = import_carto(
+                path, filter=map_filter, primary_kinds=primary_kinds, min_points=min_points
+            )
             if study is not None:
                 studies.append(study)
         return studies
@@ -135,7 +144,7 @@ def fill_tags(point_dicts: list[dict], tags_per_point, tag_names: dict[int, str]
         pd["tags"] = [tag_names.get(t, str(t)) for t in tags_per_point[i]]
 
 
-def import_carto(filename: str, filter=None, primary_kinds=None):
+def import_carto(filename: str, filter=None, primary_kinds=None, min_points=MIN_MAP_POINTS):
     """
     Import Carto data and convert it into a format suitable for further analysis.
 
@@ -143,6 +152,11 @@ def import_carto(filename: str, filter=None, primary_kinds=None):
     ``None`` imports every map with enough points. It used to select a
     long-gone interactive prompt, which meant every caller that did not pass a
     filter — ``CartoImporter.parse`` among them — hit an unconditional raise.
+
+    ``min_points`` is the number of acquisition points below which a map is
+    left out (five by default, as before). A reviewed import plan passes 0:
+    its selection is explicit, and a surface the reviewer chose — an anatomy
+    shell without points, for instance — is imported as geometry.
     """
     # Skip macOS metadata files (AppleDouble ._* files)
     if os.path.basename(filename).startswith("._"):
@@ -174,10 +188,10 @@ def import_carto(filename: str, filter=None, primary_kinds=None):
         map_indices = [
             index
             for index, (name, numPts) in enumerate(zip(names, numPtsPerMap))  # noqa: B905
-            if re.search(filter, name, re.IGNORECASE) and numPts >= 5
+            if re.search(filter, name, re.IGNORECASE) and numPts >= min_points
         ]
     else:
-        map_indices = [index for index, numPts in enumerate(numPtsPerMap) if numPts >= 5]
+        map_indices = [index for index, numPts in enumerate(numPtsPerMap) if numPts >= min_points]
 
     nMaps = len(map_indices)
     if nMaps < 1:
@@ -203,7 +217,12 @@ def import_carto(filename: str, filter=None, primary_kinds=None):
 
             # Import Carto Points
             carto_points_file = os.path.join(path, epmap.map_name + "_Points_Export.xml")
-            carto_point_export_filenames = xml_proc.get_point_filenames(carto_points_file)
+            # A map without acquisition points need not have a point catalogue.
+            has_point_catalogue = os.path.isfile(carto_points_file)
+            if has_point_catalogue or numPtsPerMap[map_index] > 0:
+                carto_point_export_filenames = xml_proc.get_point_filenames(carto_points_file)
+            else:
+                carto_point_export_filenames = []
 
             # Import the data into EPMap
             (
@@ -226,7 +245,9 @@ def import_carto(filename: str, filter=None, primary_kinds=None):
                 )
                 from pulse_ep.core.point_importer import import_map_points
 
-                point_dicts, _ = import_map_points(path, epmap.map_name)
+                point_dicts = []
+                if has_point_catalogue or numPtsPerMap[map_index] > 0:
+                    point_dicts, _ = import_map_points(path, epmap.map_name)
                 # A point's coordinates live in the study catalogue
                 # (``CartoPoints/Point/@Position3D``), not in its own export,
                 # so backfill them from ``epmap.xyz`` — without this every

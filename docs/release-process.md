@@ -15,6 +15,10 @@ work.
 
 1. Update `pyproject.toml`, `src/pulse_ep/__init__.py`, `CITATION.cff` and the
    changelog together. The author order is **Sven Willert, Derk Frank, Evgeny Lian**.
+   While the version has no tag yet, the changelog heading reads
+   `## [X.Y.Z] — unreleased` and `CITATION.cff` carries neither `date-released`
+   nor a top-level `doi`. The commit that is tagged sets the date in both
+   places; `tests/test_release_metadata.py` checks that the four files agree.
 2. Check the README, guides and example commands against the implementation.
 3. Run the local verification from a complete installation:
 
@@ -24,8 +28,15 @@ ruff format --check .
 pytest -q
 examples/verify.sh
 mkdocs build --strict
-python -m pip wheel . --no-deps --wheel-dir dist
+python -m build            # sdist and wheel; needs the `build` package
 ```
+
+Run the suite once more from the unpacked source archive in a fresh virtual
+environment (`pip install ".[all]"` there), and once with
+`PULSE_EP_TEST_DATABASE_URL` set so that the end-to-end example runs against
+PostgreSQL. The archive is the thing that is cited, and `MANIFEST.in` decides
+what it holds: a file that tests or guides refer to and the manifest does not
+list is missing there while every check in the checkout passes.
 
 The paper's supplementary integration protocol checks PostgreSQL and the
 actual R, MATLAB, ParaView and MCP clients separately. Its source snapshot,
@@ -67,8 +78,8 @@ author order, version and files before using its DOI.
 The project concept DOI is `10.5281/zenodo.20263542`. It covers releases
 collectively and does not identify the exact revision evaluated in the paper.
 Use the release-specific DOI when citing a fixed version. Historical records
-include `10.5281/zenodo.22435908` for v0.2.0 and
-`10.5281/zenodo.20263543` for v0.1.0-softwarex.
+include `10.5281/zenodo.22675729` for v0.6.0, `10.5281/zenodo.22435908` for
+v0.2.0 and `10.5281/zenodo.20263543` for v0.1.0-softwarex.
 
 When the new DOI exists, update the current branch's citation metadata and
 paper. Do not rewrite the archived release just to add its newly minted DOI.

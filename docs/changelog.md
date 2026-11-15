@@ -6,10 +6,13 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-Revision candidate `0.6.0+softx.r1.1` for the SoftwareX review. No table or
+## [0.7.0] — unreleased
+
+The release that accompanies the revised SoftwareX manuscript. No table or
 column changes: `pulse-ep-migrate` on a 0.6.0 database applies nothing, and
 stored studies, maps, points and reports are read as they are. Several
-defaults change; they are listed under *Changed* and *Security*.
+defaults change; they are listed under *Changed* and *Security*. Known limits
+of this release are collected at the end of the entry.
 
 ### Added
 
@@ -29,13 +32,32 @@ defaults change; they are listed under *Changed* and *Security*.
   now carries `method` and `distance_threshold_mm` beside `areas`; the clients
   refuse a reply that does not confirm what they asked for.
 - `GET /get_mesh_data` returns `scalar_unit`.
+- The area reply says what was evaluated: `scalar_name`, `scalar_kind` and
+  `scalar_unit` of the field the request resolved to (the map's primary field
+  when none was named, the stored quantity behind a legacy name), `mask_applied`
+  (false with `distance: null` and on a map without measurement positions,
+  which is evaluated whole whatever the threshold) and `area_unit`. Existing
+  keys are unchanged. The MCP tool `area_of_range` passes these on; it used to
+  return `"scalar_name": null` when no name was given.
+- A field decoded from the CARTO `LAT` column records how its quantity was
+  settled: `kind_basis` is `declared` when the operator stated it and `inferred`
+  when the sign heuristic decided. It is stored with the field, returned by
+  `GET /epmaps/<id>/scalars` (null for all other fields) and part of the raw
+  export. Fields stored before this release have none.
 - The CARTO `LAT` slot can be declared per map as `activation_time` or
   `pacemap_score`: `carto_primary_kind` in the import plan, a column in the
   review page, `--lat-quantity` on `pulse-ep-import-carto` (applies to every
   map the command imports). Undeclared maps keep the sign heuristic.
-- CARTO meshes that declare `NumVertexColors = 0` are read as geometry, with
-  their per-vertex flags, and without a measurement field. 0.6.0 rejected them.
-  A map still needs five acquisition points to be imported.
+  Committing a plan fails when a declaration reaches no decoded map — the map
+  could not be read, or the plan names its study differently from the
+  export: the job ends in `error` with the map and study named, and nothing
+  is written.
+- CARTO meshes that declare `NumVertexColors = 0` are imported as geometry,
+  with their per-vertex flags and without a measurement field; 0.6.0 rejected
+  them. `pulse-ep-import-carto` imports such a map when it has at least five
+  acquisition points. Through the import queue a map with fewer points, or
+  none, is imported when the reviewer selects it (see *Changed*). What is and
+  is not supported is listed in the CARTO guide.
 - `POST /api/compare` accepts `include_geometry_qc` and then returns
   `geometry_qc`: median, 95th percentile and maximum nearest-vertex distance in
   both directions (`pulse_ep.core.comparison.geometry_distances`).
@@ -46,6 +68,14 @@ defaults change; they are listed under *Changed* and *Security*.
 - MCP `fetch_waveform` and `read_waveform` return the stored per-channel
   `units`; `unit` is set only when all selected channels share one.
 - `PULSE_EP_ALLOW_SELF_REGISTRATION` (see *Security*).
+- `docs/guides/deployment-checklist.md`: a deployment security checklist —
+  what to set, how to verify it, and what the software does not do.
+  `docs/reference/quantities.md`: the quantity inventory, how a kind is
+  settled, and where a pace-match score is found.
+- `tests/test_synthetic_collection_example.py` runs the end-to-end example
+  against PostgreSQL when `PULSE_EP_TEST_DATABASE_URL` is set, and compares
+  its output with the table in the guide. The example script takes `--out`
+  and finds the fixtures relative to its own location.
 - `docs/guides/synthetic-study-collection.md` with
   `examples/python/verify_synthetic_collection.py`, `docs/guides/scaling-benchmark.md`
   with `tools/benchmark_scaling.py` and `tools/benchmark_postgres_storage.py`,
@@ -82,6 +112,22 @@ defaults change; they are listed under *Changed* and *Security*.
   map (database column, raw REST export) is still the exported `LAT` column.
 - A named CARTO `Paso` column changes sign when no value is positive and at
   least one is negative; values outside 0–100 become missing.
+- A reviewed CARTO import plan is committed as selected. A map below the
+  five-point threshold is still proposed unselected (its issue now reads
+  "only N points — skipped unless selected"), and selecting it imports it;
+  0.6.0 ignored the selection without a message. A map without points needs
+  no point catalogue file. `pulse-ep-import-carto` keeps the threshold.
+- The measurement-distance threshold is checked by one rule in
+  `EPMap.calculate_areas_for_intervals`, `POST /calculate_areas_for_intervals`
+  and `POST /save_report`: `None`/`null` or a nonnegative number. Booleans and
+  strings are refused everywhere — the Python method read `True` as 1 mm, and
+  `/save_report` accepted `"5"`. The REST bodies refuse non-finite numbers;
+  the Python method still takes positive infinity as "every vertex".
+- MCP: the replies of `fetch_points` and `fetch_waveform` carry
+  `"anonymized": false`, because the file they point to is the stored data
+  (see *Security*). `examples/python/mcp_analysis.py` reports
+  `replies_anonymized` and `downloaded_file_anonymized` in place of one
+  `anonymized` value.
 - Requests that used to compute something now fail with 400: a negative,
   non-finite or non-numeric `distance`, an interval with `lower > upper` or a
   NaN bound (0.6.0 returned an area of 0), a `colormap_id` that does not exist
@@ -115,10 +161,17 @@ defaults change; they are listed under *Changed* and *Security*.
   from its source triangles; `GET /get_mesh_data` failed on it.
 - A report leaves the relative columns blank for a map whose maximum is not
   positive instead of evaluating reversed bounds.
-- The MCP guide and the tool module said that downloads pass the anonymiser.
-  They do not: `fetch_points` writes source ids and tags, `fetch_waveform`
-  the stored Parquet file with its metadata, and both replies still carry
-  `"anonymized": true`. The texts now say so.
+- `GET /get_mesh_data` returned an empty `scalar_unit` when the field was
+  requested under a legacy name (`act`, `vol`); it now returns the unit of the
+  field the name resolved to.
+- The source archive lacked `tools/`, the R and browser checks under `tests/`
+  and `publication/mcp_evaluation/model_tasks.json`, so five tests could not
+  run from it and the guides pointed at files it did not contain.
+  `MANIFEST.in` lists them, and a test compares the manifest with the tree.
+- `docs/reference/rest-api.md` and `examples/matlab/pe_to_openep.m` still
+  described the pace-score encoding of 0.6.0 (negative scores in the
+  activation slot of the OpenEP export). They describe what this release
+  writes.
 - `pulse-ep-migrate` adopts databases that have no `alembic_version` table
   instead of failing with "relation already exists": a database created by
   `create_all()` up to 0.5 receives the three baseline columns (`studies.vendor`,
@@ -141,13 +194,86 @@ defaults change; they are listed under *Changed* and *Security*.
   redirects to `/login`, which no longer links to it. `pulse-ep-init` writes
   the setting as `0`, also into an existing `.env` that lacks it. A deployment
   that relied on open registration has to set the variable.
-- Without `PULSE_EP_JWT_SECRET_KEY`, or with one of the two published example
-  values, the server signs with a random key of its own process instead of the
-  fixed placeholder. Tokens end at a restart, and server processes that do not
-  share a configured key reject each other's tokens — the two gunicorn workers
-  of the Docker image among them. `.env.example` leaves the key empty;
-  `pulse-ep-init` replaces an example value in a kept `.env`.
+- A server behind gunicorn does not start without `PULSE_EP_JWT_SECRET_KEY`.
+  0.6.0 signed with a fixed, published placeholder when no key was set. This
+  release never signs with a published value: the key counts as missing when
+  it is unset, empty or one of four example values — the two that
+  `.env.example` files shipped and the two that the documentation showed
+  (`change-me-in-production`, `dev-only-not-secret`). The development server
+  `pulse-ep-server`, a single process, then signs with a random key that ends
+  at its restart, and warns. Under gunicorn — the Docker image starts two
+  workers — a random key per process would make each worker reject the
+  other's tokens (measured with two workers: 35 of 60 authenticated requests
+  answered 422), so the application refuses to load there and gunicorn exits
+  with the reason. uWSGI and mod_wsgi are recognised by the module they embed;
+  that path has not been run. `.env.example` leaves the key empty;
+  `pulse-ep-init` writes a generated key and replaces an example value in a
+  kept `.env`. **A deployment that ran on a placeholder or without a key must
+  set one before upgrading**; all sessions end once.
+- MCP replies say what was redacted. `anonymized` is true only when the reply
+  and any file it points to passed the anonymiser; download replies add
+  `reply_anonymized` and `file_anonymized`. `fetch_points` (point ids, tags,
+  annotation times as CSV) and `fetch_waveform` (the stored Parquet file with
+  its metadata) hand over stored data and now answer `"anonymized": false`
+  with a note; in 0.6.0 they answered `true`, and the guide said downloads
+  pass the anonymiser.
+- MCP `fetch_map` replaced the study name only if the session had called
+  `list_studies` before. As the first call of a session it wrote the name
+  into the file, or returned it inline, under `"anonymized": true`. It now
+  takes the name from the export it is about to hand over.
 - The registration page no longer offers a role.
+
+### Known limits
+
+- **Pace-match scores in the legacy array.** The first column of `act_bip`
+  (Python attribute, database column, raw REST export, the file written by
+  the MCP tool `fetch_map`) is the exported CARTO `LAT` column. On a pace map
+  it holds the scores as −100…0, unlabelled; the raw point annotations hold
+  the vendor's values likewise. Typed fields and the OpenEP export do not.
+  Read scores from `pacemap_score`. `docs/reference/quantities.md` lists the
+  places. Moving the scores out of the column needs a migration together with
+  `pulse-ep-tag-maps` and the figure generators, which read it.
+- **The `LAT` quantity is inferred unless declared.** The import review
+  preselects "Infer from sign (ambiguous)" and `--lat-quantity` is optional,
+  so an activation map whose times all lie in [−100, 0] ms is imported as a
+  pace map unless the operator intervenes. The plan is prepared without
+  reading the meshes and cannot warn; `kind_basis: "inferred"` marks the
+  field afterwards. Fields stored by earlier releases carry no such mark.
+- **Selected maps that fail to decode.** A selected CARTO map that cannot be
+  read is skipped with a message in the server log and the job still ends in
+  `done`, unless a `LAT` quantity was declared for it. A study that already
+  exists under the same name is not written again: the job ends in `done`
+  and points at the stored study.
+- **CARTO study names depend on the path.** The name is a component of the
+  export's directory path joined with the name in the catalogue. Two exports
+  under equally named directories with the same catalogue name are taken for
+  one study. An archive is unpacked into a temporary directory for the plan
+  and again for the commit; where the temporary directory itself is the path
+  component that enters the name (a `TMPDIR` three levels deep), the two
+  names differ and the commit imports nothing.
+- **Colourless CARTO surfaces** with fewer than five points are imported
+  through the import queue only, not by `pulse-ep-import-carto`. The audit of
+  clinical mesh files exercised the mesh reader, not the import into a
+  database.
+- **MCP redaction** covers replies and the `fetch_map` file. The files of
+  `fetch_points` and `fetch_waveform` are not redacted; map names, tags,
+  point ids and times are not redacted anywhere.
+- **Access control is per deployment.** Roles are global; every account reads
+  every study. `POST /api/import-jobs` accepts any path the server process
+  can read, from accounts with the `user` or `admin` role, and every account
+  can list the import jobs with their server paths. There is no audit log.
+  See `docs/guides/deployment-checklist.md`.
+- **The signing-key check** recognises gunicorn, uWSGI and mod_wsgi. Another
+  multi-process server is not recognised and would run with one key per
+  process if none is configured.
+- **Area endpoint input.** Malformed interval lists are answered with
+  Python's own message text. A colormap with descending bounds can be
+  created; a report on it shows an error per map. In relative mode the viewer
+  takes minimum and maximum from the decimated, masked display mesh, while
+  areas are computed on the full mesh. `scalar_name` of `GET /get_mesh_data`
+  echoes a legacy name as asked; the area reply names the resolved field.
+- **Clients not run in the test suite.** The MATLAB and R clients and the
+  browser check under `tests/` are not called by pytest or CI.
 
 ## [0.6.0] — 2026-09-08
 

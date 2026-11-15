@@ -143,6 +143,7 @@ nav:
       - MATLAB toolbox: guides/matlab.md
       - OpenEP export: guides/openep.md
       - Docker deployment: guides/docker-deployment.md
+      - Deployment security checklist: guides/deployment-checklist.md
       - Managing users: guides/managing-users.md
       - Colormaps and reports: guides/colormaps-and-reports.md
   - Reference:
@@ -150,6 +151,7 @@ nav:
       - Command-line tools: reference/cli.md
       - Python API: reference/python-api.md
       - Data model: reference/data-model.md
+      - Quantities: reference/quantities.md
       - Configuration reference: reference/configuration.md
   - Examples:
       - Overview: examples/index.md

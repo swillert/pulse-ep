@@ -11,7 +11,7 @@
 -- exactly as `pulse-ep-migrate --sql` prints it. Additive only; no data is
 -- touched. Run as the owner of the tables (normally the application user), e.g.
 --     psql "$PULSE_EP_DATABASE_URL" -f tools/upgrade_legacy_database.sql
--- Applied to the Kiel study database on 2026-11-05.
+-- Take a backup first; the script runs in one transaction.
 BEGIN;
 CREATE TABLE alembic_version (version_num VARCHAR(32) NOT NULL, CONSTRAINT alembic_version_pkc PRIMARY KEY (version_num));
 ALTER TABLE studies ADD COLUMN vendor VARCHAR;

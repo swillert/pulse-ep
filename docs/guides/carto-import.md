@@ -35,8 +35,10 @@ so a 7-Zip file named `.zip` is supported with the `sevenzip` extra installed.
 The dry run discovers studies and lists candidate maps and point counts. It
 neither writes the database nor fully validates every mesh and recording.
 
-Maps with fewer than five reported points are skipped. Restrict map names
-with a case-insensitive regular expression:
+Maps with fewer than five reported points are skipped by this command; it has
+no option to include them. To import such a map — an anatomy shell without
+points, for example — use the [import queue](#review-through-the-import-queue)
+and select it. Restrict map names with a case-insensitive regular expression:
 
 ```bash
 pulse-ep-import-carto -i /path/to/unpacked-export --map-filter 'PaceMap|LAT'
@@ -70,6 +72,12 @@ whose times all lie in [-100, 0] can still be ambiguous. Check the quantity,
 sign and source provenance against the acquisition system before analysis.
 Shared field names do not validate a map's clinical interpretation.
 
+The stored field records how the decision was taken: `kind_basis` is
+`declared` when the quantity was stated at import and `inferred` when the
+values decided. `GET /epmaps/<id>/scalars` returns it; see
+[Quantities](../reference/quantities.md#how-a-kind-is-settled) for the rule,
+its limits and where the exported negative values remain visible.
+
 In a reviewed import, select the LAT quantity separately for each map.
 Choose activation time when the protocol measured physiological timing, even
 if all values fall between −100 and 0 ms. Choose pace-match percentage for
@@ -79,6 +87,31 @@ annotations follow the same choice. On the command line, apply
 known homogeneous subset selected with `--map-filter`. The automatic mode
 retains the sign heuristic for older workflows. The named Paso channel is
 independent of this choice.
+
+## Surfaces without measurement columns
+
+A mesh that declares `NumVertexColors = 0` carries geometry and, where
+present, per-vertex flags (`EML`, `SCAR`), but no measurement. It is imported
+as a surface: `scalar_fields` holds only flags that mark at least one vertex,
+`act_bip` is null, and no measurement field is created. Geometry, raw and
+OpenEP exports of such a map work; `POST /calculate_areas_for_intervals`
+answers 400 ("This map has no scalar fields for interval area analysis") and
+`pulse-ep-tag-maps` reports "no act_bip data". Release 0.6.0 rejected these
+files.
+
+What is and is not supported:
+
+| Case | Result |
+| --- | --- |
+| Colourless mesh, map with five or more points | Imported by `pulse-ep-import-carto` and by the import queue. |
+| Colourless mesh, map with fewer than five points (including none) | Proposed unselected in the import plan with the issue "only N points — skipped unless selected". Imported through the queue when the reviewer selects it; a map without points needs no point catalogue file. Not imported by `pulse-ep-import-carto`. |
+| Header announces colours, colour section missing | Rejected ("Section name [VerticesColorsSection] not found"). |
+| Header says `0`, a colour section is present anyway | Read as geometry; the section is ignored without a message. |
+
+These cases are tested on synthetic meshes
+(`tests/test_carto_plan_commit.py`, `tests/test_native_surfaces_r1.py`). The
+file audit of clinical exports (`tools/audit_native_surfaces.py`) exercises the
+mesh reader, not the import into a database.
 
 ## Optional signals
 
@@ -101,6 +134,14 @@ See the [point-linked waveform example](https://github.com/swillert/pulse-ep/blo
 2. Open `/import` and request **Scan drop directory** after the files have
    stopped changing for at least five seconds.
 3. Prepare the job, inspect its study and map selection, then commit it.
+
+The selection is what gets imported: a map below the five-point threshold is
+proposed unselected and imported when selected. A *LAT quantity* declared for
+a map that the commit cannot decode under the planned study and map name
+fails the job with a message naming that map; nothing is written. A selected
+map without such a declaration that fails to decode is skipped with a message
+in the server log, and the job still completes — check the imported study
+against the plan.
 
 The CARTO preparation step reads the study catalogue. Unlike EnSite X
 preparation, it does not decode mesh fields in advance; an import plan is

@@ -45,6 +45,11 @@ MAP_SCORE = "map_score"
 #: anyway, under its raw vendor token — see :func:`field_name`.
 UNKNOWN = "unknown"
 
+#: How a field's ``kind`` was settled when the export does not name it — the
+#: CARTO ``LAT`` slot, which holds an activation time or a pace-match score.
+KIND_DECLARED = "declared"
+KIND_INFERRED = "inferred"
+
 
 @dataclass(frozen=True)
 class KindSpec:
@@ -120,6 +125,10 @@ class ScalarField:
     :param unit: physical unit; defaults from the kind.
     :param status_mask: optional per-vertex validity (``True`` = valid).
     :param source: provenance tag (vendor / export version).
+    :param kind_basis: how ``kind`` was settled where the export itself does
+        not say — :data:`KIND_DECLARED` (the operator stated it at import) or
+        :data:`KIND_INFERRED` (decided from the values). ``None`` where the
+        export names the quantity, and on fields stored before 0.7.0.
     """
 
     values: np.ndarray
@@ -127,6 +136,7 @@ class ScalarField:
     unit: str = ""
     status_mask: np.ndarray | None = None
     source: str | None = None
+    kind_basis: str | None = None
 
     def __post_init__(self) -> None:
         self.values = np.asarray(self.values)
@@ -142,7 +152,7 @@ class ScalarField:
         """JSON-serialisable form (for the ``scalar_fields`` JSONB column)."""
         mask = self.status_mask
         values = np.asarray(self.values, dtype=float)
-        return {
+        d = {
             # PostgreSQL JSONB rejects NaN/Infinity. JSON null represents a
             # missing numeric value and is restored as NaN when loading.
             "values": np.where(np.isfinite(values), values, None).tolist(),
@@ -151,6 +161,11 @@ class ScalarField:
             "status_mask": None if mask is None else np.asarray(mask).tolist(),
             "source": self.source,
         }
+        if self.kind_basis is not None:
+            # Written only where it says something, so fields whose quantity
+            # the export names serialise exactly as they did before 0.7.0.
+            d["kind_basis"] = self.kind_basis
+        return d
 
     @classmethod
     def from_dict(cls, d: dict) -> ScalarField:
@@ -161,4 +176,5 @@ class ScalarField:
             unit=d.get("unit", ""),
             status_mask=None if mask is None else np.asarray(mask),
             source=d.get("source"),
+            kind_basis=d.get("kind_basis"),
         )

@@ -22,6 +22,8 @@ from pulse_ep.core.measurement import MeasurementPoint
 from pulse_ep.core.placed_point import ABLATION, PlacedPoint
 from pulse_ep.core.scalar_field import (
     ACTIVATION_TIME,
+    KIND_DECLARED,
+    KIND_INFERRED,
     PACEMAP_SCORE,
     UNKNOWN,
     VOLTAGE_BIPOLAR,
@@ -87,7 +89,9 @@ def _mask_sentinels(values: np.ndarray) -> np.ndarray:
     return v
 
 
-def _register_unique(epmap, name: str, values: np.ndarray, kind: str, token: str) -> None:
+def _register_unique(
+    epmap, name: str, values: np.ndarray, kind: str, token: str, kind_basis: str | None = None
+) -> None:
     """Register a field, keeping the vendor token when the name is taken.
 
     Two columns can decode to the same quantity — a map whose ``LAT`` slot
@@ -101,7 +105,9 @@ def _register_unique(epmap, name: str, values: np.ndarray, kind: str, token: str
     # overloaded ``LAT`` slot from one the export stated in its own ``Paso``
     # column — a distinction the field name alone cannot carry, since both are
     # called ``pacemap_score``.
-    epmap.register_scalar(name, values, kind=kind, source=f"{CARTO_SOURCE}:{token}")
+    epmap.register_scalar(
+        name, values, kind=kind, source=f"{CARTO_SOURCE}:{token}", kind_basis=kind_basis
+    )
 
 
 def register_carto_mesh_scalars(
@@ -133,14 +139,18 @@ def register_carto_mesh_scalars(
             continue  # column present but empty — every value a sentinel
 
         kind = resolve(CARTO_MESH_COLORS, token)
+        basis = None
         if kind == ACTIVATION_TIME:
             kind, values = classify_primary_scalar(values, primary_kind)
+            # The one column whose quantity the export does not state: keep
+            # whether the operator said what it holds or the values decided.
+            basis = KIND_DECLARED if primary_kind else KIND_INFERRED
         elif kind == PACEMAP_SCORE:
             finite = values[np.isfinite(values)]
             if finite.size and finite.min() < 0 and finite.max() <= 0:
                 values = -values  # same negative-sign convention as the LAT slot
             values[(values < 0) | (values > 100)] = np.nan
-        _register_unique(epmap, field_name(kind, token), values, kind, token)
+        _register_unique(epmap, field_name(kind, token), values, kind, token, basis)
 
     # Per-vertex flags (EML / extEML / SCAR): a marked region, not a
     # measurement. Registered only where something is actually marked, so an
@@ -178,7 +188,12 @@ def register_carto_scalars(
     if act_bip is None:
         return
     kind, primary = classify_primary_scalar(act_bip[:, 0], primary_kind)
-    epmap.register_scalar(field_name(kind), primary, kind=kind)
+    epmap.register_scalar(
+        field_name(kind),
+        primary,
+        kind=kind,
+        kind_basis=KIND_DECLARED if primary_kind else KIND_INFERRED,
+    )
     epmap.register_scalar(field_name(VOLTAGE_BIPOLAR), act_bip[:, 1], kind=VOLTAGE_BIPOLAR)
 
 
@@ -625,7 +640,11 @@ class CartoImporter:
                     files=[mesh] if mesh else [],
                     # CARTO's own importer skips maps with fewer than 5 points
                     include=count >= _MIN_MAP_POINTS,
-                    issues=([] if count >= _MIN_MAP_POINTS else [f"only {count} points — skipped"]),
+                    issues=(
+                        []
+                        if count >= _MIN_MAP_POINTS
+                        else [f"only {count} points — skipped unless selected"]
+                    ),
                 )
                 for name, count, mesh in zip(names, n_points, mesh_files)  # noqa: B905
             ]
@@ -655,7 +674,22 @@ class CartoImporter:
             for m in sp.maps
             if m.include and m.carto_primary_kind
         }
-        decoded = self._parse(source, map_filter, overrides) if selected else []
+        # The plan is the reviewer's selection: the default leaves maps below
+        # the point threshold out, so one that is still selected was chosen.
+        decoded = self._parse(source, map_filter, overrides, min_points=0) if selected else []
+        # A declaration is the operator's statement about one map. If that map
+        # did not come out of the decode under the planned study and map name,
+        # the statement was applied to nothing — say so instead of importing
+        # the rest as if it had been.
+        applied = {(study.name, m.map_name) for study in decoded for m in study.epmaps}
+        unmatched = sorted(set(overrides) - applied)
+        if unmatched:
+            listed = "; ".join(f"{m!r} in study {s!r}" for s, m in unmatched)
+            raise ValueError(
+                "The declared CARTO LAT quantity could not be applied: no decoded map "
+                f"matches {listed}. Nothing was imported. Check that the map can be "
+                "read (see the importer output) and prepare the plan again."
+            )
         by_name = {study.name: study for study in decoded}
         result = []
         for sp in plan.studies:
@@ -690,7 +724,13 @@ class CartoImporter:
     def parse(self, source: ImportSource) -> list[Study]:
         return self._parse(source, None)
 
-    def _parse(self, source: ImportSource, map_filter: str | None, overrides=None) -> list[Study]:
+    def _parse(
+        self,
+        source: ImportSource,
+        map_filter: str | None,
+        overrides=None,
+        min_points: int = _MIN_MAP_POINTS,
+    ) -> list[Study]:
         # The existing readers are path-based, so make the data local first
         # (a directory is returned as-is; a ZIP/upload is extracted to temp).
         from pulse_ep.core.importer import discover_carto_exports, import_studies
@@ -698,7 +738,9 @@ class CartoImporter:
         root = source.materialize()
         study_xmls = discover_carto_exports(root)
         studies = (
-            import_studies(study_xmls, map_filter=map_filter, primary_kinds=overrides)
+            import_studies(
+                study_xmls, map_filter=map_filter, primary_kinds=overrides, min_points=min_points
+            )
             if study_xmls
             else []
         )

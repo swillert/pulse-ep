@@ -25,9 +25,11 @@ function userdata = pe_to_openep(baseURL, token, mapId, includePoints, varargin)
 %       userdata = pe_to_openep("http://localhost:5000", token, 12);
 %       drawMap(userdata, 'type', 'bip');   % for a map with bipolar voltage
 %
-%   Pace maps use negative scores in surface.act_bip(:,1), and the same
-%   convention in mapAnnot - referenceAnnot. userdata.pulse_ep records the
-%   quantity and encoding: these are percentages, not activation times.
+%   Pace-match scores are not written into timing slots. Where only a score
+%   was measured, surface.act_bip(:,1) and electric.annotations.mapAnnot are
+%   NaN, and the scores, as positive percentages, are in surface.signalMaps
+%   and electric.signalProps under pacemap_score. (Files exported by pulse-ep
+%   0.6.0 held negative scores in those slots.)
 %   userdata.notes records missing quantities and reconstructed references.
 %
 %   See also: pe_login, pe_get_mesh, https://openep.io/api/

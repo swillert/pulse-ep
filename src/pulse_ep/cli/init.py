@@ -5,7 +5,8 @@ The quickstart is fifteen commands, and the ones that are easy to forget are
 the ones whose absence looks like a different bug: without
 ``pulse-ep-populate-colormaps`` the viewer shows no colours and the
 troubleshooting page has an entry for it; without a real
-``PULSE_EP_JWT_SECRET_KEY`` the server uses a process-local signing key;
+``PULSE_EP_JWT_SECRET_KEY`` the development server signs with a key that ends
+at its restart and a gunicorn deployment does not start at all;
 a waveform store that differs between import and server silently serves 404s.
 
 So this asks what it cannot work out, writes ``.env``, and runs the rest.

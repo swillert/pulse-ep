@@ -75,12 +75,15 @@ pulse-ep-import-carto -i /path/to/export.zip
 | `--pattern GLOB` | `*.xml` | Study-manifest discovery pattern |
 | `--no-recursive` | off | Restrict discovery to the root directory |
 | `--map-filter REGEX` | `.*` | Case-insensitive map-name filter |
+| `--lat-quantity KIND` | unset | Declare what the CARTO `LAT` column holds, `activation_time` or `pacemap_score`, for every map this run imports; unset, the sign of the values decides (see [Quantities](quantities.md#how-a-kind-is-settled)) |
 | `--dry-run` | off | Inspect discovered studies and maps without database writes |
 | `--progress` | off | Compact progress output |
 | `--waveforms` | off | Import ECG windows |
 | `--store-dir PATH` | unset | Required with `--waveforms` |
 | `--clear` | off | **Erase and recreate the application schema before import** |
 
+Maps with fewer than five reported points are not imported by this command;
+the import queue imports such a map when it is selected in the plan.
 7-Zip input requires the `sevenzip` extra. Repeated ordinary imports skip
 existing maps in the matching study; they do not update those maps in place.
 Study identity includes source path context; unpack once into a fixed directory

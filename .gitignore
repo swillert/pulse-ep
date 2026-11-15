@@ -50,6 +50,7 @@ decay_profiles/
 decay_profiles_heat/
 reports/
 waveforms/
+synthetic-results/
 site/
 public/
 validation_full/

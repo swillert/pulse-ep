@@ -1,9 +1,14 @@
-# Public source archives include the clients and reproducible synthetic inputs.
+# The source archive holds what the tests, the guides and the examples refer
+# to: clients, synthetic inputs, the tools the guides tell a reader to run and
+# the files the publication checks read. tests/test_source_archive.py compares
+# this list with the tree. Left out on purpose: .gitignore and .gitlab-ci.yml
+# (repository and CI plumbing of the maintainer's own infrastructure).
 include CITATION.cff mkdocs.yml .env.example ARCHITECTURE.md
-include Dockerfile compose.yaml .dockerignore alembic.ini
+include Dockerfile compose.yaml .dockerignore alembic.ini .pre-commit-config.yaml
 recursive-include docs *.md *.png *.svg *.yml *.css
 recursive-include examples *.md *.m *.R *.py *.sh *.ipynb
-recursive-include tests *.py *.m *.md
+recursive-include tests *.py *.m *.md *.R *.mjs
 graft tests/fixtures/synthetic
-recursive-include publication *.md *.py *.png
+recursive-include tools *.py *.mjs *.sql
+recursive-include publication *.md *.py *.png *.json
 global-exclude __pycache__ *.py[cod] .DS_Store

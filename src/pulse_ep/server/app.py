@@ -1,6 +1,7 @@
 import os
 import re
 import secrets
+import sys
 import threading
 import warnings
 
@@ -32,7 +33,7 @@ from pulse_ep.core.models import (
     UserModel,
 )
 from pulse_ep.core.scalar_field import default_unit
-from pulse_ep.core.surface_area import AREA_METHODS
+from pulse_ep.core.surface_area import AREA_METHODS, checked_distance
 from pulse_ep.server.roles import ADMIN, ROLES, USER, admin_only, writes
 
 _settings = get_settings()
@@ -41,9 +42,44 @@ REPORTS_DIR = _settings.reports_dir
 os.makedirs(REPORTS_DIR, exist_ok=True)
 
 
+def _multiprocess_runner() -> str | None:
+    """Name the WSGI server this process belongs to if it runs several processes.
+
+    gunicorn's arbiter sets ``SERVER_SOFTWARE`` before it loads the application
+    (also with ``--preload``); uWSGI and mod_wsgi place a module of their own
+    name into the interpreter they embed. Each of them can serve one
+    application from several processes, start additional ones and replace
+    them, so a key that exists only in one process is never safe there.
+    """
+    if os.environ.get("SERVER_SOFTWARE", "").startswith("gunicorn"):
+        return "gunicorn"
+    for module in ("uwsgi", "mod_wsgi"):
+        if module in sys.modules:
+            return module
+    return None
+
+
 def _signing_key(configured: str | None) -> str:
+    """The configured JWT key, or a temporary one for a single-process server.
+
+    Without a configured key (missing, empty or one of the published example
+    values) every process would sign with a random key of its own. For the
+    development server of ``pulse-ep-server`` that only means tokens end at a
+    restart. Behind a multi-process WSGI server it means that a token issued
+    by one worker is rejected by the next, so the application refuses to load
+    there: the server does not start instead of failing intermittently.
+    """
     if configured and configured not in JWT_KEY_PLACEHOLDERS:
         return configured
+    runner = _multiprocess_runner()
+    if runner is not None:
+        raise RuntimeError(
+            f"PULSE_EP_JWT_SECRET_KEY is not set (or is a published example value) and this "
+            f"process is served by {runner}. Each worker would sign access tokens with a "
+            f"key of its own and reject the tokens of the others. Run pulse-ep-init, or set "
+            f"the variable to a generated value for every worker: "
+            f'python -c "import secrets; print(secrets.token_urlsafe(48))"'
+        )
     warnings.warn(
         "Using a temporary process-local JWT signing key. Configure "
         "PULSE_EP_JWT_SECRET_KEY with a generated secret for a shared deployment.",
@@ -281,6 +317,10 @@ def list_map_scalars(map_id):
             "kind": f.get("kind"),
             "unit": f.get("unit") or default_unit(f.get("kind", "")),
             "source": f.get("source"),
+            # "declared" / "inferred" for the CARTO LAT slot, whose quantity
+            # the export does not state; null where the export names it and on
+            # fields stored before 0.7.0.
+            "kind_basis": f.get("kind_basis"),
             # The range over the stored field, so a client can choose
             # sensible intervals or colour limits. Without it the example
             # clients had to assume one, and the pace-mapping default
@@ -654,10 +694,12 @@ def get_mesh_data():
 
     # Echo the quantity that was used, so a client that omitted scalar_name
     # knows what it received.
-    field = ep_map.get_field(data.get("scalar_name"))
+    # A legacy name ("act", "vol") is echoed as asked; the unit is that of the
+    # field it resolved to.
+    resolved = ep_map.resolve_field(data.get("scalar_name"))
     response_data = {
         "scalar_name": data.get("scalar_name"),
-        "scalar_unit": field.unit if field else "",
+        "scalar_unit": resolved[1].unit if resolved else "",
         "mesh_data": mesh_data,
         "point_data": point_data,
     }
@@ -851,10 +893,9 @@ def calculate_areas_for_intervals_endpoint():
     method = data.get("method", "triangle_mean")
     if method not in ("triangle_mean", "piecewise_linear", "openep"):
         return jsonify({"error": "Unknown area method."}), 400
-    distance = data.get("distance", None if method == "openep" else 5.0)
-    if distance is not None and (
-        type(distance) not in (float, int) or not 0 <= distance <= float(np.finfo(float).max)
-    ):
+    try:
+        distance = checked_distance(data.get("distance", None if method == "openep" else 5.0))
+    except ValueError:
         return jsonify({"error": "Distance must be finite and nonnegative, or null."}), 400
 
     if not intervals:
@@ -883,7 +924,21 @@ def calculate_areas_for_intervals_endpoint():
     # Convert areas to JSON-compatible format, replacing NaN with None
     areas = [None if np.isnan(area) else area for area in areas]
 
-    mesh_data = {"areas": areas, "method": method, "distance_threshold_mm": distance}
+    # Say what the numbers are: the field the request resolved to (a request
+    # may omit the name or use a legacy one), its kind and unit, and whether
+    # the distance mask took effect — a map without measurement positions has
+    # nothing to mask against and is evaluated whole, whatever the threshold.
+    field_name_used, field = ep_map.resolve_field(scalar_name)
+    mesh_data = {
+        "areas": areas,
+        "area_unit": "cm^2",
+        "method": method,
+        "distance_threshold_mm": distance,
+        "mask_applied": distance is not None and ep_map.measurement_positions() is not None,
+        "scalar_name": field_name_used,
+        "scalar_kind": field.kind,
+        "scalar_unit": field.unit,
+    }
 
     # Convert mesh_data to JSON string
     json_raw = flask_json.dumps(mesh_data)
@@ -1061,16 +1116,10 @@ def save_report():
     method = data.get("method", additional_data.get("method", "triangle_mean"))
     if method not in AREA_METHODS:
         return jsonify({"error": f"Area method must be one of {', '.join(AREA_METHODS)}."}), 400
-    distance = data.get("distance", None if method == "openep" else 5.0)
-    if distance is not None:
-        try:
-            if isinstance(distance, bool):
-                raise ValueError
-            distance = float(distance)
-            if not np.isfinite(distance) or distance < 0:
-                raise ValueError
-        except (TypeError, ValueError):
-            return jsonify({"error": "Distance must be null or a finite nonnegative number."}), 400
+    try:
+        distance = checked_distance(data.get("distance", None if method == "openep" else 5.0))
+    except ValueError:
+        return jsonify({"error": "Distance must be null or a finite nonnegative number."}), 400
 
     # Validate input
     if not isinstance(report_name, str) or not report_name.strip():

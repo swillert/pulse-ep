@@ -6,9 +6,13 @@ where the decisions live, and it stays testable without the SDK installed.
 
 Two rules shape every result here:
 
-Structured replies can redact study names and selected metadata. Local
-download paths are returned to the client. Point CSV and original Parquet
-downloads can retain source labels and metadata.
+**A reply says what was redacted, and no more.** Structured replies pass the
+anonymiser: study names become aliases and selected metadata fields are
+removed. Local download paths are returned to the client. A map written by
+``fetch_map`` is the redacted payload. The point CSV of ``fetch_points`` and
+the Parquet file of ``fetch_waveform`` are the stored data and do not pass the
+anonymiser, so their replies carry ``"anonymized": false`` together with
+``reply_anonymized`` and ``file_anonymized`` (see :meth:`Tools._download`).
 
 **Bulk data goes to a file, not into the conversation.** A mesh is tens of
 thousands of vertices and a signal window is 2500 samples of 78 channels.
@@ -181,7 +185,13 @@ class Tools:
         The file is the ``representation=raw`` export — stored,
         importer-conditioned data with no rendering applied.
         """
-        payload = self.anon.scrub(self.client.mesh_raw(map_id, scalar_name))
+        raw = self.client.mesh_raw(map_id, scalar_name)
+        # The export names its study. Learn that name here: a session that
+        # starts with this tool has not listed the studies, and a name the
+        # anonymiser has not learnt is a name it cannot replace.
+        study = raw.get("study") if isinstance(raw.get("study"), dict) else {}
+        self.anon.learn(study.get("id"), study.get("name"))
+        payload = self.anon.scrub(raw)
         mesh = payload.get("mesh_data") or {}
         summary = {
             "map_id": int(map_id),
@@ -198,9 +208,37 @@ class Tools:
 
         path = self._target(filename, f"map-{int(map_id)}.json")
         path.write_text(text, encoding="utf-8")
-        return self.anon.envelope(
-            {**summary, "path": str(path), "bytes": path.stat().st_size, "format": "json"}
+        return self._download(
+            {**summary, "path": str(path), "bytes": path.stat().st_size, "format": "json"},
+            file_passed_anonymiser=True,
         )
+
+    #: Said in the reply of a download whose file did not pass the anonymiser.
+    UNREDACTED_FILE_NOTE = (
+        "The file at 'path' is the stored data and did not pass the anonymiser: it can "
+        "hold source identifiers, tags, acquisition times and file metadata. Only the "
+        "fields of this reply were anonymised."
+    )
+
+    def _download(self, payload: dict, *, file_passed_anonymiser: bool) -> dict:
+        """The reply of a tool that wrote a file, flagged for what was redacted.
+
+        ``anonymized`` is true only when everything the tool handed over — the
+        fields of the reply *and* the file it points to — passed the
+        anonymiser. ``reply_anonymized`` and ``file_anonymized`` give the two
+        parts, so a reply never vouches for a file it did not redact.
+        """
+        reply = self.anon.enabled
+        file = reply and file_passed_anonymiser
+        result = {
+            **payload,
+            "anonymized": reply and file,
+            "reply_anonymized": reply,
+            "file_anonymized": file,
+        }
+        if reply and not file:
+            result["anonymization_note"] = self.UNREDACTED_FILE_NOTE
+        return result
 
     def fetch_points(self, map_id: int, filename: str | None = None) -> dict:
         """Write **every** measurement point of a map as CSV.
@@ -244,7 +282,9 @@ class Tools:
                         ";".join(point.get("tags") or []),
                     ]
                 )
-        return self.anon.envelope(
+        # The rows are the stored points: source ids, tags and annotation
+        # times are written as they are.
+        return self._download(
             {
                 "map_id": int(map_id),
                 "path": str(path),
@@ -253,7 +293,8 @@ class Tools:
                 "count": len(points),
                 "columns": columns,
                 "units": body.get("units"),
-            }
+            },
+            file_passed_anonymiser=False,
         )
 
     def fetch_waveform(self, waveform_id: int, filename: str | None = None) -> dict:
@@ -283,8 +324,10 @@ class Tools:
                 **_waveform_units(wave, wave.channels),
             }
         )
-        return self.anon.envelope(
-            {**details, "path": str(path), "bytes": len(data), "format": "parquet"}
+        # The bytes are the stored file, metadata included.
+        return self._download(
+            {**details, "path": str(path), "bytes": len(data), "format": "parquet"},
+            file_passed_anonymiser=False,
         )
 
     # -- analysis ---------------------------------------------------------
@@ -318,7 +361,15 @@ class Tools:
         return self.anon.envelope(
             {
                 "map_id": int(map_id),
-                "scalar_name": scalar_name,
+                # What the server evaluated: the field the request resolved to
+                # (it may have been omitted), its kind and unit, and whether
+                # the distance mask took effect. A service older than 0.7.0
+                # does not say; then the name is the one asked for and the
+                # rest is null rather than assumed.
+                "scalar_name": result.get("scalar_name", scalar_name),
+                "scalar_kind": result.get("scalar_kind"),
+                "scalar_unit": result.get("scalar_unit"),
+                "mask_applied": result.get("mask_applied"),
                 "range": [float(min_value), float(max_value)],
                 "distance_threshold_mm": result["distance_threshold_mm"],
                 "method": result["method"],

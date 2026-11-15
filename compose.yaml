@@ -9,6 +9,8 @@
 #
 # Usage:
 #   cp .env.example .env
+#   # set PULSE_EP_JWT_SECRET_KEY in .env before starting the server profile:
+#   #   python -c "import secrets; print(secrets.token_urlsafe(48))"
 #   docker compose up -d                            # Postgres only
 #   docker compose --profile server up -d --build   # + server
 #   docker compose --profile admin  up -d           # + pgAdmin on :8080
@@ -64,6 +66,11 @@ services:
       # so the developer only has to maintain one set of variables.
       PULSE_EP_DATABASE_URL: >-
         postgresql://${POSTGRES_USER:-pulse}:${POSTGRES_PASSWORD:-pulse}@postgres:5432/${POSTGRES_DB:-pulse}
+    # .env supplies PULSE_EP_JWT_SECRET_KEY to both gunicorn workers. The
+    # server does not start without it (see the Dockerfile): a missing file
+    # or an empty key ends in a restart loop with the reason in
+    # `docker compose logs server`, not in a server that rejects every
+    # second request.
     env_file:
       - path: .env
         required: false

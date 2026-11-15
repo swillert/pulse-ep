@@ -79,4 +79,10 @@ EXPOSE 5000
 
 # Apply versioned migrations before starting workers. Calling create_all()
 # first creates unversioned tables and makes the first migration fail.
+#
+# Two workers need one signing key: PULSE_EP_JWT_SECRET_KEY must be supplied
+# at run time (compose passes it from .env). Without it the workers refuse to
+# load the application and the container exits with the reason in its log —
+# each worker would otherwise sign tokens the other rejects. The key is never
+# baked into the image.
 CMD ["sh", "-c", "pulse-ep-migrate && exec gunicorn --bind ${PULSE_EP_HOST}:${PULSE_EP_PORT} --workers 2 --threads 4 --timeout 120 pulse_ep.server.app:app"]

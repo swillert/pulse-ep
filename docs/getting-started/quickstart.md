@@ -83,6 +83,7 @@ measurement overlays and surface-area calculations.
 ```bash
 cp .env.example .env
 # Set PULSE_EP_JWT_SECRET_KEY and database credentials.
+# The server container does not start without the key.
 docker compose --profile server up -d --build
 docker compose exec server pulse-ep-migrate
 docker compose exec server pulse-ep-populate-colormaps

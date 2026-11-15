@@ -1,3 +1,13 @@
+"""Import the two synthetic exports into the configured database and verify them.
+
+The worked example of ``docs/guides/synthetic-study-collection.md``: queue,
+prepare and commit each export, reopen the stored maps, compare the interval
+area with a value computed here from the stored arrays and with the reference,
+and write each map as an OpenEP ``.mat`` file. Results go to
+``synthetic-results/`` in the working directory unless ``--out`` says otherwise.
+"""
+
+import argparse
 import json
 from pathlib import Path
 
@@ -10,9 +20,14 @@ from pulse_ep.core.models import EPMapModel, StudyModel
 from pulse_ep.core.openep import write_userdata_payload
 from pulse_ep.core.openep_io import stored_userdata
 
-FIXTURES = Path("tests/fixtures/synthetic").resolve()
-OUT = Path("synthetic-results")
-OUT.mkdir(exist_ok=True)
+parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+parser.add_argument("--out", default="synthetic-results", help="Directory for the results.")
+args = parser.parse_args()
+
+# The fixtures of this source tree, wherever the script is started from.
+FIXTURES = Path(__file__).resolve().parents[2] / "tests" / "fixtures" / "synthetic"
+OUT = Path(args.out)
+OUT.mkdir(parents=True, exist_ok=True)
 EXPECTED = {"carto": 2.568303142439367, "ensite": 2.5681827809677746}
 results = []
 

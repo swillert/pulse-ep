@@ -5,17 +5,24 @@ and the shared service; in-memory readers and the synthetic demo need no
 running database. The supplied deployment and publication checks use
 PostgreSQL 16. The CI test matrix covers CPython 3.10 through 3.14.
 
-## From source
+## From a release
 
-The supported installation route is the public source repository:
+pulse-ep is installed from source. Releases are tags of the public
+repository and are archived on Zenodo (concept DOI
+[10.5281/zenodo.20263542](https://doi.org/10.5281/zenodo.20263542)); there is
+no package on PyPI. To install release 0.7.0:
 
 ```bash
-git clone https://github.com/swillert/pulse-ep.git
+git clone --branch v0.7.0 https://github.com/swillert/pulse-ep.git
 cd pulse-ep
 python -m venv .venv
 source .venv/bin/activate
 pip install -e ".[all]"
 ```
+
+A source archive of the release, from Zenodo or from the tag on GitHub, is
+installed the same way from the directory that contains `pyproject.toml`.
+Without `--branch`, the clone is the development state of `main`.
 
 These activation commands are for a POSIX shell. On Windows, activate the
 virtual environment with `.venv\Scripts\Activate.ps1` in PowerShell.
@@ -62,10 +69,17 @@ ruff check .
 ruff format --check .
 ```
 
-The unit suite needs no live database. Tests for optional components require
-the corresponding extras; with the complete installation they should run
-rather than skip. PostgreSQL persistence is checked separately in the
-publication's integration protocol.
+The suite needs no live database. Tests for optional components require
+the corresponding extras; with the complete installation they run rather than
+skip, with one exception: the end-to-end example on PostgreSQL
+(`tests/test_synthetic_collection_example.py`) runs only when
+`PULSE_EP_TEST_DATABASE_URL` names a server on which the account may create
+a database:
+
+```bash
+PULSE_EP_TEST_DATABASE_URL=postgresql://pulse:pulse@localhost:5432/postgres \
+  pytest -q tests/test_synthetic_collection_example.py
+```
 
 ## With Docker
 
@@ -74,6 +88,7 @@ The repository includes PostgreSQL and an optional server container:
 ```bash
 cp .env.example .env
 # Set PULSE_EP_JWT_SECRET_KEY and the database credentials in .env.
+# The server container does not start without the key.
 docker compose --profile server up -d --build
 docker compose exec server pulse-ep-migrate
 docker compose exec server pulse-ep-populate-colormaps

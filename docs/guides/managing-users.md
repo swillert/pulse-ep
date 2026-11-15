@@ -82,4 +82,6 @@ with get_db_session() as session:
 ```
 
 Use [configuration](../getting-started/configuration.md#security) to set a
-strong JWT secret and an appropriate bcrypt work factor.
+strong JWT secret and an appropriate bcrypt work factor, and the
+[deployment security checklist](deployment-checklist.md#4-accounts) for what
+account handling does and does not cover.

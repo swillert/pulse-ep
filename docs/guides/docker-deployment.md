@@ -9,7 +9,8 @@ pgAdmin services. Docker Compose 2.24 or newer is required.
 git clone https://github.com/swillert/pulse-ep.git
 cd pulse-ep
 cp .env.example .env
-# Set a generated PULSE_EP_JWT_SECRET_KEY and your database credentials.
+# Set a generated PULSE_EP_JWT_SECRET_KEY and your database credentials in .env:
+#   python -c "import secrets; print(secrets.token_urlsafe(48))"
 docker compose --profile server up -d --build
 docker compose exec server pulse-ep-migrate
 docker compose exec server pulse-ep-populate-colormaps
@@ -17,9 +18,18 @@ docker compose exec server pulse-ep-create-user --username admin --role admin
 ```
 
 Open `http://localhost:5000`. The image installs the server, reporting and
-7-Zip extras, applies migrations before startup and runs gunicorn as a
-non-root user. It does not include an
+7-Zip extras, applies migrations before startup and runs gunicorn with two
+workers as a non-root user. It does not include an
 MCP host; MCP clients connect separately to the REST service.
+
+The two workers must sign access tokens with one key. Compose hands
+`PULSE_EP_JWT_SECRET_KEY` from `.env` to the container; while it is missing,
+empty or an example value, the workers refuse to load the application, the
+container restarts in a loop and `docker compose logs server` shows
+`PULSE_EP_JWT_SECRET_KEY is not set …` followed by `Worker failed to boot`.
+Set the key and run `docker compose --profile server up -d` again. (A server
+that started without a key would answer part of the authenticated requests
+with 422, depending on which worker received them.)
 
 ## Profiles and configuration
 
@@ -99,7 +109,8 @@ signals. Use that only for an intentional reset.
 
 ## Institutional deployment
 
-Use a generated JWT secret, non-default database credentials, restricted
+Work through the [deployment security checklist](deployment-checklist.md).
+In short: use a generated JWT secret, non-default database credentials, restricted
 network access and TLS termination at a reverse proxy. Set
 `PULSE_EP_ALLOW_SELF_REGISTRATION=0` for administrator-provisioned accounts.
 API roles cover the entire database. Where study access must differ by

@@ -123,6 +123,8 @@ and the catheter point cloud for one map.
 
 ```text
 {
+  "scalar_name":                 "voltage_bipolar",
+  "scalar_unit":                 "mV",
   "mesh_data": {
     "vertices":                  [[x, y, z], …],
     "faces":                     [[i, j, k], …],
@@ -141,6 +143,11 @@ and the catheter point cloud for one map.
 the `distance` radius and missing point measurements. Indices in
 `faces` are zero-based.
 
+`scalar_name` echoes the field that was served — the map's primary field when
+the request named none. The legacy CARTO names `act` and `vol` are accepted
+and echoed as asked; `scalar_unit` is the unit of the field they resolved to
+(`ms` or `%` for `act`, see [Quantities](quantities.md#pace-match-scores)).
+
 ### `GET /epmaps/<map_id>/openep`
 
 Returns the stored map in OpenEP's `userdata` layout. Use the MATLAB client
@@ -156,8 +163,12 @@ all vertex-aligned named fields and `electric.signalProps` carries all
 named point measurements. Records include their declared kind and unit;
 surface records also include source and validity mask. Non-finite numeric
 values are JSON null. `systemName` identifies the source system.
-Pace scores occupy the activation slot as negative percentages, identified
-by `pulse_ep` metadata; original scores remain in the named fields.
+Pace-match scores are not written into timing slots: where only a score was
+measured, `surface.act_bip(:,1)` and `mapAnnot` are missing (NaN in MATLAB,
+null in JSON) and the scores, as positive percentages, are in
+`surface.signalMaps` and `electric.signalProps` under `pacemap_score`.
+Files exported by 0.6.0 used the activation slot with a negative sign; see
+[Quantities](quantities.md#pace-match-scores).
 
 `include_signals=1` adds point-linked electrograms, unipoles, reference signals
 and available ECG channels from the waveform store; measurement points must
@@ -272,6 +283,33 @@ Content-Type: application/json
 
 The response carries `areas` (cm², in request order), `method` and `distance_threshold_mm`. Set `distance` to `null` to use the unmasked stored field. With an omitted distance, explicit `openep` uses the unmasked field; the other REST modes use the historical 5 mm cutoff. Empty bins return zero.
 
+```json
+{
+  "areas": [2.5177, 4.0312],
+  "area_unit": "cm^2",
+  "method": "piecewise_linear",
+  "distance_threshold_mm": 5.0,
+  "mask_applied": true,
+  "scalar_name": "voltage_bipolar",
+  "scalar_kind": "voltage_bipolar",
+  "scalar_unit": "mV"
+}
+```
+
+The numbers in this example are illustrative. `scalar_name`, `scalar_kind`
+and `scalar_unit` identify the field the request resolved to: the map's
+primary field when `scalar_name` was omitted, the stored quantity when a legacy
+name (`act`, `vol`) was used. A field of kind `unknown` has no unit; its
+bounds are bare numbers. `distance_threshold_mm` repeats the threshold of the
+request. `mask_applied` says whether it took effect: it is `false` when
+`distance` is `null` and when the map has no measurement positions, in which
+case every vertex is evaluated whatever the threshold. These five keys were
+added in 0.7.0; `areas`, `method` and `distance_threshold_mm` are unchanged.
+
+`distance` must be a JSON number that is finite and not negative, or `null`.
+A string, a boolean or a non-finite value is answered with 400, here and in
+`POST /save_report`.
+
 
 
 ## Colormaps
@@ -381,12 +419,20 @@ differ per vendor and per map type.
   "primary": "voltage_bipolar",
   "scalars": [
     {"name": "voltage_bipolar", "kind": "voltage_bipolar", "unit": "mV",
-     "source": "ensite/6.0.0.683129"},
+     "source": "ensite/6.0.0.683129", "kind_basis": null,
+     "min": 0.05, "max": 4.2, "n_valid": 13483},
     {"name": "voltage_unipolar", "kind": "voltage_unipolar", "unit": "mV",
-     "source": "ensite/6.0.0.683129"}
+     "source": "ensite/6.0.0.683129", "kind_basis": null,
+     "min": 0.4, "max": 11.6, "n_valid": 13483}
   ]
 }
 ```
+
+The values in this example are illustrative. `min`, `max` and `n_valid`
+describe the finite values of the stored field. `kind_basis` is `"declared"`
+or `"inferred"` for a field decoded from the CARTO `LAT` column, whose quantity
+the export does not state, and `null` otherwise; see
+[Quantities](quantities.md#how-a-kind-is-settled).
 
 `primary` names the map's most representative quantity — the one analysis
 endpoints use when no `scalar_name` is given. `404` if the map does not

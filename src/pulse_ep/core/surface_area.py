@@ -1,8 +1,38 @@
 """Scalar-band areas on triangulated surfaces."""
 
+import math
+from numbers import Real
+
 import numpy as np
 
 AREA_METHODS = ("triangle_mean", "piecewise_linear", "openep")
+
+
+def checked_distance(distance, *, allow_infinite: bool = False):
+    """The measurement-distance threshold in mm as a float, or ``None`` for no mask.
+
+    One rule for every entry point — ``EPMap.calculate_areas_for_intervals``,
+    ``POST /calculate_areas_for_intervals`` and ``POST /save_report``: ``None``
+    or a nonnegative real number. Booleans and strings are refused rather than
+    read as 1 mm or parsed. The REST bodies also refuse a non-finite number,
+    which JSON cannot carry; the Python method passes ``allow_infinite`` and
+    keeps positive infinity as "every vertex of a map that has measurement
+    positions".
+
+    :raises ValueError: for anything else.
+    """
+    if distance is None:
+        return None
+    message = "The measurement-distance threshold must be a nonnegative number or None."
+    if isinstance(distance, (bool, np.bool_)) or not isinstance(distance, Real):
+        raise ValueError(message)
+    try:
+        value = float(distance)
+    except OverflowError:
+        value = math.inf
+    if math.isnan(value) or value < 0 or (math.isinf(value) and not allow_infinite):
+        raise ValueError(message)
+    return value
 
 
 def linear_interval_areas(face_values, areas_mm2, intervals):

@@ -51,7 +51,7 @@ def test_paths_and_free_text_fields_are_redacted():
     anon = Anonymiser()
     scrubbed = anon.scrub(
         {
-            "mesh_file": "/data/uksh/2024/92-Synthetic RA test.mesh",
+            "mesh_file": "/data/site/2024/92-Synthetic RA test.mesh",
             "data_uri": "some study/P1_13500280.parquet",
             "operator": "Dr. Someone",
             "notes": "redo case",

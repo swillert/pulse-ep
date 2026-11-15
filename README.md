@@ -18,9 +18,11 @@ surfaces:
   distances, surface-area integration, per-point catheter geometry, and
   per-vertex scalar fields, and
 - an **MCP server** (`pulse-ep-mcp`) giving an AI client read-only access,
-  **off unless switched on**, with study identity anonymised by default.
-  Enabling it sends study data to a language model — check what your data
-  permits before you do, and adapt what is sent where more is required.
+  **off unless switched on**. By default its replies carry a study alias in
+  place of the study name; downloaded point tables and signal files are the
+  stored data and are flagged as not anonymised. Enabling it sends study data
+  to a language model — check what your data permits before you do, and adapt
+  what is sent where more is required.
 
 The web viewer, MCP server and supplied analysis clients use the same REST
 endpoints. The Python toolkit and import commands can also access PostgreSQL
@@ -37,10 +39,13 @@ through documented data structures.
 
 Worse, each vendor names the same physical quantity differently, so data
 from two systems cannot be compared without a translation layer.
-`pulse-ep` supplies one: every value is stored under **the name of the
-quantity it holds** (`voltage_bipolar`, `activation_time`, …), decided
-once at import from a per-vendor lexicon. One query then spans a CARTO
-map and an EnSite X map alike.
+`pulse-ep` supplies one: a value whose quantity the export states is stored
+under **the name of that quantity** (`voltage_bipolar`, `activation_time`,
+…), decided once at import from a per-vendor lexicon. One query then spans
+CARTO and EnSite X maps for the quantities both carry. A value the export
+does not identify is imported under the vendor's own token with kind
+`unknown`, and stays visible as such; see
+[Quantities](docs/reference/quantities.md).
 
 From there, heterogeneous clients can analyse the data: Python and MATLAB
 scripts, R workflows, Excel reports, the bundled web viewer, or an AI
@@ -84,18 +89,25 @@ documentation (module layout, design choices, quality gate).
 Python 3.10 or newer. PostgreSQL is required for persistent storage and the shared service.
 The toolkit, in-memory vendor readers and synthetic walkthrough run without it.
 
-### From source
+### From a release
 
-For the SoftwareX revision candidate `0.6.0+softx.r1.1`, unpack the supplied source archive, change into the directory containing `pyproject.toml`, and run the virtual-environment and pip commands below. Cloning the public repository installs the public version instead.
-
-`pulse-ep` is not on PyPI yet, so this is the way to install it:
+Releases are tags of the [GitHub repository](https://github.com/swillert/pulse-ep/tags)
+and are archived on Zenodo under the concept DOI
+[10.5281/zenodo.20263542](https://doi.org/10.5281/zenodo.20263542). There is
+no package on PyPI: `pip install pulse-ep` does not install this software.
+Install release 0.7.0 from its tag:
 
 ```bash
-git clone https://github.com/swillert/pulse-ep.git
+git clone --branch v0.7.0 https://github.com/swillert/pulse-ep.git
 cd pulse-ep
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[all]"
 ```
+
+The source archive of a release from Zenodo, or the tag's archive from
+GitHub, installs the same way: unpack it, change into the directory that
+contains `pyproject.toml`, and run the last two lines. Cloning without
+`--branch` gives the current development state of `main`.
 
 Check that it worked — no database, no configuration:
 
@@ -229,7 +241,9 @@ is a reasonable thing to do.
 ### 4. Full Docker stack
 
 ```bash
-cp .env.example .env  # set PULSE_EP_JWT_SECRET_KEY at a minimum
+cp .env.example .env
+# Set PULSE_EP_JWT_SECRET_KEY in .env; the server container does not start without it:
+#   python -c "import secrets; print(secrets.token_urlsafe(48))"
 
 # Bring up Postgres and the API server in one go.
 docker compose --profile server up -d --build
@@ -244,7 +258,8 @@ docker compose --profile admin up -d
 ```
 
 Stop everything with `docker compose down`; add `-v` to also wipe the
-Postgres volume.
+Postgres volume. Before others can reach the service, work through the
+[deployment security checklist](docs/guides/deployment-checklist.md).
 
 ## Project structure
 
@@ -290,14 +305,17 @@ provides another way to inspect maps and calculate interval areas.
 The [MATLAB toolbox](docs/guides/matlab.md) packages the client functions and
 an optional session object for login, study/map queries, selective raw data,
 waveform downloads and OpenEP access. The direct functions remain supported.
-The tested [0.6.0 installer](https://github.com/swillert/pulse-ep/releases/download/v0.6.0/pulse_ep_matlab-0.6.0.mltbx)
-is available from the matching GitHub release.
+Build the installer from this source with `build_toolbox`, as the guide
+describes. An installer attached to a GitHub release belongs to that release:
+the one of 0.6.0 does not know the `method` argument of the area functions.
 
 Clients retrieve data through the shared service. Histograms and custom
 calculations operate on downloaded arrays; the interval-area examples call
 the same server operation. Use the raw mesh representation for full stored
-geometry, all fields and acquisition measurements. The paper's supplementary
-verification additionally checks independent local surface-area calculations.
+geometry, all fields and acquisition measurements. The
+[synthetic collection example](docs/guides/synthetic-study-collection.md)
+compares the service's interval area with a calculation of its own on the
+stored arrays.
 
 ## Companion packages
 
@@ -317,17 +335,23 @@ arrays:
 
 ## Citation
 
-If you use `pulse-ep` in academic work, please cite the archived release:
+If you use `pulse-ep` in academic work, please cite the archived release
+you used:
 
 > Willert, S., Frank, D., & Lian, E. *pulse-ep: An open-source platform for
 > programmatic access to multivendor electroanatomical mapping data.*
-> Version 0.6.0. Zenodo. <https://doi.org/10.5281/zenodo.22675729>
+> Version 0.7.0. Zenodo. <https://doi.org/10.5281/zenodo.20263542>
 
-This version DOI identifies the 0.6.0 source archive. The
-[concept DOI](https://doi.org/10.5281/zenodo.20263542) groups all releases and
-resolves to the latest archived version. Machine-readable
-metadata is in [CITATION.cff](CITATION.cff); the accompanying software paper
-was submitted to SoftwareX. The [synthetic collection example](docs/guides/synthetic-study-collection.md) covers initialization, reviewed import, quantitative analysis and export.
+The DOI above is the [concept DOI](https://doi.org/10.5281/zenodo.20263542):
+it groups all releases and resolves to the latest archived version. Each
+release also has a DOI of its own, which Zenodo assigns when the release is
+archived; it is shown on the Zenodo record of that version, and cannot be
+printed in the release it identifies. Use it to pin an exact version.
+Release 0.6.0 is <https://doi.org/10.5281/zenodo.22675729>. Machine-readable
+metadata is in [CITATION.cff](CITATION.cff). The accompanying software paper
+is under review at SoftwareX. The
+[synthetic collection example](docs/guides/synthetic-study-collection.md)
+covers initialization, reviewed import, quantitative analysis and export.
 
 ## License
 

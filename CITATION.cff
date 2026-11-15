@@ -25,11 +25,15 @@ authors:
   - family-names: Lian
     given-names: Evgeny
     affiliation: "Department of Internal Medicine III, Cardiology and Internal Intensive Care Medicine, University Hospital Schleswig-Holstein, Campus Kiel, Kiel University, Germany"
-version: 0.6.0+softx.r1.1
+version: 0.7.0
+# date-released and the top-level doi of this version are added once they
+# exist: the date with the release tag, the DOI when Zenodo has archived the
+# release (docs/release-process.md). The DOI of an earlier release is not
+# carried forward.
 license: MIT
 repository-code: "https://github.com/swillert/pulse-ep"
 identifiers:
-  # This identifier groups archived public releases. The local revision is identified by its source archive hash.
+  # The concept DOI groups all archived releases and resolves to the latest.
   - description: "Concept DOI — resolves to the latest pulse-ep release"
     type: doi
     value: "10.5281/zenodo.20263542"

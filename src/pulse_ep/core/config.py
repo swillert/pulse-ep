@@ -20,7 +20,7 @@ Example
 
     # .env
     PULSE_EP_DATABASE_URL=postgresql://pulse:pulse@localhost:5432/pulse
-    PULSE_EP_JWT_SECRET_KEY=change-me-in-production
+    PULSE_EP_JWT_SECRET_KEY=<generated; pulse-ep-init writes one>
     PULSE_EP_HOST=0.0.0.0
     PULSE_EP_PORT=5000
 
@@ -53,9 +53,17 @@ def _env_file_path() -> str:
 #: model, and that must be the direction that sends nothing.
 TRUE_VALUES = frozenset({"1", "true", "yes", "on"})
 
-# Publicly distributed examples must never be used to sign access tokens.
+# Publicly distributed examples must never be used to sign access tokens: the
+# two values earlier ``.env.example`` files shipped, and the two that the
+# documentation of earlier releases showed in its examples.
 JWT_KEY_PLACEHOLDERS = frozenset(
-    {"", "pulse-ep-dev-insecure-jwt-secret-CHANGE-ME", "replace-me-with-a-random-48-byte-token"}
+    {
+        "",
+        "pulse-ep-dev-insecure-jwt-secret-CHANGE-ME",
+        "replace-me-with-a-random-48-byte-token",
+        "change-me-in-production",
+        "dev-only-not-secret",
+    }
 )
 
 
@@ -102,9 +110,11 @@ class Settings(BaseSettings):
     jwt_secret_key: SecretStr | None = Field(
         default=None,
         description=(
-            "Symmetric key used to sign JWT access tokens. Required for "
-            "multi-worker deployments; if absent the process uses a temporary "
-            "random development key and emits a warning."
+            "Symmetric key used to sign JWT access tokens. Required behind a "
+            "multi-process WSGI server (gunicorn, uWSGI, mod_wsgi): the "
+            "application refuses to load there without it. The single-process "
+            "development server (pulse-ep-server) uses a temporary random key "
+            "and emits a warning."
         ),
     )
     bcrypt_log_rounds: int = Field(

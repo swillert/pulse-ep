@@ -7,7 +7,12 @@ from scipy.spatial import cKDTree
 from pulse_ep.core import interpolation
 from pulse_ep.core import plot_proc as plot_proc
 from pulse_ep.core.scalar_field import ScalarField
-from pulse_ep.core.surface_area import AREA_METHODS, linear_interval_areas, openep_interval_areas
+from pulse_ep.core.surface_area import (
+    AREA_METHODS,
+    checked_distance,
+    linear_interval_areas,
+    openep_interval_areas,
+)
 
 
 class EPMap:
@@ -69,6 +74,7 @@ class EPMap:
         unit: str = "",
         status_mask: np.ndarray | None = None,
         source: str | None = None,
+        kind_basis: str | None = None,
     ) -> None:
         """Register a per-vertex scalar with its declared ``kind``.
 
@@ -77,7 +83,12 @@ class EPMap:
         registration, so analysis code stays semantics-agnostic.
         """
         self.scalar_fields[scalar_name] = ScalarField(
-            np.asarray(values), kind, unit=unit, status_mask=status_mask, source=source
+            np.asarray(values),
+            kind,
+            unit=unit,
+            status_mask=status_mask,
+            source=source,
+            kind_basis=kind_basis,
         )
 
     def get_field(self, scalar_name: str) -> ScalarField | None:
@@ -129,17 +140,37 @@ class EPMap:
 
         :raises ValueError: if the name resolves to no registered scalar.
         """
+        resolved = self.resolve_field(scalar_name)
+        if resolved is None:
+            raise ValueError(f"Unsupported scalar_name: {scalar_name}")
+        return resolved[1].values
+
+    def resolve_field(self, scalar_name: str | None) -> tuple[str, ScalarField] | None:
+        """``(registered name, field)`` a request for ``scalar_name`` is answered from.
+
+        ``None`` asks for the map's primary scalar. CARTO's historical ``act`` /
+        ``vol`` resolve to the quantity the map carries, so the name returned
+        can differ from the one asked for — it is the one that says what the
+        values are. ``None`` if the map has no such field.
+        """
+        if scalar_name is None:
+            scalar_name = self.primary_scalar()
+            if scalar_name is None:
+                return None
         field = self.scalar_fields.get(scalar_name)
         if field is not None:
-            return field.values
+            return scalar_name, field
 
         from pulse_ep.core.importers.lexicon import CARTO_LEGACY_NAMES
 
         for kind in CARTO_LEGACY_NAMES.get(scalar_name.strip().casefold(), ()):
-            legacy = self.field_of_kind(kind)
-            if legacy is not None:
-                return legacy.values
-        raise ValueError(f"Unsupported scalar_name: {scalar_name}")
+            # As :meth:`field_of_kind`: the field named by the kind first.
+            if kind in self.scalar_fields:
+                return kind, self.scalar_fields[kind]
+            for name, legacy in self.scalar_fields.items():
+                if legacy.kind == kind:
+                    return name, legacy
+        return None
 
     def generate_anatomical_pv_mesh(self, simplify: bool = True) -> pv.PolyData:
         faces = np.pad(self.triangles, ((0, 0), (1, 0)), "constant", constant_values=3)
@@ -835,8 +866,7 @@ class EPMap:
         if scalar_name is None:
             raise ValueError("This map has no scalar fields for interval area analysis.")
 
-        if distance is not None and (np.isnan(distance) or distance < 0):
-            raise ValueError("The measurement-distance threshold must be a nonnegative number.")
+        distance = checked_distance(distance, allow_infinite=True)
         if method not in AREA_METHODS:
             raise ValueError("Area method must be triangle_mean, piecewise_linear or openep.")
         for lower, upper in intervals:

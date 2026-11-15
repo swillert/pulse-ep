@@ -139,7 +139,7 @@ row also carries `study_name` to avoid a join when listing maps.
 | `triangle_areas`     | float[] | Optional stored per-triangle areas in mm²; null when not supplied. Public area operations return cm².                        |
 | `is_vertex_at_edge`  | bool[] | Boundary flag per vertex.                               |
 | `normals`            | float[] | Per-vertex normals.                                     |
-| `act_bip`            | float[] | **Legacy** CARTO two-column slot; kept for figure/tag consumers. New code reads `scalar_fields`. |
+| `act_bip`            | float[] | **Legacy** CARTO two-column slot (`LAT`, `Bipolar`) as exported; kept for figure/tag consumers. On a pace map the first column holds scores as −100…0 — see [Quantities](quantities.md#pace-match-scores). Null for a mesh without these columns. New code reads `scalar_fields`. |
 | `uni_imp_frc`        | float[] | Legacy CARTO unipolar / impedance / force columns.      |
 | `scalar_fields`      | jsonb   | The vendor-neutral per-vertex fields — see below.       |
 
@@ -161,10 +161,18 @@ one query spans both vendors.
 }
 ```
 
-`kind` comes from the controlled inventory in `pulse_ep.core.scalar_field`;
+`kind` comes from the controlled inventory in `pulse_ep.core.scalar_field`
+(listed under [Quantities](quantities.md));
 `status_mask` records imported validity status where supplied; it is not a
 guarantee that a vertex was directly measured. `source` identifies the
-importer, source channel or software version where recorded.
+importer, source channel or software version where recorded. A field decoded
+from the CARTO `LAT` column additionally carries `kind_basis`, `"declared"` or
+`"inferred"`; the key is absent on every other field and on fields stored
+before 0.7.0.
+
+A map can have no fields at all: a CARTO mesh that declares
+`NumVertexColors = 0` is stored as geometry with `scalar_fields` empty and
+`act_bip` null.
 
 `retrieve(session, map_id)` is the canonical loader.
 `to_epmap(include_points=True)` constructs an in-memory [`EPMap`][pulse_ep.EPMap]

@@ -4,8 +4,9 @@ Auto-tag maps with attributes inferred from map name AND 3D coordinates.
 Detection layers (in order of priority):
   1. Name-based  — atrium (LA/RA), region, map type
   2. Data-based  — pacemapping detection (ACT sign-flipped values in [0, 100])
-  3. Coordinate-based — for Vera sub-regions: compute offset Δ from the study's
-                        "reference map" centroid; thresholds derived from real data.
+  3. Coordinate-based — for the maps of a sub-region series: compute offset Δ
+                        from the centroid of the study's "reference map";
+                        thresholds derived from real data.
 
 Usage
 -----
@@ -22,6 +23,16 @@ import numpy as np
 
 from pulse_ep.core.database import get_db_session
 from pulse_ep.core.models import EPMapAttributes, EPMapModel, EPMapPoint
+
+#: The token by which map names mark a sub-region mapping series at the
+#: installation this command was written for. The map of a series that also
+#: carries the full-map keyword ("alles") is its spatial reference; the other
+#: maps of the series are placed relative to it (layer 3). This is one site's
+#: naming convention: where no map name carries the token, layers 1 and 2 work
+#: as they are and layer 3 does nothing.
+_SERIES_TOKEN = "VERA"
+_SERIES = re.compile(rf"\b{_SERIES_TOKEN}\b")
+_SERIES_REFERENCE = re.compile(rf"\b{_SERIES_TOKEN}\b.*\bALLES\b|\b{_SERIES_TOKEN}\s+ALLES\b")
 
 # ── CLI ────────────────────────────────────────────────────────────────────────
 #
@@ -73,8 +84,8 @@ def name_detect_atrium(name: str, study: str) -> str | None:
         return "LA"
     if re.search(r"\bRA\b|RIGHT[\s_-]*ATRI|RE[-]?RA\b", t):
         return "RA"
-    # "Vera" sub-regions are always the left atrium in AF ablation context
-    if re.search(r"\bVERA\b", t):
+    # Maps of a sub-region series are always the left atrium in AF ablation context
+    if _SERIES.search(t):
         return "LA"
     return None
 
@@ -190,7 +201,7 @@ def data_is_pacemapping(act_bip_raw) -> tuple[bool | None, str]:
 
 
 # ══════════════════════════════════════════════════════════════════════════════
-#  LAYER 3 – Coordinate-based region detection for Vera sub-regions
+#  LAYER 3 – Coordinate-based region detection for sub-region series
 # ══════════════════════════════════════════════════════════════════════════════
 
 
@@ -215,8 +226,9 @@ _ANT_Z_THRESH = +5.0  # ΔZ > +5 → superior (characteristic of anterior)
 
 def coord_detect_part(map_xyz, reference_centroid) -> str | None:
     """
-    Classify a Vera sub-region map based on its offset from the 'reference map'
-    centroid.  Returns a region label or None if classification is uncertain.
+    Classify a map of a sub-region series by its offset from the centroid of
+    the 'reference map'.  Returns a region label or None if classification is
+    uncertain.
 
     Δ = centroid(map_xyz) - reference_centroid
     Patterns validated across 9 patients:
@@ -253,7 +265,7 @@ def coord_detect_part(map_xyz, reference_centroid) -> str | None:
 # ══════════════════════════════════════════════════════════════════════════════
 
 
-def build_attributes(m, vera_alles_centroid, xyz=None) -> dict:
+def build_attributes(m, reference_centroid, xyz=None) -> dict:
     """Return the dict of attributes we want to set for this map."""
 
     # ── Layer 1: name
@@ -271,7 +283,7 @@ def build_attributes(m, vera_alles_centroid, xyz=None) -> dict:
     # 'reannotation' and 'PV-isolation' are NOT listed — a re-isolation map
     # can still be a pacemapping map if the ACT data confirms it.
     non_pm_types = {"AFIB", "flutter", "VT", "voltage", "activation-SR"}
-    is_vera = bool(re.search(r"\bVERA\b", m.map_name.upper()))
+    in_series = bool(_SERIES.search(m.map_name.upper()))
 
     if type_name == "pacemapping":
         final_type = "pacemapping"
@@ -279,7 +291,7 @@ def build_attributes(m, vera_alles_centroid, xyz=None) -> dict:
     elif type_name in non_pm_types:
         final_type = type_name
         final_pacemap = False
-    elif data_pm is True and not is_vera:
+    elif data_pm is True and not in_series:
         # Data says PM and no strong contradicting name keyword
         final_type = "pacemapping"
         final_pacemap = True
@@ -287,12 +299,12 @@ def build_attributes(m, vera_alles_centroid, xyz=None) -> dict:
         final_type = type_name  # could be None
         final_pacemap = None  # unknown
 
-    # ── Layer 3: coordinate-based region for Vera sub-regions
+    # ── Layer 3: coordinate-based region for the maps of a sub-region series
     # "alles" maps ARE the spatial reference — never classify them via coordinates.
     is_alles = part_name == _PART_SENTINEL
     coord_part = None
-    if is_vera and not is_alles and vera_alles_centroid is not None:
-        coord_part = coord_detect_part(xyz, vera_alles_centroid)
+    if in_series and not is_alles and reference_centroid is not None:
+        coord_part = coord_detect_part(xyz, reference_centroid)
 
     # Decide final part
     if is_alles:
@@ -339,14 +351,14 @@ def main(argv: list[str] | None = None):
             maps = [m for m in maps if args.study.lower() in m.study_name.lower()]
         print(f"Processing {len(maps)} maps\n")
 
-        # Pre-compute per-study "reference map" reference centroids
-        vera_refs: dict[str, np.ndarray | None] = {}
+        # Pre-compute the centroid of each study's "reference map"
+        series_refs: dict[str, np.ndarray | None] = {}
         for m in maps:
-            if re.search(r"\bVERA\b.*\bALLES\b|\bVERA\s+ALLES\b", m.map_name.upper()):
+            if _SERIES_REFERENCE.search(m.map_name.upper()):
                 xyz = _get_xyz_from_points(session, m.id)
                 c = _centroid(xyz)
                 if c is not None:
-                    vera_refs[m.study_name] = c
+                    series_refs[m.study_name] = c
 
         changed = 0
         for m in maps:
@@ -356,11 +368,15 @@ def main(argv: list[str] | None = None):
             if args.skip_existing and existing:
                 continue
 
-            vera_ref = vera_refs.get(m.study_name)
+            series_ref = series_refs.get(m.study_name)
             # Only load xyz from points if coordinate detection is needed
-            is_vera = bool(re.search(r"\bVERA\b", m.map_name.upper()))
-            xyz = _get_xyz_from_points(session, m.id) if is_vera and vera_ref is not None else None
-            new_attrs, data_reason, coord_part = build_attributes(m, vera_ref, xyz=xyz)
+            in_series = bool(_SERIES.search(m.map_name.upper()))
+            xyz = (
+                _get_xyz_from_points(session, m.id)
+                if in_series and series_ref is not None
+                else None
+            )
+            new_attrs, data_reason, coord_part = build_attributes(m, series_ref, xyz=xyz)
 
             # Print summary
             print(f"[{m.id:>4}] {m.map_name}")
