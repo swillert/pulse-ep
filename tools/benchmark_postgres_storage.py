@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
-"""Run single-map growth and an expanding multi-study catalogue on embedded PostgreSQL."""
+"""Run single-map growth and an expanding multi-study catalogue on embedded PostgreSQL.
+
+The database is PGlite (PostgreSQL compiled to WebAssembly, one connection), not a
+PostgreSQL server. Rows are produced by the application's converters but loaded with
+``json_populate_recordset``, not through ``persist_study``; the timed queries are SQL
+statements written in the companion ``.mjs`` file, not the application's listing
+routes. ``growth_bytes`` is one value per database, repeated on every timing block.
+For a PostgreSQL server and the application's own write and read paths use
+``tools/benchmark_native.py``.
+"""
 
 from __future__ import annotations
 

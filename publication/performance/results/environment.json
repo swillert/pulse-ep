@@ -1,0 +1,193 @@
+{
+  "run_id": "4e600d66",
+  "mode": "full",
+  "host": {
+    "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "logical_cpus": 2,
+    "memory_gib": 7.836025238037109,
+    "machine": "x86_64",
+    "os": "Linux-6.18.44-fc-v470-x86_64-with-glibc2.39",
+    "os_release": "Ubuntu 24.04.5 LTS",
+    "virtualisation": "hypervisor flag set"
+  },
+  "python": "3.13.18",
+  "python_executable": "/home/claude/cons/perf_venv/bin/python",
+  "postgresql": {
+    "version": "PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit",
+    "host": "localhost",
+    "same_host_as_application": true,
+    "settings": {
+      "server_version": "16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+      "shared_buffers": "128MB",
+      "fsync": "on",
+      "synchronous_commit": "on",
+      "full_page_writes": "on",
+      "wal_level": "replica",
+      "work_mem": "4MB",
+      "maintenance_work_mem": "64MB",
+      "effective_cache_size": "4GB",
+      "max_connections": "100",
+      "autovacuum": "on",
+      "jit": "on",
+      "block_size": "8192",
+      "server_encoding": "UTF8",
+      "default_toast_compression": "pglz",
+      "max_wal_size": "1GB",
+      "checkpoint_timeout": "5min",
+      "random_page_cost": "4"
+    }
+  },
+  "server": {
+    "kind": "gunicorn",
+    "command": [
+      "-m",
+      "gunicorn",
+      "--bind",
+      "127.0.0.1:41559",
+      "--workers",
+      "2",
+      "--threads",
+      "4",
+      "--timeout",
+      "120",
+      "pulse_ep.server.app:app"
+    ],
+    "transport": "HTTP/1.1 over loopback TCP (127.0.0.1), keep-alive, no TLS"
+  },
+  "worker_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "source": {
+    "checkout": "/home/claude/cons/perf",
+    "git_commit": "3b6eefd412a3a597c3102acabc4fb6af4141fedf",
+    "git_branch": "perf-native-pg",
+    "git_status_src": "",
+    "benchmark_sha256": "fb3f52e5b67fbd5bede4aa3c289f4109aa3ee87be860c91ce61e483ccfef0c85",
+    "pulse_ep_location": "/home/claude/cons/perf_venv/lib/python3.13/site-packages/pulse_ep",
+    "pulse_ep_python_files": 77,
+    "pulse_ep_source_sha256": "f5e934c88e4a8466297db7a79c55bae93753a2aeb59d16af51c3954161607ca6",
+    "libraries": {
+      "pulse-ep": "0.6.0+softx.r1.1",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "pyvista": "0.49.2",
+      "vtk": "9.7.2",
+      "lxml": "6.1.3",
+      "SQLAlchemy": "2.0.57",
+      "psycopg2-binary": "2.9.13",
+      "alembic": "1.20.1",
+      "pyarrow": "25.0.1",
+      "Flask": "3.1.3",
+      "Werkzeug": "3.1.9",
+      "Flask-JWT-Extended": "4.7.4",
+      "gunicorn": "23.0.0"
+    },
+    "host_cpu_busy_fraction": 0.514,
+    "fixture_generator": {
+      "ok": true,
+      "generator_rss_mib": 460.078125,
+      "generator_hwm_mib": 498.2421875,
+      "generator_ru_maxrss_mib": 498.2421875,
+      "generator_source": "/proc/self/status",
+      "host_cpu_busy_fraction": 0.946
+    }
+  },
+  "duration_s": 2329.0,
+  "waited_for_quiet_host_s": 300.0,
+  "phase_duration_s": {
+    "setup": 19.2,
+    "import": 351.8,
+    "cli": 128.7,
+    "rest": 1162.7,
+    "concurrency": 90.0,
+    "collection": 382.3,
+    "signals": 193.5
+  },
+  "load_average_1min_at_phase_end": {
+    "start": 1.67,
+    "setup": 1.61,
+    "import": 1.0,
+    "cli": 0.96,
+    "rest": 1.36,
+    "concurrency": 1.42,
+    "collection": 1.7,
+    "signals": 2.08
+  },
+  "started_utc": "2026-11-15T21:58:26Z",
+  "design": {
+    "tiers_resolution_points": [
+      [
+        32,
+        64
+      ],
+      [
+        64,
+        256
+      ],
+      [
+        128,
+        1024
+      ],
+      [
+        256,
+        4096
+      ]
+    ],
+    "import_repeats": 5,
+    "cli_repeats": 3,
+    "rest_warm_calls": 30,
+    "rest_warmups": 3,
+    "rest_warm_calls_slow_series": 10,
+    "rest_slow_series_threshold_ms": 1500.0,
+    "area_in_memory_warm_calls_per_process": 10,
+    "collection_sizes": [
+      1,
+      16,
+      64,
+      256
+    ],
+    "maps_per_study": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "signal_tier": [
+      64,
+      256
+    ],
+    "signal_windows": [
+      16,
+      64,
+      256
+    ],
+    "signal_repeats": 3,
+    "store_samples": [
+      2500,
+      10000,
+      40000,
+      160000
+    ],
+    "concurrency_clients_requests": [
+      [
+        1,
+        32
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        16,
+        4
+      ]
+    ],
+    "all_area_variants_over_rest_at": [
+      128,
+      1024
+    ],
+    "server_restart_per_route": true,
+    "series_run": "all"
+  }
+}

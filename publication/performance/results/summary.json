@@ -1,0 +1,5031 @@
+{
+  "meta": {
+    "run_id": "4e600d66",
+    "mode": "full",
+    "duration_s": 2329.0,
+    "git_commit": "3b6eefd412a3a597c3102acabc4fb6af4141fedf",
+    "postgresql": "16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+    "units": "ms, s, bytes and MiB (2^20 bytes) as named in each key",
+    "statistics": "median with min-max for fresh-process replicates (n given); median with 5th-95th percentile (linear interpolation) for warm request series"
+  },
+  "import": {
+    "carto": {
+      "962": {
+        "points": 64,
+        "triangles": 1920,
+        "source_files": 131,
+        "source_bytes": 485532,
+        "decode_ms": {
+          "n": 5,
+          "median": 44.73948,
+          "min": 42.573941,
+          "max": 60.932618
+        },
+        "write_ms": {
+          "n": 5,
+          "median": 173.688169,
+          "min": 153.935988,
+          "max": 199.320331
+        },
+        "import_ms": {
+          "n": 5,
+          "median": 221.89402900000002,
+          "min": 214.868606,
+          "max": 241.894272
+        },
+        "write_share_of_import": 0.801843981758852,
+        "decode_cpu_ms": {
+          "n": 5,
+          "median": 44.41437799999992,
+          "min": 42.44270399999994,
+          "max": 60.90124799999997
+        },
+        "write_client_cpu_ms": {
+          "n": 5,
+          "median": 127.77522799999997,
+          "min": 119.34777799999985,
+          "max": 138.2573749999998
+        },
+        "host_cpu_busy_fraction": {
+          "n": 5,
+          "median": 0.506,
+          "min": 0.503,
+          "max": 0.561
+        },
+        "host_busy_before_fraction": {
+          "n": 5,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.01
+        },
+        "runs_started_on_busy_host": 0,
+        "startup_s": {
+          "n": 5,
+          "median": 2.291863203048706,
+          "min": 2.163642406463623,
+          "max": 2.3732244968414307
+        },
+        "reload_with_points_ms": {
+          "n": 5,
+          "median": 16.106305,
+          "min": 12.2247645,
+          "max": 19.866165
+        },
+        "reload_without_points_ms": {
+          "n": 5,
+          "median": 10.782919,
+          "min": 9.200604,
+          "max": 17.986663999999998
+        },
+        "rss_before_mib": {
+          "n": 5,
+          "median": 388.03125,
+          "min": 387.8203125,
+          "max": 388.1875
+        },
+        "peak_rss_after_decode_mib": {
+          "n": 5,
+          "median": 391.4453125,
+          "min": 391.25,
+          "max": 391.6640625
+        },
+        "peak_rss_after_write_mib": {
+          "n": 5,
+          "median": 393.47265625,
+          "min": 393.30078125,
+          "max": 393.671875
+        },
+        "rss_attributable_to_decode_mib": {
+          "n": 5,
+          "median": 3.47265625,
+          "min": 3.4140625,
+          "max": 3.50390625
+        },
+        "rss_attributable_to_import_mib": {
+          "n": 5,
+          "median": 5.46484375,
+          "min": 5.44140625,
+          "max": 5.484375
+        },
+        "rel_growth_bytes": {
+          "n_databases": 5,
+          "distinct_values": [
+            319488
+          ],
+          "identical_in_all_databases": true,
+          "median": 319488.0,
+          "median_mib": 0.3046875
+        },
+        "db_growth_bytes": {
+          "n_databases": 5,
+          "distinct_values": [
+            319488
+          ],
+          "identical_in_all_databases": true,
+          "median": 319488.0,
+          "median_mib": 0.3046875
+        },
+        "tables_total_bytes_replicate_1": {
+          "epmap_attributes": 32768,
+          "epmaps": 139264,
+          "measurement_points": 114688,
+          "studies": 32768
+        }
+      },
+      "3970": {
+        "points": 256,
+        "triangles": 7936,
+        "source_files": 515,
+        "source_bytes": 1993942,
+        "decode_ms": {
+          "n": 5,
+          "median": 246.628026,
+          "min": 229.803716,
+          "max": 335.90267
+        },
+        "write_ms": {
+          "n": 5,
+          "median": 400.036952,
+          "min": 314.632917,
+          "max": 427.829739
+        },
+        "import_ms": {
+          "n": 5,
+          "median": 646.664978,
+          "min": 544.436633,
+          "max": 763.732409
+        },
+        "write_share_of_import": 0.5871429626695978,
+        "decode_cpu_ms": {
+          "n": 5,
+          "median": 228.5473899999997,
+          "min": 222.76378400000007,
+          "max": 328.0094849999999
+        },
+        "write_client_cpu_ms": {
+          "n": 5,
+          "median": 155.1317390000002,
+          "min": 138.77892000000003,
+          "max": 214.35151400000007
+        },
+        "host_cpu_busy_fraction": {
+          "n": 5,
+          "median": 0.653,
+          "min": 0.507,
+          "max": 0.799
+        },
+        "host_busy_before_fraction": {
+          "n": 5,
+          "median": 0.01,
+          "min": 0.0,
+          "max": 0.51
+        },
+        "runs_started_on_busy_host": 1,
+        "startup_s": {
+          "n": 5,
+          "median": 2.25789737701416,
+          "min": 2.219269275665283,
+          "max": 2.5446269512176514
+        },
+        "reload_with_points_ms": {
+          "n": 5,
+          "median": 61.9194615,
+          "min": 46.967269,
+          "max": 77.84208799999999
+        },
+        "reload_without_points_ms": {
+          "n": 5,
+          "median": 41.127821,
+          "min": 36.1753915,
+          "max": 51.941659
+        },
+        "rss_before_mib": {
+          "n": 5,
+          "median": 387.98828125,
+          "min": 387.8359375,
+          "max": 388.23828125
+        },
+        "peak_rss_after_decode_mib": {
+          "n": 5,
+          "median": 398.62890625,
+          "min": 398.421875,
+          "max": 398.83203125
+        },
+        "peak_rss_after_write_mib": {
+          "n": 5,
+          "median": 404.86328125,
+          "min": 404.72265625,
+          "max": 404.9921875
+        },
+        "rss_attributable_to_decode_mib": {
+          "n": 5,
+          "median": 10.59375,
+          "min": 10.50390625,
+          "max": 10.71875
+        },
+        "rss_attributable_to_import_mib": {
+          "n": 5,
+          "median": 16.86328125,
+          "min": 16.73828125,
+          "max": 16.91796875
+        },
+        "rel_growth_bytes": {
+          "n_databases": 5,
+          "distinct_values": [
+            778240
+          ],
+          "identical_in_all_databases": true,
+          "median": 778240.0,
+          "median_mib": 0.7421875
+        },
+        "db_growth_bytes": {
+          "n_databases": 5,
+          "distinct_values": [
+            778240
+          ],
+          "identical_in_all_databases": true,
+          "median": 778240.0,
+          "median_mib": 0.7421875
+        },
+        "tables_total_bytes_replicate_1": {
+          "epmap_attributes": 32768,
+          "epmaps": 442368,
+          "measurement_points": 270336,
+          "studies": 32768
+        }
+      },
+      "16130": {
+        "points": 1024,
+        "triangles": 32256,
+        "source_files": 2051,
+        "source_bytes": 8086080,
+        "decode_ms": {
+          "n": 5,
+          "median": 731.470107,
+          "min": 650.013279,
+          "max": 851.132993
+        },
+        "write_ms": {
+          "n": 5,
+          "median": 1175.349988,
+          "min": 1055.510106,
+          "max": 1327.172827
+        },
+        "import_ms": {
+          "n": 5,
+          "median": 1941.767316,
+          "min": 1705.523385,
+          "max": 2029.708642
+        },
+        "write_share_of_import": 0.6122802673925254,
+        "decode_cpu_ms": {
+          "n": 5,
+          "median": 725.517602,
+          "min": 641.8325719999998,
+          "max": 849.9567950000002
+        },
+        "write_client_cpu_ms": {
+          "n": 5,
+          "median": 530.137355,
+          "min": 494.7183399999999,
+          "max": 563.7412679999998
+        },
+        "host_cpu_busy_fraction": {
+          "n": 5,
+          "median": 0.507,
+          "min": 0.506,
+          "max": 0.531
+        },
+        "host_busy_before_fraction": {
+          "n": 5,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.01
+        },
+        "runs_started_on_busy_host": 0,
+        "startup_s": {
+          "n": 5,
+          "median": 2.2997474670410156,
+          "min": 2.08276629447937,
+          "max": 2.6268651485443115
+        },
+        "reload_with_points_ms": {
+          "n": 5,
+          "median": 221.5342905,
+          "min": 212.353575,
+          "max": 271.909304
+        },
+        "reload_without_points_ms": {
+          "n": 5,
+          "median": 333.9376575,
+          "min": 267.5086155,
+          "max": 354.7349665
+        },
+        "rss_before_mib": {
+          "n": 5,
+          "median": 389.20703125,
+          "min": 388.71484375,
+          "max": 389.35546875
+        },
+        "peak_rss_after_decode_mib": {
+          "n": 5,
+          "median": 429.625,
+          "min": 429.12890625,
+          "max": 429.875
+        },
+        "peak_rss_after_write_mib": {
+          "n": 5,
+          "median": 452.0078125,
+          "min": 451.8359375,
+          "max": 452.28515625
+        },
+        "rss_attributable_to_decode_mib": {
+          "n": 5,
+          "median": 40.4140625,
+          "min": 40.34765625,
+          "max": 40.51953125
+        },
+        "rss_attributable_to_import_mib": {
+          "n": 5,
+          "median": 62.80078125,
+          "min": 62.62109375,
+          "max": 63.31640625
+        },
+        "rel_growth_bytes": {
+          "n_databases": 5,
+          "distinct_values": [
+            2613248
+          ],
+          "identical_in_all_databases": true,
+          "median": 2613248.0,
+          "median_mib": 2.4921875
+        },
+        "db_growth_bytes": {
+          "n_databases": 5,
+          "distinct_values": [
+            2613248
+          ],
+          "identical_in_all_databases": true,
+          "median": 2613248.0,
+          "median_mib": 2.4921875
+        },
+        "tables_total_bytes_replicate_1": {
+          "epmap_attributes": 32768,
+          "epmaps": 1572864,
+          "measurement_points": 974848,
+          "studies": 32768
+        }
+      },
+      "65026": {
+        "points": 4096,
+        "triangles": 130048,
+        "source_files": 8195,
+        "source_bytes": 32571433,
+        "decode_ms": {
+          "n": 5,
+          "median": 2712.90304,
+          "min": 2268.777964,
+          "max": 2845.977786
+        },
+        "write_ms": {
+          "n": 5,
+          "median": 4878.639875,
+          "min": 4648.796772,
+          "max": 5622.070805
+        },
+        "import_ms": {
+          "n": 5,
+          "median": 7591.542915,
+          "min": 7030.7137379999995,
+          "max": 8381.773287
+        },
+        "write_share_of_import": 0.661212637185599,
+        "decode_cpu_ms": {
+          "n": 5,
+          "median": 2656.172147,
+          "min": 2257.594608,
+          "max": 2809.54265
+        },
+        "write_client_cpu_ms": {
+          "n": 5,
+          "median": 2508.241538,
+          "min": 2409.3683429999996,
+          "max": 2742.1643829999994
+        },
+        "host_cpu_busy_fraction": {
+          "n": 5,
+          "median": 0.514,
+          "min": 0.504,
+          "max": 0.542
+        },
+        "host_busy_before_fraction": {
+          "n": 5,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.01
+        },
+        "runs_started_on_busy_host": 0,
+        "startup_s": {
+          "n": 5,
+          "median": 2.409449577331543,
+          "min": 2.1095731258392334,
+          "max": 2.588545799255371
+        },
+        "reload_with_points_ms": {
+          "n": 5,
+          "median": 1290.70409,
+          "min": 1167.0271105,
+          "max": 1479.2082235
+        },
+        "reload_without_points_ms": {
+          "n": 5,
+          "median": 1046.3350765,
+          "min": 995.613081,
+          "max": 1230.7645435
+        },
+        "rss_before_mib": {
+          "n": 5,
+          "median": 393.47265625,
+          "min": 393.25390625,
+          "max": 393.71875
+        },
+        "peak_rss_after_decode_mib": {
+          "n": 5,
+          "median": 552.36328125,
+          "min": 552.23046875,
+          "max": 552.43359375
+        },
+        "peak_rss_after_write_mib": {
+          "n": 5,
+          "median": 641.28125,
+          "min": 640.11328125,
+          "max": 641.48828125
+        },
+        "rss_attributable_to_decode_mib": {
+          "n": 5,
+          "median": 158.7578125,
+          "min": 158.609375,
+          "max": 159.109375
+        },
+        "rss_attributable_to_import_mib": {
+          "n": 5,
+          "median": 247.5625,
+          "min": 246.46484375,
+          "max": 248.08203125
+        },
+        "rel_growth_bytes": {
+          "n_databases": 5,
+          "distinct_values": [
+            10035200
+          ],
+          "identical_in_all_databases": true,
+          "median": 10035200.0,
+          "median_mib": 9.5703125
+        },
+        "db_growth_bytes": {
+          "n_databases": 5,
+          "distinct_values": [
+            10035200
+          ],
+          "identical_in_all_databases": true,
+          "median": 10035200.0,
+          "median_mib": 9.5703125
+        },
+        "tables_total_bytes_replicate_1": {
+          "epmap_attributes": 32768,
+          "epmaps": 6225920,
+          "measurement_points": 3743744,
+          "studies": 32768
+        }
+      }
+    },
+    "ensite": {
+      "962": {
+        "points": 64,
+        "triangles": 1920,
+        "source_files": 2,
+        "source_bytes": 139358,
+        "decode_ms": {
+          "n": 5,
+          "median": 7.970453,
+          "min": 7.596054,
+          "max": 10.956647
+        },
+        "write_ms": {
+          "n": 5,
+          "median": 151.84049,
+          "min": 138.528196,
+          "max": 188.125932
+        },
+        "import_ms": {
+          "n": 5,
+          "median": 161.358496,
+          "min": 146.12425000000002,
+          "max": 196.096385
+        },
+        "write_share_of_import": 0.9480164722830057,
+        "decode_cpu_ms": {
+          "n": 5,
+          "median": 7.907884000000198,
+          "min": 7.602765000000122,
+          "max": 10.494061999999804
+        },
+        "write_client_cpu_ms": {
+          "n": 5,
+          "median": 126.519869,
+          "min": 114.28406899999999,
+          "max": 154.67227699999998
+        },
+        "host_cpu_busy_fraction": {
+          "n": 5,
+          "median": 0.504,
+          "min": 0.503,
+          "max": 0.998
+        },
+        "host_busy_before_fraction": {
+          "n": 5,
+          "median": 0.01,
+          "min": 0.0,
+          "max": 0.505
+        },
+        "runs_started_on_busy_host": 1,
+        "startup_s": {
+          "n": 5,
+          "median": 2.1881911754608154,
+          "min": 2.1202681064605713,
+          "max": 2.584977626800537
+        },
+        "reload_with_points_ms": {
+          "n": 5,
+          "median": 10.752893,
+          "min": 7.6963194999999995,
+          "max": 13.734971000000002
+        },
+        "reload_without_points_ms": {
+          "n": 5,
+          "median": 6.4737515000000005,
+          "min": 5.405896500000001,
+          "max": 9.3076285
+        },
+        "rss_before_mib": {
+          "n": 5,
+          "median": 387.79296875,
+          "min": 387.63671875,
+          "max": 388.20703125
+        },
+        "peak_rss_after_decode_mib": {
+          "n": 5,
+          "median": 388.70703125,
+          "min": 388.53515625,
+          "max": 389.0859375
+        },
+        "peak_rss_after_write_mib": {
+          "n": 5,
+          "median": 390.96484375,
+          "min": 390.77734375,
+          "max": 391.33984375
+        },
+        "rss_attributable_to_decode_mib": {
+          "n": 5,
+          "median": 0.9140625,
+          "min": 0.87890625,
+          "max": 0.92578125
+        },
+        "rss_attributable_to_import_mib": {
+          "n": 5,
+          "median": 3.171875,
+          "min": 3.1328125,
+          "max": 3.1875
+        },
+        "rel_growth_bytes": {
+          "n_databases": 5,
+          "distinct_values": [
+            262144
+          ],
+          "identical_in_all_databases": true,
+          "median": 262144.0,
+          "median_mib": 0.25
+        },
+        "db_growth_bytes": {
+          "n_databases": 5,
+          "distinct_values": [
+            262144
+          ],
+          "identical_in_all_databases": true,
+          "median": 262144.0,
+          "median_mib": 0.25
+        },
+        "tables_total_bytes_replicate_1": {
+          "epmap_attributes": 32768,
+          "epmaps": 98304,
+          "measurement_points": 98304,
+          "studies": 32768
+        }
+      },
+      "3970": {
+        "points": 256,
+        "triangles": 7936,
+        "source_files": 2,
+        "source_bytes": 575858,
+        "decode_ms": {
+          "n": 5,
+          "median": 17.905246,
+          "min": 16.10048,
+          "max": 24.818568
+        },
+        "write_ms": {
+          "n": 5,
+          "median": 314.736991,
+          "min": 264.127693,
+          "max": 360.102043
+        },
+        "import_ms": {
+          "n": 5,
+          "median": 330.837471,
+          "min": 285.74967000000004,
+          "max": 377.457862
+        },
+        "write_share_of_import": 0.9414101735783121,
+        "decode_cpu_ms": {
+          "n": 5,
+          "median": 17.667787000000157,
+          "min": 16.10366100000027,
+          "max": 24.813511000000066
+        },
+        "write_client_cpu_ms": {
+          "n": 5,
+          "median": 211.8345920000002,
+          "min": 180.98105900000004,
+          "max": 256.40031600000015
+        },
+        "host_cpu_busy_fraction": {
+          "n": 5,
+          "median": 0.506,
+          "min": 0.503,
+          "max": 0.509
+        },
+        "host_busy_before_fraction": {
+          "n": 5,
+          "median": 0.01,
+          "min": 0.0,
+          "max": 0.02
+        },
+        "runs_started_on_busy_host": 0,
+        "startup_s": {
+          "n": 5,
+          "median": 2.250115394592285,
+          "min": 2.111846923828125,
+          "max": 2.3527135848999023
+        },
+        "reload_with_points_ms": {
+          "n": 5,
+          "median": 39.1951405,
+          "min": 28.2436045,
+          "max": 42.7644605
+        },
+        "reload_without_points_ms": {
+          "n": 5,
+          "median": 28.278612000000003,
+          "min": 20.602244,
+          "max": 34.098181
+        },
+        "rss_before_mib": {
+          "n": 5,
+          "median": 387.86328125,
+          "min": 387.48046875,
+          "max": 388.0859375
+        },
+        "peak_rss_after_decode_mib": {
+          "n": 5,
+          "median": 390.5,
+          "min": 390.08984375,
+          "max": 390.70703125
+        },
+        "peak_rss_after_write_mib": {
+          "n": 5,
+          "median": 397.55078125,
+          "min": 397.0703125,
+          "max": 397.79296875
+        },
+        "rss_attributable_to_decode_mib": {
+          "n": 5,
+          "median": 2.609375,
+          "min": 2.5859375,
+          "max": 2.63671875
+        },
+        "rss_attributable_to_import_mib": {
+          "n": 5,
+          "median": 9.70703125,
+          "min": 9.58984375,
+          "max": 9.84765625
+        },
+        "rel_growth_bytes": {
+          "n_databases": 5,
+          "distinct_values": [
+            483328
+          ],
+          "identical_in_all_databases": true,
+          "median": 483328.0,
+          "median_mib": 0.4609375
+        },
+        "db_growth_bytes": {
+          "n_databases": 5,
+          "distinct_values": [
+            483328
+          ],
+          "identical_in_all_databases": true,
+          "median": 483328.0,
+          "median_mib": 0.4609375
+        },
+        "tables_total_bytes_replicate_1": {
+          "epmap_attributes": 32768,
+          "epmaps": 204800,
+          "measurement_points": 212992,
+          "studies": 32768
+        }
+      },
+      "16130": {
+        "points": 1024,
+        "triangles": 32256,
+        "source_files": 2,
+        "source_bytes": 2377705,
+        "decode_ms": {
+          "n": 5,
+          "median": 140.690701,
+          "min": 129.719485,
+          "max": 165.760844
+        },
+        "write_ms": {
+          "n": 5,
+          "median": 747.779045,
+          "min": 703.732704,
+          "max": 765.229738
+        },
+        "import_ms": {
+          "n": 5,
+          "median": 889.632478,
+          "min": 834.873286,
+          "max": 913.539889
+        },
+        "write_share_of_import": 0.8413135854818542,
+        "decode_cpu_ms": {
+          "n": 5,
+          "median": 132.38761300000013,
+          "min": 129.6573809999999,
+          "max": 165.67291599999967
+        },
+        "write_client_cpu_ms": {
+          "n": 5,
+          "median": 373.98346000000026,
+          "min": 348.79083999999995,
+          "max": 440.561819
+        },
+        "host_cpu_busy_fraction": {
+          "n": 5,
+          "median": 0.507,
+          "min": 0.504,
+          "max": 0.618
+        },
+        "host_busy_before_fraction": {
+          "n": 5,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.01
+        },
+        "runs_started_on_busy_host": 0,
+        "startup_s": {
+          "n": 5,
+          "median": 2.353006601333618,
+          "min": 2.11940598487854,
+          "max": 2.8376526832580566
+        },
+        "reload_with_points_ms": {
+          "n": 5,
+          "median": 132.0545695,
+          "min": 121.080229,
+          "max": 136.266015
+        },
+        "reload_without_points_ms": {
+          "n": 5,
+          "median": 158.1845625,
+          "min": 127.7687215,
+          "max": 164.4608105
+        },
+        "rss_before_mib": {
+          "n": 5,
+          "median": 388.04296875,
+          "min": 387.8828125,
+          "max": 388.33203125
+        },
+        "peak_rss_after_decode_mib": {
+          "n": 5,
+          "median": 397.69921875,
+          "min": 397.51171875,
+          "max": 397.9453125
+        },
+        "peak_rss_after_write_mib": {
+          "n": 5,
+          "median": 422.4375,
+          "min": 421.9296875,
+          "max": 422.9453125
+        },
+        "rss_attributable_to_decode_mib": {
+          "n": 5,
+          "median": 9.625,
+          "min": 9.61328125,
+          "max": 9.65625
+        },
+        "rss_attributable_to_import_mib": {
+          "n": 5,
+          "median": 34.484375,
+          "min": 33.609375,
+          "max": 34.61328125
+        },
+        "rel_growth_bytes": {
+          "n_databases": 5,
+          "distinct_values": [
+            1417216
+          ],
+          "identical_in_all_databases": true,
+          "median": 1417216.0,
+          "median_mib": 1.3515625
+        },
+        "db_growth_bytes": {
+          "n_databases": 5,
+          "distinct_values": [
+            1417216
+          ],
+          "identical_in_all_databases": true,
+          "median": 1417216.0,
+          "median_mib": 1.3515625
+        },
+        "tables_total_bytes_replicate_1": {
+          "epmap_attributes": 32768,
+          "epmaps": 614400,
+          "measurement_points": 737280,
+          "studies": 32768
+        }
+      },
+      "65026": {
+        "points": 4096,
+        "triangles": 130048,
+        "source_files": 2,
+        "source_bytes": 9770502,
+        "decode_ms": {
+          "n": 5,
+          "median": 325.089274,
+          "min": 274.150087,
+          "max": 378.710595
+        },
+        "write_ms": {
+          "n": 5,
+          "median": 3038.629075,
+          "min": 2776.86472,
+          "max": 3141.637424
+        },
+        "import_ms": {
+          "n": 5,
+          "median": 3337.5979909999996,
+          "min": 3155.575315,
+          "max": 3466.726698
+        },
+        "write_share_of_import": 0.9062258717459475,
+        "decode_cpu_ms": {
+          "n": 5,
+          "median": 317.5961510000001,
+          "min": 272.808387,
+          "max": 378.0208190000001
+        },
+        "write_client_cpu_ms": {
+          "n": 5,
+          "median": 1737.7949389999997,
+          "min": 1515.3310960000001,
+          "max": 1798.4819
+        },
+        "host_cpu_busy_fraction": {
+          "n": 5,
+          "median": 0.506,
+          "min": 0.505,
+          "max": 0.51
+        },
+        "host_busy_before_fraction": {
+          "n": 5,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.01
+        },
+        "runs_started_on_busy_host": 0,
+        "startup_s": {
+          "n": 5,
+          "median": 2.5171146392822266,
+          "min": 2.1092240810394287,
+          "max": 2.6864442825317383
+        },
+        "reload_with_points_ms": {
+          "n": 5,
+          "median": 754.5268444999999,
+          "min": 716.2340855,
+          "max": 864.3918329999999
+        },
+        "reload_without_points_ms": {
+          "n": 5,
+          "median": 647.2013925,
+          "min": 515.9038,
+          "max": 687.2067015
+        },
+        "rss_before_mib": {
+          "n": 5,
+          "median": 387.86328125,
+          "min": 387.6640625,
+          "max": 388.14453125
+        },
+        "peak_rss_after_decode_mib": {
+          "n": 5,
+          "median": 426.16796875,
+          "min": 425.98828125,
+          "max": 426.42578125
+        },
+        "peak_rss_after_write_mib": {
+          "n": 5,
+          "median": 520.453125,
+          "min": 518.9921875,
+          "max": 521.55859375
+        },
+        "rss_attributable_to_decode_mib": {
+          "n": 5,
+          "median": 38.29296875,
+          "min": 38.28125,
+          "max": 38.32421875
+        },
+        "rss_attributable_to_import_mib": {
+          "n": 5,
+          "median": 132.51171875,
+          "min": 131.328125,
+          "max": 133.41796875
+        },
+        "rel_growth_bytes": {
+          "n_databases": 5,
+          "distinct_values": [
+            5513216
+          ],
+          "identical_in_all_databases": true,
+          "median": 5513216.0,
+          "median_mib": 5.2578125
+        },
+        "db_growth_bytes": {
+          "n_databases": 5,
+          "distinct_values": [
+            5513216
+          ],
+          "identical_in_all_databases": true,
+          "median": 5513216.0,
+          "median_mib": 5.2578125
+        },
+        "tables_total_bytes_replicate_1": {
+          "epmap_attributes": 32768,
+          "epmaps": 2662400,
+          "measurement_points": 2785280,
+          "studies": 32768
+        }
+      }
+    }
+  },
+  "cli_import": {
+    "carto": {
+      "962": {
+        "wall_s": {
+          "n": 3,
+          "median": 3.110024918999443,
+          "min": 3.078170809000767,
+          "max": 3.191081098999348
+        },
+        "peak_rss_mib": {
+          "n": 3,
+          "median": 396.0859375,
+          "min": 396.03125,
+          "max": 396.15625
+        },
+        "rel_growth_bytes": {
+          "n_databases": 3,
+          "distinct_values": [
+            401408
+          ],
+          "median_mib": 0.3828125
+        },
+        "tables_total_bytes_replicate_1": {
+          "ep_map_points": 81920,
+          "epmap_attributes": 32768,
+          "epmaps": 139264,
+          "measurement_points": 114688,
+          "studies": 32768
+        }
+      },
+      "3970": {
+        "wall_s": {
+          "n": 3,
+          "median": 3.471293047000472,
+          "min": 3.105210218999673,
+          "max": 3.6947833279991755
+        },
+        "peak_rss_mib": {
+          "n": 3,
+          "median": 403.69921875,
+          "min": 402.49609375,
+          "max": 404.15234375
+        },
+        "rel_growth_bytes": {
+          "n_databases": 3,
+          "distinct_values": [
+            917504
+          ],
+          "median_mib": 0.875
+        },
+        "tables_total_bytes_replicate_1": {
+          "ep_map_points": 139264,
+          "epmap_attributes": 32768,
+          "epmaps": 442368,
+          "measurement_points": 270336,
+          "studies": 32768
+        }
+      },
+      "16130": {
+        "wall_s": {
+          "n": 3,
+          "median": 4.520496441000432,
+          "min": 4.494461514999784,
+          "max": 4.847001516000091
+        },
+        "peak_rss_mib": {
+          "n": 3,
+          "median": 446.734375,
+          "min": 446.54296875,
+          "max": 447.109375
+        },
+        "rel_growth_bytes": {
+          "n_databases": 3,
+          "distinct_values": [
+            3055616
+          ],
+          "median_mib": 2.9140625
+        },
+        "tables_total_bytes_replicate_1": {
+          "ep_map_points": 442368,
+          "epmap_attributes": 32768,
+          "epmaps": 1572864,
+          "measurement_points": 974848,
+          "studies": 32768
+        }
+      },
+      "65026": {
+        "wall_s": {
+          "n": 3,
+          "median": 10.031461438000406,
+          "min": 9.80662055599987,
+          "max": 10.864509154000189
+        },
+        "peak_rss_mib": {
+          "n": 3,
+          "median": 627.73046875,
+          "min": 627.4453125,
+          "max": 627.84375
+        },
+        "rel_growth_bytes": {
+          "n_databases": 3,
+          "distinct_values": [
+            11665408
+          ],
+          "median_mib": 11.125
+        },
+        "tables_total_bytes_replicate_1": {
+          "ep_map_points": 1630208,
+          "epmap_attributes": 32768,
+          "epmaps": 6225920,
+          "measurement_points": 3743744,
+          "studies": 32768
+        }
+      }
+    },
+    "ensite": {
+      "962": {
+        "wall_s": {
+          "n": 3,
+          "median": 3.2124046859999,
+          "min": 2.767778996000743,
+          "max": 3.3248808490006923
+        },
+        "peak_rss_mib": {
+          "n": 3,
+          "median": 393.26171875,
+          "min": 393.25,
+          "max": 393.48046875
+        },
+        "rel_growth_bytes": {
+          "n_databases": 3,
+          "distinct_values": [
+            262144
+          ],
+          "median_mib": 0.25
+        },
+        "tables_total_bytes_replicate_1": {
+          "epmap_attributes": 32768,
+          "epmaps": 98304,
+          "measurement_points": 98304,
+          "studies": 32768
+        }
+      },
+      "3970": {
+        "wall_s": {
+          "n": 3,
+          "median": 2.965040521999981,
+          "min": 2.8843975549998504,
+          "max": 3.0200708130005296
+        },
+        "peak_rss_mib": {
+          "n": 3,
+          "median": 397.171875,
+          "min": 397.09375,
+          "max": 397.55078125
+        },
+        "rel_growth_bytes": {
+          "n_databases": 3,
+          "distinct_values": [
+            483328
+          ],
+          "median_mib": 0.4609375
+        },
+        "tables_total_bytes_replicate_1": {
+          "epmap_attributes": 32768,
+          "epmaps": 204800,
+          "measurement_points": 212992,
+          "studies": 32768
+        }
+      },
+      "16130": {
+        "wall_s": {
+          "n": 3,
+          "median": 3.779606120999233,
+          "min": 3.7689650120000806,
+          "max": 3.8324818009996307
+        },
+        "peak_rss_mib": {
+          "n": 3,
+          "median": 417.12109375,
+          "min": 416.8046875,
+          "max": 417.2109375
+        },
+        "rel_growth_bytes": {
+          "n_databases": 3,
+          "distinct_values": [
+            1417216
+          ],
+          "median_mib": 1.3515625
+        },
+        "tables_total_bytes_replicate_1": {
+          "epmap_attributes": 32768,
+          "epmaps": 614400,
+          "measurement_points": 737280,
+          "studies": 32768
+        }
+      },
+      "65026": {
+        "wall_s": {
+          "n": 3,
+          "median": 6.537349490999986,
+          "min": 6.078048733000287,
+          "max": 6.550098151000384
+        },
+        "peak_rss_mib": {
+          "n": 3,
+          "median": 515.4609375,
+          "min": 514.86328125,
+          "max": 515.62890625
+        },
+        "rel_growth_bytes": {
+          "n_databases": 3,
+          "distinct_values": [
+            5513216
+          ],
+          "median_mib": 5.2578125
+        },
+        "tables_total_bytes_replicate_1": {
+          "epmap_attributes": 32768,
+          "epmaps": 2662400,
+          "measurement_points": 2785280,
+          "studies": 32768
+        }
+      }
+    }
+  },
+  "area_in_memory": {
+    "carto": {
+      "962": {
+        "openep|5mm": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 1.910855,
+            "min": 1.81561,
+            "max": 2.613167
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 1.8819305000000002,
+            "min": 1.773178,
+            "max": 2.774609,
+            "p05": 1.7803991,
+            "p95": 2.6668415999999997
+          }
+        },
+        "openep|none": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 1.130367,
+            "min": 1.093157,
+            "max": 1.183702
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 1.085651,
+            "min": 0.968633,
+            "max": 1.505433,
+            "p05": 0.9979036,
+            "p95": 1.4471241999999997
+          }
+        },
+        "piecewise_linear|5mm": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 2.151503,
+            "min": 2.068766,
+            "max": 2.54077
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 2.115555,
+            "min": 1.981062,
+            "max": 2.55077,
+            "p05": 1.9973975000000002,
+            "p95": 2.53026
+          }
+        },
+        "piecewise_linear|none": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 1.56084,
+            "min": 1.473318,
+            "max": 1.867549
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 1.4086975000000002,
+            "min": 1.280728,
+            "max": 1.888385,
+            "p05": 1.3105612,
+            "p95": 1.5771116
+          }
+        },
+        "triangle_mean|5mm": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 2.472493,
+            "min": 2.445146,
+            "max": 2.675956
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 2.4066025,
+            "min": 2.217599,
+            "max": 4.592932,
+            "p05": 2.2456734,
+            "p95": 2.7878745499999997
+          }
+        },
+        "triangle_mean|none": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 5.248158,
+            "min": 5.208828,
+            "max": 5.816651
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 1.548469,
+            "min": 1.413353,
+            "max": 3.072013,
+            "p05": 1.4679227000000001,
+            "p95": 1.8639678499999999
+          }
+        }
+      },
+      "3970": {
+        "openep|5mm": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 6.016417,
+            "min": 4.700188,
+            "max": 6.769809
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 5.912924,
+            "min": 4.418737,
+            "max": 7.166872,
+            "p05": 4.45227405,
+            "p95": 7.03603905
+          }
+        },
+        "openep|none": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 2.723183,
+            "min": 2.251355,
+            "max": 3.018327
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 2.4375495000000003,
+            "min": 1.734654,
+            "max": 4.4716,
+            "p05": 1.77317965,
+            "p95": 2.9877901
+          }
+        },
+        "piecewise_linear|5mm": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 6.674175,
+            "min": 5.204543,
+            "max": 7.628294
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 6.6340985,
+            "min": 4.885451,
+            "max": 10.503882,
+            "p05": 4.9897858,
+            "p95": 7.785522
+          }
+        },
+        "piecewise_linear|none": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 3.401356,
+            "min": 2.636278,
+            "max": 3.755836
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 3.374179,
+            "min": 2.46584,
+            "max": 4.18625,
+            "p05": 2.6032426,
+            "p95": 3.8235007999999997
+          }
+        },
+        "triangle_mean|5mm": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 7.270245,
+            "min": 5.700336,
+            "max": 8.174674
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 6.9349875,
+            "min": 5.278269,
+            "max": 9.028884,
+            "p05": 5.39369415,
+            "p95": 8.0888863
+          }
+        },
+        "triangle_mean|none": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 7.528157,
+            "min": 7.163401,
+            "max": 8.447208
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 3.360098,
+            "min": 2.563859,
+            "max": 4.373655,
+            "p05": 2.7210498,
+            "p95": 4.018722149999999
+          }
+        }
+      },
+      "16130": {
+        "openep|5mm": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 16.231742,
+            "min": 15.791678,
+            "max": 23.529596
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 17.555531000000002,
+            "min": 15.734285,
+            "max": 27.276972,
+            "p05": 15.8029191,
+            "p95": 25.304335249999994
+          }
+        },
+        "openep|none": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 5.359907,
+            "min": 5.171977,
+            "max": 7.196084
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 5.0072795,
+            "min": 4.69044,
+            "max": 6.972886,
+            "p05": 4.7522092,
+            "p95": 6.7824027000000005
+          }
+        },
+        "piecewise_linear|5mm": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 18.119518,
+            "min": 17.381018,
+            "max": 29.414484
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 20.6003695,
+            "min": 17.449757,
+            "max": 31.862231,
+            "p05": 17.545031450000003,
+            "p95": 29.224540349999998
+          }
+        },
+        "piecewise_linear|none": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 9.873953,
+            "min": 6.779333,
+            "max": 10.340221
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 7.1180945,
+            "min": 6.353547,
+            "max": 10.620399,
+            "p05": 6.4235926,
+            "p95": 9.97414595
+          }
+        },
+        "triangle_mean|5mm": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 18.122525,
+            "min": 17.905621,
+            "max": 27.082625
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 19.732837,
+            "min": 17.748397,
+            "max": 28.17407,
+            "p05": 18.03736735,
+            "p95": 27.57572875
+          }
+        },
+        "triangle_mean|none": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 11.406092,
+            "min": 11.358758,
+            "max": 14.846212
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 7.1622875,
+            "min": 6.825024,
+            "max": 10.519382,
+            "p05": 6.88120265,
+            "p95": 10.27242135
+          }
+        }
+      },
+      "65026": {
+        "openep|5mm": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 67.972437,
+            "min": 65.404454,
+            "max": 97.527954
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 69.480197,
+            "min": 65.826295,
+            "max": 99.363647,
+            "p05": 66.0327006,
+            "p95": 91.18832629999999
+          }
+        },
+        "openep|none": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 18.870769,
+            "min": 17.840081,
+            "max": 25.531386
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 18.453262000000002,
+            "min": 16.205499,
+            "max": 24.070231,
+            "p05": 16.41246095,
+            "p95": 23.748819649999998
+          }
+        },
+        "piecewise_linear|5mm": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 78.09205,
+            "min": 75.055286,
+            "max": 112.296452
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 78.113747,
+            "min": 74.308751,
+            "max": 122.11871,
+            "p05": 74.8723781,
+            "p95": 111.9919972
+          }
+        },
+        "piecewise_linear|none": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 31.457782,
+            "min": 27.643873,
+            "max": 37.720257
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 28.2543985,
+            "min": 25.549662,
+            "max": 37.101169,
+            "p05": 26.1276053,
+            "p95": 36.8077324
+          }
+        },
+        "triangle_mean|5mm": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 77.926191,
+            "min": 73.611462,
+            "max": 110.673418
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 78.452865,
+            "min": 73.62606,
+            "max": 111.062129,
+            "p05": 74.19083145,
+            "p95": 106.64843219999997
+          }
+        },
+        "triangle_mean|none": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 32.908481,
+            "min": 29.815204,
+            "max": 41.533029
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 26.3736825,
+            "min": 24.07571,
+            "max": 34.919963,
+            "p05": 24.21879355,
+            "p95": 31.273132699999994
+          }
+        }
+      }
+    },
+    "ensite": {
+      "962": {
+        "openep|5mm": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 2.398511,
+            "min": 1.813367,
+            "max": 2.760278
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 2.2459065000000002,
+            "min": 1.82163,
+            "max": 4.180854,
+            "p05": 1.8522519499999999,
+            "p95": 2.85699115
+          }
+        },
+        "openep|none": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 1.187875,
+            "min": 1.071707,
+            "max": 1.636704
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 1.516087,
+            "min": 0.990241,
+            "max": 1.841566,
+            "p05": 1.05016755,
+            "p95": 1.74287585
+          }
+        },
+        "piecewise_linear|5mm": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 2.223681,
+            "min": 2.146503,
+            "max": 3.202784
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 2.241615,
+            "min": 2.008849,
+            "max": 3.49569,
+            "p05": 2.039282,
+            "p95": 3.18350015
+          }
+        },
+        "piecewise_linear|none": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 1.588918,
+            "min": 1.388556,
+            "max": 2.184145
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 1.532799,
+            "min": 1.314477,
+            "max": 2.529698,
+            "p05": 1.3333725,
+            "p95": 2.1645341499999997
+          }
+        },
+        "triangle_mean|5mm": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 2.632712,
+            "min": 2.432698,
+            "max": 3.780082
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 3.001257,
+            "min": 2.265239,
+            "max": 4.224758,
+            "p05": 2.30836505,
+            "p95": 3.913647149999999
+          }
+        },
+        "triangle_mean|none": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 6.300819,
+            "min": 5.41393,
+            "max": 7.190546
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 1.9062155,
+            "min": 1.430212,
+            "max": 2.670342,
+            "p05": 1.46576655,
+            "p95": 2.4759663499999998
+          }
+        }
+      },
+      "3970": {
+        "openep|5mm": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 4.639764,
+            "min": 4.548899,
+            "max": 7.29492
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 4.6835725,
+            "min": 4.491435,
+            "max": 7.250474,
+            "p05": 4.50661,
+            "p95": 6.91502895
+          }
+        },
+        "openep|none": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 2.147904,
+            "min": 2.020786,
+            "max": 2.752086
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 1.8860355,
+            "min": 1.749588,
+            "max": 2.783963,
+            "p05": 1.7752259,
+            "p95": 2.6534854500000002
+          }
+        },
+        "piecewise_linear|5mm": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 5.705786,
+            "min": 5.05011,
+            "max": 7.974197
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 5.333088,
+            "min": 4.897082,
+            "max": 8.502872,
+            "p05": 5.0081919500000005,
+            "p95": 7.942304899999999
+          }
+        },
+        "piecewise_linear|none": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 3.363524,
+            "min": 2.528823,
+            "max": 3.678715
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 2.776379,
+            "min": 2.317325,
+            "max": 3.894609,
+            "p05": 2.34387015,
+            "p95": 3.6351017
+          }
+        },
+        "triangle_mean|5mm": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 8.303306,
+            "min": 5.563714,
+            "max": 10.025334
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 6.8566855,
+            "min": 5.282288,
+            "max": 10.576178,
+            "p05": 5.4604717,
+            "p95": 9.0986236
+          }
+        },
+        "triangle_mean|none": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 7.006693,
+            "min": 6.752527,
+            "max": 8.676925
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 3.159165,
+            "min": 2.498674,
+            "max": 4.720075,
+            "p05": 2.5943704999999997,
+            "p95": 4.00145085
+          }
+        }
+      },
+      "16130": {
+        "openep|5mm": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 19.654334,
+            "min": 16.792,
+            "max": 21.234167
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 17.780434,
+            "min": 15.977622,
+            "max": 28.252893,
+            "p05": 16.081330949999998,
+            "p95": 27.500410149999997
+          }
+        },
+        "openep|none": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 5.140998,
+            "min": 4.953495,
+            "max": 7.189917
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 4.9801745,
+            "min": 4.698189,
+            "max": 11.892397,
+            "p05": 4.7399493,
+            "p95": 6.794526
+          }
+        },
+        "piecewise_linear|5mm": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 25.857243,
+            "min": 18.766316,
+            "max": 27.572841
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 20.770933499999998,
+            "min": 17.890892,
+            "max": 32.035025,
+            "p05": 18.3298574,
+            "p95": 30.999003849999998
+          }
+        },
+        "piecewise_linear|none": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 9.745308,
+            "min": 6.828938,
+            "max": 9.83694
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 9.274711,
+            "min": 6.382611,
+            "max": 10.318954,
+            "p05": 6.4949836,
+            "p95": 9.704229549999999
+          }
+        },
+        "triangle_mean|5mm": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 26.75846,
+            "min": 21.519878,
+            "max": 28.879235
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 27.011188500000003,
+            "min": 18.143216,
+            "max": 30.76982,
+            "p05": 18.9096082,
+            "p95": 29.3044725
+          }
+        },
+        "triangle_mean|none": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 14.028181,
+            "min": 11.262772,
+            "max": 15.015021
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 8.252753,
+            "min": 6.787275,
+            "max": 10.359972,
+            "p05": 6.8657003,
+            "p95": 9.729540599999998
+          }
+        }
+      },
+      "65026": {
+        "openep|5mm": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 77.770978,
+            "min": 66.344433,
+            "max": 100.572476
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 74.28214550000001,
+            "min": 66.997805,
+            "max": 102.128036,
+            "p05": 67.31706835,
+            "p95": 96.64660794999998
+          }
+        },
+        "openep|none": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 22.502398,
+            "min": 17.800461,
+            "max": 24.651131
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 17.8041185,
+            "min": 16.587772,
+            "max": 23.931426,
+            "p05": 16.7655308,
+            "p95": 23.293831649999998
+          }
+        },
+        "piecewise_linear|5mm": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 111.518338,
+            "min": 79.073215,
+            "max": 121.617434
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 86.3507515,
+            "min": 75.465921,
+            "max": 118.920864,
+            "p05": 76.01206525,
+            "p95": 114.03622115
+          }
+        },
+        "piecewise_linear|none": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 30.459029,
+            "min": 26.994184,
+            "max": 40.776718
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 34.4713845,
+            "min": 25.613808,
+            "max": 51.199123,
+            "p05": 26.2650476,
+            "p95": 37.9542211
+          }
+        },
+        "triangle_mean|5mm": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 86.189387,
+            "min": 75.975098,
+            "max": 108.044501
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 85.52042750000001,
+            "min": 75.766648,
+            "max": 119.405857,
+            "p05": 76.98195665,
+            "p95": 114.20300815
+          }
+        },
+        "triangle_mean|none": {
+          "first_call_ms": {
+            "n": 5,
+            "median": 33.402763,
+            "min": 30.162142,
+            "max": 44.80929
+          },
+          "warm_ms": {
+            "n": 50,
+            "median": 25.726051,
+            "min": 24.467151,
+            "max": 35.379214,
+            "p05": 24.6712601,
+            "p95": 32.25443645
+          }
+        }
+      }
+    }
+  },
+  "rest": {
+    "collection": {
+      "ensite": {
+        "studies=1": {
+          "area|triangle_mean|5mm": {
+            "first_call_ms": 56.81153,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.51,
+            "warm_ms": {
+              "n": 30,
+              "median": 12.0366605,
+              "min": 11.643991,
+              "max": 14.469548,
+              "p05": 11.697860499999999,
+              "p95": 13.877524050000002
+            },
+            "response_bytes": 126,
+            "server_rss_sum_mib": 823.03515625,
+            "server_worker_hwm_max_mib": 405.3359375
+          },
+          "map_list": {
+            "first_call_ms": 40.684452,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.11,
+            "warm_ms": {
+              "n": 30,
+              "median": 4.1793035,
+              "min": 3.337309,
+              "max": 7.992211,
+              "p05": 3.5012791500000002,
+              "p95": 5.2471825
+            },
+            "response_bytes": 99,
+            "server_rss_sum_mib": 819.40234375,
+            "server_worker_hwm_max_mib": 402.1171875
+          },
+          "study_list": {
+            "first_call_ms": 51.178462,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.222,
+            "warm_ms": {
+              "n": 30,
+              "median": 2.285307,
+              "min": 1.91427,
+              "max": 2.778798,
+              "p05": 1.9767989000000001,
+              "p95": 2.5754673500000003
+            },
+            "response_bytes": 60,
+            "server_rss_sum_mib": 818.8359375,
+            "server_worker_hwm_max_mib": 401.36328125
+          }
+        },
+        "studies=16": {
+          "area|triangle_mean|5mm": {
+            "first_call_ms": 60.035175,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.465,
+            "warm_ms": {
+              "n": 30,
+              "median": 14.8314425,
+              "min": 11.908975,
+              "max": 22.776841,
+              "p05": 12.071675449999999,
+              "p95": 20.84350735
+            },
+            "response_bytes": 126,
+            "server_rss_sum_mib": 822.9296875,
+            "server_worker_hwm_max_mib": 405.18359375
+          },
+          "map_list": {
+            "first_call_ms": 56.269917,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.01,
+            "warm_ms": {
+              "n": 30,
+              "median": 4.2664065,
+              "min": 3.725192,
+              "max": 6.149583,
+              "p05": 3.8143004499999997,
+              "p95": 4.8015582
+            },
+            "response_bytes": 99,
+            "server_rss_sum_mib": 818.40234375,
+            "server_worker_hwm_max_mib": 401.58203125
+          },
+          "study_list": {
+            "first_call_ms": 50.658804,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.515,
+            "warm_ms": {
+              "n": 30,
+              "median": 2.0569135,
+              "min": 1.97405,
+              "max": 2.195286,
+              "p05": 1.98096915,
+              "p95": 2.13575875
+            },
+            "response_bytes": 937,
+            "server_rss_sum_mib": 819.6640625,
+            "server_worker_hwm_max_mib": 401.71484375
+          }
+        },
+        "studies=256": {
+          "area|triangle_mean|5mm": {
+            "first_call_ms": 61.166944,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.525,
+            "warm_ms": {
+              "n": 30,
+              "median": 11.757477000000002,
+              "min": 11.04984,
+              "max": 25.91189,
+              "p05": 11.1214753,
+              "p95": 15.050107550000002
+            },
+            "response_bytes": 126,
+            "server_rss_sum_mib": 822.8828125,
+            "server_worker_hwm_max_mib": 405.23046875
+          },
+          "map_list": {
+            "first_call_ms": 48.743965,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.495,
+            "warm_ms": {
+              "n": 30,
+              "median": 4.99977,
+              "min": 4.796392,
+              "max": 10.171679,
+              "p05": 4.81382645,
+              "p95": 7.96525775
+            },
+            "response_bytes": 99,
+            "server_rss_sum_mib": 819.0859375,
+            "server_worker_hwm_max_mib": 401.66796875
+          },
+          "study_list": {
+            "first_call_ms": 36.159622,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.119,
+            "warm_ms": {
+              "n": 30,
+              "median": 3.47928,
+              "min": 3.280589,
+              "max": 3.959307,
+              "p05": 3.3430285,
+              "p95": 3.86235335
+            },
+            "response_bytes": 15254,
+            "server_rss_sum_mib": 819.22265625,
+            "server_worker_hwm_max_mib": 401.6015625
+          }
+        },
+        "studies=64": {
+          "area|triangle_mean|5mm": {
+            "first_call_ms": 60.039806,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.16,
+            "warm_ms": {
+              "n": 30,
+              "median": 17.913795,
+              "min": 12.251526,
+              "max": 19.653644,
+              "p05": 12.475077599999999,
+              "p95": 19.63621255
+            },
+            "response_bytes": 126,
+            "server_rss_sum_mib": 822.73828125,
+            "server_worker_hwm_max_mib": 405.16015625
+          },
+          "map_list": {
+            "first_call_ms": 49.747376,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.061,
+            "warm_ms": {
+              "n": 30,
+              "median": 3.805415,
+              "min": 3.338696,
+              "max": 6.589681,
+              "p05": 3.38617365,
+              "p95": 5.3260875500000004
+            },
+            "response_bytes": 99,
+            "server_rss_sum_mib": 819.015625,
+            "server_worker_hwm_max_mib": 401.59375
+          },
+          "study_list": {
+            "first_call_ms": 49.166729,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.02,
+            "warm_ms": {
+              "n": 30,
+              "median": 2.7221595,
+              "min": 2.189346,
+              "max": 3.240084,
+              "p05": 2.25216715,
+              "p95": 3.0407348
+            },
+            "response_bytes": 3769,
+            "server_rss_sum_mib": 819.09375,
+            "server_worker_hwm_max_mib": 401.51171875
+          }
+        }
+      }
+    },
+    "map_size": {
+      "carto": {
+        "16130": {
+          "area|openep|5mm": {
+            "first_call_ms": 426.07581,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.0,
+            "warm_ms": {
+              "n": 30,
+              "median": 359.085603,
+              "min": 228.431091,
+              "max": 489.830985,
+              "p05": 248.63149245,
+              "p95": 483.15682875
+            },
+            "response_bytes": 118,
+            "server_rss_sum_mib": 859.62890625,
+            "server_worker_hwm_max_mib": 444.53125
+          },
+          "area|openep|none": {
+            "first_call_ms": 338.650485,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.039,
+            "warm_ms": {
+              "n": 30,
+              "median": 339.564862,
+              "min": 220.49874,
+              "max": 484.24852,
+              "p05": 222.7813493,
+              "p95": 466.70037085
+            },
+            "response_bytes": 120,
+            "server_rss_sum_mib": 869.6796875,
+            "server_worker_hwm_max_mib": 452.61328125
+          },
+          "area|piecewise_linear|5mm": {
+            "first_call_ms": 345.045831,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.11,
+            "warm_ms": {
+              "n": 30,
+              "median": 320.16871100000003,
+              "min": 222.934244,
+              "max": 495.440718,
+              "p05": 226.0324204,
+              "p95": 469.1147366
+            },
+            "response_bytes": 129,
+            "server_rss_sum_mib": 869.546875,
+            "server_worker_hwm_max_mib": 453.50390625
+          },
+          "area|piecewise_linear|none": {
+            "first_call_ms": 271.569191,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.02,
+            "warm_ms": {
+              "n": 30,
+              "median": 307.823837,
+              "min": 211.841763,
+              "max": 472.91418,
+              "p05": 227.55170405,
+              "p95": 445.19038724999996
+            },
+            "response_bytes": 130,
+            "server_rss_sum_mib": 862.3359375,
+            "server_worker_hwm_max_mib": 444.8203125
+          },
+          "area|triangle_mean|5mm": {
+            "first_call_ms": 286.432624,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.1,
+            "warm_ms": {
+              "n": 30,
+              "median": 310.791902,
+              "min": 211.729381,
+              "max": 471.132944,
+              "p05": 223.30344585,
+              "p95": 446.4913904
+            },
+            "response_bytes": 126,
+            "server_rss_sum_mib": 863.41796875,
+            "server_worker_hwm_max_mib": 445.86328125
+          },
+          "area|triangle_mean|none": {
+            "first_call_ms": 378.636257,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.192,
+            "warm_ms": {
+              "n": 30,
+              "median": 291.07577749999996,
+              "min": 194.354891,
+              "max": 450.61453,
+              "p05": 198.94009865,
+              "p95": 435.65283075
+            },
+            "response_bytes": 127,
+            "server_rss_sum_mib": 864.6640625,
+            "server_worker_hwm_max_mib": 446.90234375
+          },
+          "map_list": {
+            "first_call_ms": 44.610611,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.08,
+            "warm_ms": {
+              "n": 30,
+              "median": 4.824476,
+              "min": 3.475508,
+              "max": 6.363801,
+              "p05": 3.6738013,
+              "p95": 6.01240625
+            },
+            "response_bytes": 115,
+            "server_rss_sum_mib": 818.8828125,
+            "server_worker_hwm_max_mib": 401.91796875
+          },
+          "openep_export": {
+            "first_call_ms": 738.336032,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.15,
+            "warm_ms": {
+              "n": 30,
+              "median": 651.6880739999999,
+              "min": 520.932428,
+              "max": 872.722094,
+              "p05": 594.1891155,
+              "p95": 754.84783125
+            },
+            "response_bytes": 3271930,
+            "server_rss_sum_mib": 859.51953125,
+            "server_worker_hwm_max_mib": 448.89453125
+          },
+          "points_page": {
+            "first_call_ms": 235.711102,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.02,
+            "warm_ms": {
+              "n": 30,
+              "median": 208.968905,
+              "min": 147.496419,
+              "max": 341.307001,
+              "p05": 153.33418635,
+              "p95": 309.34086075
+            },
+            "response_bytes": 136345,
+            "server_rss_sum_mib": 855.92578125,
+            "server_worker_hwm_max_mib": 439.86328125
+          },
+          "raw_map_all": {
+            "first_call_ms": 967.006492,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.1,
+            "warm_ms": {
+              "n": 30,
+              "median": 916.680779,
+              "min": 770.707269,
+              "max": 1414.124706,
+              "p05": 808.9239153999999,
+              "p95": 1156.0588888500001
+            },
+            "response_bytes": 4322724,
+            "server_rss_sum_mib": 885.3671875,
+            "server_worker_hwm_max_mib": 478.3671875
+          },
+          "raw_map_mesh_fields": {
+            "first_call_ms": 787.212487,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.414,
+            "warm_ms": {
+              "n": 30,
+              "median": 667.2647305,
+              "min": 627.839738,
+              "max": 1007.765407,
+              "p05": 629.0048254,
+              "p95": 887.9858496
+            },
+            "response_bytes": 3703915,
+            "server_rss_sum_mib": 889.88671875,
+            "server_worker_hwm_max_mib": 479.16796875
+          },
+          "study_list": {
+            "first_call_ms": 40.036256,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.152,
+            "warm_ms": {
+              "n": 30,
+              "median": 2.3492335,
+              "min": 1.628878,
+              "max": 3.901429,
+              "p05": 1.7723716999999999,
+              "p95": 3.80082275
+            },
+            "response_bytes": 64,
+            "server_rss_sum_mib": 819.33984375,
+            "server_worker_hwm_max_mib": 401.61328125
+          }
+        },
+        "3970": {
+          "area|triangle_mean|5mm": {
+            "first_call_ms": 142.924316,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.051,
+            "warm_ms": {
+              "n": 30,
+              "median": 71.753235,
+              "min": 58.810302,
+              "max": 216.260392,
+              "p05": 59.72022045,
+              "p95": 193.4800528
+            },
+            "response_bytes": 125,
+            "server_rss_sum_mib": 831.8515625,
+            "server_worker_hwm_max_mib": 414.24609375
+          },
+          "area|triangle_mean|none": {
+            "first_call_ms": 132.702282,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.0,
+            "warm_ms": {
+              "n": 30,
+              "median": 56.283561000000006,
+              "min": 49.585494,
+              "max": 160.770733,
+              "p05": 51.106572899999996,
+              "p95": 157.34334865
+            },
+            "response_bytes": 126,
+            "server_rss_sum_mib": 831.8671875,
+            "server_worker_hwm_max_mib": 414.02734375
+          },
+          "map_list": {
+            "first_call_ms": 53.037287,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.188,
+            "warm_ms": {
+              "n": 30,
+              "median": 3.998672,
+              "min": 3.308759,
+              "max": 6.228956,
+              "p05": 3.6146107,
+              "p95": 5.0314626
+            },
+            "response_bytes": 113,
+            "server_rss_sum_mib": 818.9765625,
+            "server_worker_hwm_max_mib": 401.5859375
+          },
+          "openep_export": {
+            "first_call_ms": 283.373647,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.0,
+            "warm_ms": {
+              "n": 30,
+              "median": 217.1619245,
+              "min": 133.002473,
+              "max": 246.627233,
+              "p05": 135.00505679999998,
+              "p95": 243.875403
+            },
+            "response_bytes": 792464,
+            "server_rss_sum_mib": 832.75390625,
+            "server_worker_hwm_max_mib": 414.796875
+          },
+          "points_page": {
+            "first_call_ms": 103.772604,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.0,
+            "warm_ms": {
+              "n": 30,
+              "median": 61.125521500000005,
+              "min": 43.376344,
+              "max": 189.142221,
+              "p05": 43.9046224,
+              "p95": 161.80255015
+            },
+            "response_bytes": 69739,
+            "server_rss_sum_mib": 830.38671875,
+            "server_worker_hwm_max_mib": 413.328125
+          },
+          "raw_map_all": {
+            "first_call_ms": 242.985456,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.059,
+            "warm_ms": {
+              "n": 30,
+              "median": 216.9420215,
+              "min": 162.120861,
+              "max": 298.772105,
+              "p05": 166.9957972,
+              "p95": 290.5849219
+            },
+            "response_bytes": 1046479,
+            "server_rss_sum_mib": 837.54296875,
+            "server_worker_hwm_max_mib": 420.99609375
+          },
+          "raw_map_mesh_fields": {
+            "first_call_ms": 238.425067,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.091,
+            "warm_ms": {
+              "n": 30,
+              "median": 220.53276849999997,
+              "min": 137.599835,
+              "max": 357.175317,
+              "p05": 139.78215694999997,
+              "p95": 354.95562995
+            },
+            "response_bytes": 892073,
+            "server_rss_sum_mib": 834.796875,
+            "server_worker_hwm_max_mib": 417.7734375
+          },
+          "study_list": {
+            "first_call_ms": 35.266818,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.19,
+            "warm_ms": {
+              "n": 30,
+              "median": 1.836154,
+              "min": 1.573955,
+              "max": 2.522699,
+              "p05": 1.62663585,
+              "p95": 2.3860727500000003
+            },
+            "response_bytes": 64,
+            "server_rss_sum_mib": 818.46875,
+            "server_worker_hwm_max_mib": 401.453125
+          }
+        },
+        "65026": {
+          "area|triangle_mean|5mm": {
+            "first_call_ms": 1266.051136,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.12,
+            "warm_ms": {
+              "n": 30,
+              "median": 1276.574681,
+              "min": 1126.569715,
+              "max": 1621.932808,
+              "p05": 1158.796472,
+              "p95": 1523.1329552500001
+            },
+            "response_bytes": 127,
+            "server_rss_sum_mib": 979.28515625,
+            "server_worker_hwm_max_mib": 612.20703125
+          },
+          "area|triangle_mean|none": {
+            "first_call_ms": 1494.538152,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.04,
+            "warm_ms": {
+              "n": 30,
+              "median": 1240.8180975,
+              "min": 1095.770567,
+              "max": 1503.498359,
+              "p05": 1105.6286083,
+              "p95": 1458.8380709
+            },
+            "response_bytes": 128,
+            "server_rss_sum_mib": 986.43359375,
+            "server_worker_hwm_max_mib": 609.16796875
+          },
+          "map_list": {
+            "first_call_ms": 47.127348,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.15,
+            "warm_ms": {
+              "n": 30,
+              "median": 4.737228,
+              "min": 3.589127,
+              "max": 6.189531,
+              "p05": 3.70307975,
+              "p95": 5.3616508000000005
+            },
+            "response_bytes": 115,
+            "server_rss_sum_mib": 818.95703125,
+            "server_worker_hwm_max_mib": 401.875
+          },
+          "openep_export": {
+            "first_call_ms": 3094.678212,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.0,
+            "warm_ms": {
+              "n": 10,
+              "median": 2894.3149785,
+              "min": 2607.577278,
+              "max": 3018.799906,
+              "p05": 2647.3376269500004,
+              "p95": 3003.5031077500003
+            },
+            "response_bytes": 13371308,
+            "server_rss_sum_mib": 941.6875,
+            "server_worker_hwm_max_mib": 588.046875
+          },
+          "points_page": {
+            "first_call_ms": 863.875858,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.0,
+            "warm_ms": {
+              "n": 30,
+              "median": 921.5334465,
+              "min": 728.66124,
+              "max": 1133.696175,
+              "p05": 775.7953293,
+              "p95": 1109.2976973500001
+            },
+            "response_bytes": 136344,
+            "server_rss_sum_mib": 910.04296875,
+            "server_worker_hwm_max_mib": 552.76171875
+          },
+          "raw_map_all": {
+            "first_call_ms": 3792.500622,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.0,
+            "warm_ms": {
+              "n": 10,
+              "median": 4083.375124,
+              "min": 3401.456948,
+              "max": 4619.088517,
+              "p05": 3547.29156695,
+              "p95": 4575.6954805000005
+            },
+            "response_bytes": 17681155,
+            "server_rss_sum_mib": 1019.15625,
+            "server_worker_hwm_max_mib": 763.89453125
+          },
+          "raw_map_mesh_fields": {
+            "first_call_ms": 3385.131578,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.0,
+            "warm_ms": {
+              "n": 10,
+              "median": 3467.366569,
+              "min": 3151.109863,
+              "max": 3934.342325,
+              "p05": 3174.69275695,
+              "p95": 3764.8889696
+            },
+            "response_bytes": 15200487,
+            "server_rss_sum_mib": 938.671875,
+            "server_worker_hwm_max_mib": 659.70703125
+          },
+          "study_list": {
+            "first_call_ms": 33.061468,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.029,
+            "warm_ms": {
+              "n": 30,
+              "median": 1.7133530000000001,
+              "min": 1.426056,
+              "max": 2.623761,
+              "p05": 1.5159528999999998,
+              "p95": 2.22516965
+            },
+            "response_bytes": 64,
+            "server_rss_sum_mib": 818.7265625,
+            "server_worker_hwm_max_mib": 401.5078125
+          }
+        },
+        "962": {
+          "area|triangle_mean|5mm": {
+            "first_call_ms": 77.4793,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.0,
+            "warm_ms": {
+              "n": 30,
+              "median": 23.340256,
+              "min": 16.944136,
+              "max": 31.66334,
+              "p05": 17.7423586,
+              "p95": 28.192360700000002
+            },
+            "response_bytes": 126,
+            "server_rss_sum_mib": 823.76953125,
+            "server_worker_hwm_max_mib": 406.12109375
+          },
+          "area|triangle_mean|none": {
+            "first_call_ms": 76.748,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.02,
+            "warm_ms": {
+              "n": 30,
+              "median": 23.9360615,
+              "min": 16.978335,
+              "max": 34.297997,
+              "p05": 17.11238865,
+              "p95": 27.548768350000003
+            },
+            "response_bytes": 127,
+            "server_rss_sum_mib": 824.03125,
+            "server_worker_hwm_max_mib": 406.76171875
+          },
+          "map_list": {
+            "first_call_ms": 54.40841,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.081,
+            "warm_ms": {
+              "n": 30,
+              "median": 4.014438,
+              "min": 3.073251,
+              "max": 5.435842,
+              "p05": 3.2613757,
+              "p95": 4.4610007
+            },
+            "response_bytes": 111,
+            "server_rss_sum_mib": 819.48828125,
+            "server_worker_hwm_max_mib": 402.21875
+          },
+          "openep_export": {
+            "first_call_ms": 80.266443,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.01,
+            "warm_ms": {
+              "n": 30,
+              "median": 38.0839575,
+              "min": 32.317783,
+              "max": 166.534559,
+              "p05": 32.64859655,
+              "p95": 60.09895275
+            },
+            "response_bytes": 189108,
+            "server_rss_sum_mib": 822.890625,
+            "server_worker_hwm_max_mib": 405.2578125
+          },
+          "points_page": {
+            "first_call_ms": 54.976341,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.01,
+            "warm_ms": {
+              "n": 30,
+              "median": 18.2560735,
+              "min": 12.730634,
+              "max": 20.89881,
+              "p05": 12.9872814,
+              "p95": 20.1712849
+            },
+            "response_bytes": 17483,
+            "server_rss_sum_mib": 821.81640625,
+            "server_worker_hwm_max_mib": 404.421875
+          },
+          "raw_map_all": {
+            "first_call_ms": 131.313569,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.07,
+            "warm_ms": {
+              "n": 30,
+              "median": 71.582903,
+              "min": 46.569994,
+              "max": 190.431592,
+              "p05": 46.8714928,
+              "p95": 132.47475585000007
+            },
+            "response_bytes": 249283,
+            "server_rss_sum_mib": 824.6875,
+            "server_worker_hwm_max_mib": 407.74609375
+          },
+          "raw_map_mesh_fields": {
+            "first_call_ms": 96.172725,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.21,
+            "warm_ms": {
+              "n": 30,
+              "median": 52.8040055,
+              "min": 33.777268,
+              "max": 172.863461,
+              "p05": 34.029746700000004,
+              "p95": 113.06547780000005
+            },
+            "response_bytes": 210744,
+            "server_rss_sum_mib": 823.4921875,
+            "server_worker_hwm_max_mib": 405.73046875
+          },
+          "study_list": {
+            "first_call_ms": 44.770461,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.208,
+            "warm_ms": {
+              "n": 30,
+              "median": 2.2225655,
+              "min": 2.003959,
+              "max": 2.826577,
+              "p05": 2.02173545,
+              "p95": 2.66872095
+            },
+            "response_bytes": 64,
+            "server_rss_sum_mib": 819.14453125,
+            "server_worker_hwm_max_mib": 401.82421875
+          }
+        }
+      },
+      "ensite": {
+        "16130": {
+          "area|openep|5mm": {
+            "first_call_ms": 226.751864,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.2,
+            "warm_ms": {
+              "n": 30,
+              "median": 193.97366499999998,
+              "min": 128.524342,
+              "max": 330.03034,
+              "p05": 139.56612395,
+              "p95": 325.7958918
+            },
+            "response_bytes": 119,
+            "server_rss_sum_mib": 855.6796875,
+            "server_worker_hwm_max_mib": 438.23828125
+          },
+          "area|openep|none": {
+            "first_call_ms": 265.879765,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.1,
+            "warm_ms": {
+              "n": 30,
+              "median": 159.15781249999998,
+              "min": 121.013782,
+              "max": 317.44068,
+              "p05": 125.21495215,
+              "p95": 266.36667144999996
+            },
+            "response_bytes": 120,
+            "server_rss_sum_mib": 853.85546875,
+            "server_worker_hwm_max_mib": 436.87890625
+          },
+          "area|piecewise_linear|5mm": {
+            "first_call_ms": 255.22581,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.03,
+            "warm_ms": {
+              "n": 30,
+              "median": 195.30055149999998,
+              "min": 134.226042,
+              "max": 351.457532,
+              "p05": 140.596408,
+              "p95": 289.52904685
+            },
+            "response_bytes": 128,
+            "server_rss_sum_mib": 850.36328125,
+            "server_worker_hwm_max_mib": 432.44140625
+          },
+          "area|piecewise_linear|none": {
+            "first_call_ms": 168.734651,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.15,
+            "warm_ms": {
+              "n": 30,
+              "median": 133.768033,
+              "min": 120.032574,
+              "max": 250.030862,
+              "p05": 121.24240405,
+              "p95": 235.14440205
+            },
+            "response_bytes": 129,
+            "server_rss_sum_mib": 849.11328125,
+            "server_worker_hwm_max_mib": 431.93359375
+          },
+          "area|triangle_mean|5mm": {
+            "first_call_ms": 200.840509,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.09,
+            "warm_ms": {
+              "n": 30,
+              "median": 147.9088155,
+              "min": 129.334748,
+              "max": 240.070468,
+              "p05": 133.2058109,
+              "p95": 234.5249116
+            },
+            "response_bytes": 126,
+            "server_rss_sum_mib": 850.02734375,
+            "server_worker_hwm_max_mib": 432.9609375
+          },
+          "area|triangle_mean|none": {
+            "first_call_ms": 174.82629,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.051,
+            "warm_ms": {
+              "n": 30,
+              "median": 148.3004495,
+              "min": 117.941454,
+              "max": 265.006359,
+              "p05": 119.81411045,
+              "p95": 254.81348605000002
+            },
+            "response_bytes": 127,
+            "server_rss_sum_mib": 858.50390625,
+            "server_worker_hwm_max_mib": 441.2890625
+          },
+          "map_list": {
+            "first_call_ms": 40.282176,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.0,
+            "warm_ms": {
+              "n": 30,
+              "median": 3.4462895,
+              "min": 3.188949,
+              "max": 7.119225,
+              "p05": 3.27457805,
+              "p95": 6.68186535
+            },
+            "response_bytes": 101,
+            "server_rss_sum_mib": 819.59375,
+            "server_worker_hwm_max_mib": 401.84765625
+          },
+          "openep_export": {
+            "first_call_ms": 458.096841,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.101,
+            "warm_ms": {
+              "n": 30,
+              "median": 512.1142845,
+              "min": 392.469059,
+              "max": 659.718461,
+              "p05": 427.9412503,
+              "p95": 600.96620625
+            },
+            "response_bytes": 2453054,
+            "server_rss_sum_mib": 851.7734375,
+            "server_worker_hwm_max_mib": 434.2890625
+          },
+          "points_page": {
+            "first_call_ms": 142.472844,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.051,
+            "warm_ms": {
+              "n": 30,
+              "median": 143.509547,
+              "min": 84.392865,
+              "max": 275.824971,
+              "p05": 86.5154347,
+              "p95": 272.19920815
+            },
+            "response_bytes": 136813,
+            "server_rss_sum_mib": 841.375,
+            "server_worker_hwm_max_mib": 425.328125
+          },
+          "raw_map_all": {
+            "first_call_ms": 817.631139,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.02,
+            "warm_ms": {
+              "n": 30,
+              "median": 545.921628,
+              "min": 488.138349,
+              "max": 922.451986,
+              "p05": 493.3407237,
+              "p95": 768.8780994000001
+            },
+            "response_bytes": 2219051,
+            "server_rss_sum_mib": 860.92578125,
+            "server_worker_hwm_max_mib": 450.9609375
+          },
+          "raw_map_mesh_fields": {
+            "first_call_ms": 380.229839,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.0,
+            "warm_ms": {
+              "n": 30,
+              "median": 438.73749250000003,
+              "min": 319.385912,
+              "max": 549.619675,
+              "p05": 342.14426794999997,
+              "p95": 534.98133745
+            },
+            "response_bytes": 1719954,
+            "server_rss_sum_mib": 862.56640625,
+            "server_worker_hwm_max_mib": 447.265625
+          },
+          "study_list": {
+            "first_call_ms": 36.821203,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.0,
+            "warm_ms": {
+              "n": 30,
+              "median": 1.7351685,
+              "min": 1.562379,
+              "max": 2.198108,
+              "p05": 1.5810157999999999,
+              "p95": 2.09891395
+            },
+            "response_bytes": 54,
+            "server_rss_sum_mib": 818.88671875,
+            "server_worker_hwm_max_mib": 401.390625
+          }
+        },
+        "3970": {
+          "area|triangle_mean|5mm": {
+            "first_call_ms": 85.620579,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.07,
+            "warm_ms": {
+              "n": 30,
+              "median": 51.849974,
+              "min": 37.30655,
+              "max": 167.143529,
+              "p05": 37.821208150000004,
+              "p95": 136.88673355000003
+            },
+            "response_bytes": 124,
+            "server_rss_sum_mib": 828.10546875,
+            "server_worker_hwm_max_mib": 410.6171875
+          },
+          "area|triangle_mean|none": {
+            "first_call_ms": 114.311032,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.147,
+            "warm_ms": {
+              "n": 30,
+              "median": 51.772287,
+              "min": 33.64046,
+              "max": 183.125449,
+              "p05": 33.79930085,
+              "p95": 148.19393975000003
+            },
+            "response_bytes": 127,
+            "server_rss_sum_mib": 829.08203125,
+            "server_worker_hwm_max_mib": 411.25390625
+          },
+          "map_list": {
+            "first_call_ms": 44.52856,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.139,
+            "warm_ms": {
+              "n": 30,
+              "median": 3.981326,
+              "min": 3.3335,
+              "max": 4.589151,
+              "p05": 3.4182973999999997,
+              "p95": 4.51131915
+            },
+            "response_bytes": 100,
+            "server_rss_sum_mib": 819.62109375,
+            "server_worker_hwm_max_mib": 401.9296875
+          },
+          "openep_export": {
+            "first_call_ms": 174.013969,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.584,
+            "warm_ms": {
+              "n": 30,
+              "median": 100.2207985,
+              "min": 94.152018,
+              "max": 213.92265,
+              "p05": 95.50278585,
+              "p95": 192.29082505000002
+            },
+            "response_bytes": 590158,
+            "server_rss_sum_mib": 828.90234375,
+            "server_worker_hwm_max_mib": 411.125
+          },
+          "points_page": {
+            "first_call_ms": 81.455606,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.071,
+            "warm_ms": {
+              "n": 30,
+              "median": 31.7087925,
+              "min": 28.046466,
+              "max": 170.259139,
+              "p05": 28.32514965,
+              "p95": 87.68624430000006
+            },
+            "response_bytes": 69930,
+            "server_rss_sum_mib": 824.42578125,
+            "server_worker_hwm_max_mib": 407.609375
+          },
+          "raw_map_all": {
+            "first_call_ms": 173.646547,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.0,
+            "warm_ms": {
+              "n": 30,
+              "median": 177.0752985,
+              "min": 109.307522,
+              "max": 322.643541,
+              "p05": 112.4266445,
+              "p95": 309.333249
+            },
+            "response_bytes": 532936,
+            "server_rss_sum_mib": 832.3125,
+            "server_worker_hwm_max_mib": 414.5546875
+          },
+          "raw_map_mesh_fields": {
+            "first_call_ms": 151.051403,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.515,
+            "warm_ms": {
+              "n": 30,
+              "median": 100.793365,
+              "min": 81.674627,
+              "max": 211.910172,
+              "p05": 84.0443144,
+              "p95": 190.4176979
+            },
+            "response_bytes": 408457,
+            "server_rss_sum_mib": 829.171875,
+            "server_worker_hwm_max_mib": 411.6171875
+          },
+          "study_list": {
+            "first_call_ms": 46.071431,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.248,
+            "warm_ms": {
+              "n": 30,
+              "median": 2.132686,
+              "min": 1.94248,
+              "max": 2.447649,
+              "p05": 1.9682703,
+              "p95": 2.3956440000000003
+            },
+            "response_bytes": 54,
+            "server_rss_sum_mib": 818.8359375,
+            "server_worker_hwm_max_mib": 401.62890625
+          }
+        },
+        "65026": {
+          "area|triangle_mean|5mm": {
+            "first_call_ms": 795.589371,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.0,
+            "warm_ms": {
+              "n": 30,
+              "median": 870.4578255,
+              "min": 668.957355,
+              "max": 1125.566616,
+              "p05": 699.44413585,
+              "p95": 980.53721085
+            },
+            "response_bytes": 125,
+            "server_rss_sum_mib": 913.26953125,
+            "server_worker_hwm_max_mib": 521.58984375
+          },
+          "area|triangle_mean|none": {
+            "first_call_ms": 997.06897,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.5,
+            "warm_ms": {
+              "n": 30,
+              "median": 739.52656,
+              "min": 624.322373,
+              "max": 947.270869,
+              "p05": 636.7722793500001,
+              "p95": 922.44855125
+            },
+            "response_bytes": 126,
+            "server_rss_sum_mib": 914.55078125,
+            "server_worker_hwm_max_mib": 520.87890625
+          },
+          "map_list": {
+            "first_call_ms": 42.419895,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.14,
+            "warm_ms": {
+              "n": 30,
+              "median": 4.5543135,
+              "min": 3.625352,
+              "max": 5.323489,
+              "p05": 3.84568155,
+              "p95": 5.25031605
+            },
+            "response_bytes": 101,
+            "server_rss_sum_mib": 819.11328125,
+            "server_worker_hwm_max_mib": 401.97265625
+          },
+          "openep_export": {
+            "first_call_ms": 2522.364978,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.02,
+            "warm_ms": {
+              "n": 10,
+              "median": 2184.1102790000004,
+              "min": 2027.012865,
+              "max": 2660.212661,
+              "p05": 2041.79120115,
+              "p95": 2482.2961592
+            },
+            "response_bytes": 10083968,
+            "server_rss_sum_mib": 908.33203125,
+            "server_worker_hwm_max_mib": 530.46875
+          },
+          "points_page": {
+            "first_call_ms": 611.710286,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.158,
+            "warm_ms": {
+              "n": 30,
+              "median": 519.59889,
+              "min": 437.766645,
+              "max": 662.18264,
+              "p05": 447.8444624,
+              "p95": 642.2310291499999
+            },
+            "response_bytes": 136808,
+            "server_rss_sum_mib": 877.3203125,
+            "server_worker_hwm_max_mib": 504.97265625
+          },
+          "raw_map_all": {
+            "first_call_ms": 2783.247361,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.119,
+            "warm_ms": {
+              "n": 10,
+              "median": 2454.2307405,
+              "min": 2267.145636,
+              "max": 2836.325699,
+              "p05": 2271.8312655,
+              "p95": 2772.9874835
+            },
+            "response_bytes": 9138075,
+            "server_rss_sum_mib": 915.9921875,
+            "server_worker_hwm_max_mib": 594.82421875
+          },
+          "raw_map_mesh_fields": {
+            "first_call_ms": 2196.998072,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.23,
+            "warm_ms": {
+              "n": 10,
+              "median": 1948.4458825000002,
+              "min": 1757.715928,
+              "max": 2163.794341,
+              "p05": 1765.52859355,
+              "p95": 2128.31498965
+            },
+            "response_bytes": 7136016,
+            "server_rss_sum_mib": 887.98828125,
+            "server_worker_hwm_max_mib": 558.6171875
+          },
+          "study_list": {
+            "first_call_ms": 43.374869,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.0,
+            "warm_ms": {
+              "n": 30,
+              "median": 2.038909,
+              "min": 1.596257,
+              "max": 2.523136,
+              "p05": 1.6109213500000001,
+              "p95": 2.4016444
+            },
+            "response_bytes": 54,
+            "server_rss_sum_mib": 818.25390625,
+            "server_worker_hwm_max_mib": 401.46875
+          }
+        },
+        "962": {
+          "area|triangle_mean|5mm": {
+            "first_call_ms": 74.882518,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.02,
+            "warm_ms": {
+              "n": 30,
+              "median": 18.828426,
+              "min": 12.574527,
+              "max": 24.555005,
+              "p05": 12.62373955,
+              "p95": 23.6401305
+            },
+            "response_bytes": 126,
+            "server_rss_sum_mib": 822.21484375,
+            "server_worker_hwm_max_mib": 405.19921875
+          },
+          "area|triangle_mean|none": {
+            "first_call_ms": 53.180409,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.162,
+            "warm_ms": {
+              "n": 30,
+              "median": 12.958491500000001,
+              "min": 11.429119,
+              "max": 17.52841,
+              "p05": 11.9234167,
+              "p95": 16.82119865
+            },
+            "response_bytes": 127,
+            "server_rss_sum_mib": 822.3828125,
+            "server_worker_hwm_max_mib": 405.44921875
+          },
+          "map_list": {
+            "first_call_ms": 52.156045,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.15,
+            "warm_ms": {
+              "n": 30,
+              "median": 4.0447334999999995,
+              "min": 3.333174,
+              "max": 4.770516,
+              "p05": 3.53313665,
+              "p95": 4.66604035
+            },
+            "response_bytes": 99,
+            "server_rss_sum_mib": 819.078125,
+            "server_worker_hwm_max_mib": 401.85546875
+          },
+          "openep_export": {
+            "first_call_ms": 80.708964,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.102,
+            "warm_ms": {
+              "n": 30,
+              "median": 39.08552,
+              "min": 24.794726,
+              "max": 48.44217,
+              "p05": 25.18208835,
+              "p95": 47.3858373
+            },
+            "response_bytes": 139459,
+            "server_rss_sum_mib": 822.203125,
+            "server_worker_hwm_max_mib": 404.9296875
+          },
+          "points_page": {
+            "first_call_ms": 48.885993,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.04,
+            "warm_ms": {
+              "n": 30,
+              "median": 9.9114015,
+              "min": 8.857651,
+              "max": 19.534586,
+              "p05": 9.06845865,
+              "p95": 14.1049781
+            },
+            "response_bytes": 17477,
+            "server_rss_sum_mib": 821.18359375,
+            "server_worker_hwm_max_mib": 403.41015625
+          },
+          "raw_map_all": {
+            "first_call_ms": 105.988712,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.0,
+            "warm_ms": {
+              "n": 30,
+              "median": 33.88765,
+              "min": 28.8563,
+              "max": 126.782985,
+              "p05": 28.9093423,
+              "p95": 49.47665045
+            },
+            "response_bytes": 125546,
+            "server_rss_sum_mib": 822.65234375,
+            "server_worker_hwm_max_mib": 405.68359375
+          },
+          "raw_map_mesh_fields": {
+            "first_call_ms": 66.107288,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.0,
+            "warm_ms": {
+              "n": 30,
+              "median": 28.0643205,
+              "min": 21.892029,
+              "max": 108.612023,
+              "p05": 22.7710979,
+              "p95": 38.477137
+            },
+            "response_bytes": 94470,
+            "server_rss_sum_mib": 821.44140625,
+            "server_worker_hwm_max_mib": 404.07421875
+          },
+          "study_list": {
+            "first_call_ms": 37.464785,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.19,
+            "warm_ms": {
+              "n": 30,
+              "median": 1.877403,
+              "min": 1.594127,
+              "max": 2.166757,
+              "p05": 1.6644273,
+              "p95": 2.0806792
+            },
+            "response_bytes": 54,
+            "server_rss_sum_mib": 818.8515625,
+            "server_worker_hwm_max_mib": 401.73828125
+          }
+        }
+      }
+    },
+    "maps_per_study": {
+      "ensite": {
+        "maps=1": {
+          "map_list": {
+            "first_call_ms": 48.650078,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.485,
+            "warm_ms": {
+              "n": 30,
+              "median": 3.7711985,
+              "min": 2.916077,
+              "max": 3.998338,
+              "p05": 2.9446759499999997,
+              "p95": 3.9134498
+            },
+            "response_bytes": 99,
+            "server_rss_sum_mib": 819.125,
+            "server_worker_hwm_max_mib": 401.953125
+          }
+        },
+        "maps=16": {
+          "map_list": {
+            "first_call_ms": 42.962703,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.5,
+            "warm_ms": {
+              "n": 30,
+              "median": 2.915609,
+              "min": 2.774702,
+              "max": 4.529557,
+              "p05": 2.78980205,
+              "p95": 3.6545589
+            },
+            "response_bytes": 1625,
+            "server_rss_sum_mib": 819.96484375,
+            "server_worker_hwm_max_mib": 402.05859375
+          }
+        },
+        "maps=4": {
+          "map_list": {
+            "first_call_ms": 46.606113,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.214,
+            "warm_ms": {
+              "n": 30,
+              "median": 3.588571,
+              "min": 3.240455,
+              "max": 4.240936,
+              "p05": 3.40181485,
+              "p95": 4.0340209
+            },
+            "response_bytes": 406,
+            "server_rss_sum_mib": 820.50390625,
+            "server_worker_hwm_max_mib": 402.5625
+          }
+        },
+        "maps=64": {
+          "map_list": {
+            "first_call_ms": 46.862393,
+            "first_call_on_fresh_server": true,
+            "host_busy_before_fraction": 0.5,
+            "warm_ms": {
+              "n": 30,
+              "median": 3.843331,
+              "min": 3.599259,
+              "max": 7.777776,
+              "p05": 3.62925355,
+              "p95": 6.289792500000002
+            },
+            "response_bytes": 6521,
+            "server_rss_sum_mib": 819.7109375,
+            "server_worker_hwm_max_mib": 401.91796875
+          }
+        }
+      }
+    }
+  },
+  "collection": {
+    "1": {
+      "maps": 1,
+      "points_total": 64,
+      "rel_growth_bytes": {
+        "n_databases": 3,
+        "distinct_values": [
+          262144
+        ],
+        "identical_in_all_databases": true,
+        "median": 262144.0
+      },
+      "db_growth_bytes": {
+        "distinct_values": [
+          262144
+        ]
+      },
+      "write_ms_per_study_since_previous_size": {
+        "n": 3,
+        "median": 133.313625,
+        "min": 130.883422,
+        "max": 135.380446,
+        "p05": 131.1264423,
+        "p95": 135.1737639
+      }
+    },
+    "16": {
+      "maps": 16,
+      "points_total": 1024,
+      "rel_growth_bytes": {
+        "n_databases": 3,
+        "distinct_values": [
+          1392640
+        ],
+        "identical_in_all_databases": true,
+        "median": 1392640.0
+      },
+      "db_growth_bytes": {
+        "distinct_values": [
+          1392640
+        ]
+      },
+      "write_ms_per_study_since_previous_size": {
+        "n": 45,
+        "median": 37.843633,
+        "min": 33.319975,
+        "max": 136.982085,
+        "p05": 34.2703084,
+        "p95": 116.83914539999982
+      }
+    },
+    "64": {
+      "maps": 64,
+      "points_total": 4096,
+      "rel_growth_bytes": {
+        "n_databases": 3,
+        "distinct_values": [
+          5062656
+        ],
+        "identical_in_all_databases": true,
+        "median": 5062656.0
+      },
+      "db_growth_bytes": {
+        "distinct_values": [
+          5062656
+        ]
+      },
+      "write_ms_per_study_since_previous_size": {
+        "n": 144,
+        "median": 37.1686275,
+        "min": 33.912628,
+        "max": 154.087638,
+        "p05": 34.773152,
+        "p95": 63.48557939999999
+      }
+    },
+    "256": {
+      "maps": 256,
+      "points_total": 16384,
+      "rel_growth_bytes": {
+        "n_databases": 3,
+        "distinct_values": [
+          19644416
+        ],
+        "identical_in_all_databases": true,
+        "median": 19644416.0
+      },
+      "db_growth_bytes": {
+        "distinct_values": [
+          19644416
+        ]
+      },
+      "write_ms_per_study_since_previous_size": {
+        "n": 576,
+        "median": 39.5799095,
+        "min": 33.557502,
+        "max": 175.046338,
+        "p05": 34.682165000000005,
+        "p95": 64.8241955
+      }
+    }
+  },
+  "maps_per_study": {
+    "1": {
+      "maps": 1,
+      "write_ms": 187.230761,
+      "rel_growth_bytes": 262144,
+      "db_growth_bytes": 262144
+    },
+    "4": {
+      "maps": 4,
+      "write_ms": 262.279006,
+      "rel_growth_bytes": 475136,
+      "db_growth_bytes": 475136
+    },
+    "16": {
+      "maps": 16,
+      "write_ms": 792.082501,
+      "rel_growth_bytes": 1392640,
+      "db_growth_bytes": 1392640
+    },
+    "64": {
+      "maps": 64,
+      "write_ms": 2588.084529,
+      "rel_growth_bytes": 5062656,
+      "db_growth_bytes": 5062656
+    }
+  },
+  "signal_store": {
+    "2500": {
+      "channels": 16,
+      "signal_bytes": 160000,
+      "parquet_bytes": [
+        212396
+      ],
+      "write_ms": {
+        "n": 5,
+        "median": 8.043339,
+        "min": 6.812218,
+        "max": 11.007565
+      },
+      "read_two_channels_warm_ms": {
+        "n": 5,
+        "median": 1.247267,
+        "min": 1.165218,
+        "max": 1.603428
+      }
+    },
+    "10000": {
+      "channels": 16,
+      "signal_bytes": 640000,
+      "parquet_bytes": [
+        869974
+      ],
+      "write_ms": {
+        "n": 5,
+        "median": 17.829901,
+        "min": 14.987911,
+        "max": 20.9957
+      },
+      "read_two_channels_warm_ms": {
+        "n": 5,
+        "median": 1.404058,
+        "min": 1.361,
+        "max": 2.154388
+      }
+    },
+    "40000": {
+      "channels": 16,
+      "signal_bytes": 2560000,
+      "parquet_bytes": [
+        3577058
+      ],
+      "write_ms": {
+        "n": 5,
+        "median": 56.152911,
+        "min": 53.100501,
+        "max": 67.77667
+      },
+      "read_two_channels_warm_ms": {
+        "n": 5,
+        "median": 2.04564,
+        "min": 2.008244,
+        "max": 2.128665
+      }
+    },
+    "160000": {
+      "channels": 16,
+      "signal_bytes": 10240000,
+      "parquet_bytes": [
+        14727629
+      ],
+      "write_ms": {
+        "n": 5,
+        "median": 294.116059,
+        "min": 228.440162,
+        "max": 306.80392
+      },
+      "read_two_channels_warm_ms": {
+        "n": 5,
+        "median": 6.460977,
+        "min": 4.998435,
+        "max": 6.953418
+      }
+    }
+  },
+  "signal_import": {
+    "16": {
+      "channels": 16,
+      "samples_per_window": 2500,
+      "vertices": 3970,
+      "points": 256,
+      "source_signal_bytes": 19248448,
+      "float64_sample_bytes": 5120000,
+      "parquet_files": 16,
+      "waveform_rows": 16,
+      "parquet_bytes": [
+        2001648
+      ],
+      "waveforms_table_growth_bytes": [
+        49152
+      ],
+      "rel_growth_bytes": [
+        827392
+      ],
+      "decode_ms": {
+        "n": 3,
+        "median": 205.617003,
+        "min": 145.748672,
+        "max": 219.382537
+      },
+      "write_ms": {
+        "n": 3,
+        "median": 355.059806,
+        "min": 352.69312,
+        "max": 540.896726
+      },
+      "waveform_ingest_ms": {
+        "n": 3,
+        "median": 211.276983,
+        "min": 208.689978,
+        "max": 313.475848
+      },
+      "waveform_commit_ms": {
+        "n": 3,
+        "median": 6.424248,
+        "min": 6.043732,
+        "max": 8.690475
+      },
+      "import_with_signals_ms": {
+        "n": 3,
+        "median": 773.043833,
+        "min": 718.509709,
+        "max": 1082.445586
+      },
+      "rss_before_mib": {
+        "n": 3,
+        "median": 387.95703125,
+        "min": 387.6328125,
+        "max": 388.1640625
+      },
+      "peak_rss_mib": {
+        "n": 3,
+        "median": 416.671875,
+        "min": 416.453125,
+        "max": 417.1171875
+      },
+      "rest": {
+        "waveform_download": {
+          "first_call_ms": 55.897953,
+          "warm_ms": {
+            "n": 30,
+            "median": 3.0065695000000003,
+            "min": 2.874998,
+            "max": 3.112399,
+            "p05": 2.8913616,
+            "p95": 3.0980939
+          },
+          "response_bytes": 125142
+        },
+        "waveform_list": {
+          "first_call_ms": 81.090578,
+          "warm_ms": {
+            "n": 30,
+            "median": 34.716715,
+            "min": 33.119332,
+            "max": 164.401326,
+            "p05": 33.2497887,
+            "p95": 127.0655131
+          },
+          "response_bytes": 4820
+        }
+      }
+    },
+    "64": {
+      "channels": 16,
+      "samples_per_window": 2500,
+      "vertices": 3970,
+      "points": 256,
+      "source_signal_bytes": 76993792,
+      "float64_sample_bytes": 20480000,
+      "parquet_files": 64,
+      "waveform_rows": 64,
+      "parquet_bytes": [
+        7998844
+      ],
+      "waveforms_table_growth_bytes": [
+        98304
+      ],
+      "rel_growth_bytes": [
+        876544
+      ],
+      "decode_ms": {
+        "n": 3,
+        "median": 160.749342,
+        "min": 151.049942,
+        "max": 165.556802
+      },
+      "write_ms": {
+        "n": 3,
+        "median": 354.788745,
+        "min": 341.974907,
+        "max": 409.172257
+      },
+      "waveform_ingest_ms": {
+        "n": 3,
+        "median": 761.255712,
+        "min": 742.739314,
+        "max": 867.382452
+      },
+      "waveform_commit_ms": {
+        "n": 3,
+        "median": 10.206138,
+        "min": 10.012489,
+        "max": 10.792562
+      },
+      "import_with_signals_ms": {
+        "n": 3,
+        "median": 1291.807397,
+        "min": 1245.776652,
+        "max": 1448.0966130000002
+      },
+      "rss_before_mib": {
+        "n": 3,
+        "median": 388.5078125,
+        "min": 388.30078125,
+        "max": 388.51171875
+      },
+      "peak_rss_mib": {
+        "n": 3,
+        "median": 417.859375,
+        "min": 416.8828125,
+        "max": 418.3984375
+      },
+      "rest": {
+        "waveform_download": {
+          "first_call_ms": 59.969387,
+          "warm_ms": {
+            "n": 30,
+            "median": 2.6175245,
+            "min": 2.06313,
+            "max": 6.26251,
+            "p05": 2.13214455,
+            "p95": 5.98831645
+          },
+          "response_bytes": 125142
+        },
+        "waveform_list": {
+          "first_call_ms": 83.95127,
+          "warm_ms": {
+            "n": 30,
+            "median": 35.5842765,
+            "min": 34.422442,
+            "max": 122.303074,
+            "p05": 34.61631235,
+            "p95": 121.45859615
+          },
+          "response_bytes": 19220
+        }
+      }
+    },
+    "256": {
+      "channels": 16,
+      "samples_per_window": 2500,
+      "vertices": 3970,
+      "points": 256,
+      "source_signal_bytes": 307975168,
+      "float64_sample_bytes": 81920000,
+      "parquet_files": 256,
+      "waveform_rows": 256,
+      "parquet_bytes": [
+        32003515
+      ],
+      "waveforms_table_growth_bytes": [
+        172032
+      ],
+      "rel_growth_bytes": [
+        950272
+      ],
+      "decode_ms": {
+        "n": 3,
+        "median": 281.922402,
+        "min": 221.201154,
+        "max": 286.13893
+      },
+      "write_ms": {
+        "n": 3,
+        "median": 480.05943,
+        "min": 361.938146,
+        "max": 527.747875
+      },
+      "waveform_ingest_ms": {
+        "n": 3,
+        "median": 3594.011265,
+        "min": 3581.849782,
+        "max": 3748.164293
+      },
+      "waveform_commit_ms": {
+        "n": 3,
+        "median": 24.37916,
+        "min": 24.363819,
+        "max": 27.256796
+      },
+      "import_with_signals_ms": {
+        "n": 3,
+        "median": 4416.404001,
+        "min": 4310.367162,
+        "max": 4432.261889
+      },
+      "rss_before_mib": {
+        "n": 3,
+        "median": 388.41796875,
+        "min": 388.12109375,
+        "max": 388.48046875
+      },
+      "peak_rss_mib": {
+        "n": 3,
+        "median": 418.05859375,
+        "min": 416.8046875,
+        "max": 418.22265625
+      },
+      "rest": {
+        "waveform_download": {
+          "first_call_ms": 49.409711,
+          "warm_ms": {
+            "n": 30,
+            "median": 2.752644,
+            "min": 2.229142,
+            "max": 2.911311,
+            "p05": 2.3910740500000003,
+            "p95": 2.8811683
+          },
+          "response_bytes": 125142
+        },
+        "waveform_list": {
+          "first_call_ms": 93.022249,
+          "warm_ms": {
+            "n": 30,
+            "median": 67.9203915,
+            "min": 38.524525,
+            "max": 187.217265,
+            "p05": 49.286806299999995,
+            "p95": 180.45422200000002
+          },
+          "response_bytes": 77135
+        }
+      }
+    }
+  },
+  "concurrency_area_route": {
+    "carto": {
+      "clients=1": {
+        "vertices": 16130,
+        "requests": 32,
+        "wall_s": 10.213708168999801,
+        "reconnects": 0,
+        "host_busy_before_fraction": 0.02,
+        "throughput_per_s": 3.133044284261518,
+        "latency_ms": {
+          "n": 32,
+          "median": 321.1168935,
+          "min": 219.019894,
+          "max": 479.220571,
+          "p05": 229.10131985,
+          "p95": 444.88164839999996
+        },
+        "server_rss_sum_mib": 863.08203125,
+        "server_worker_hwm_max_mib": 446.234375
+      },
+      "clients=4": {
+        "vertices": 16130,
+        "requests": 32,
+        "wall_s": 5.054710632000024,
+        "reconnects": 0,
+        "host_busy_before_fraction": 0.0,
+        "throughput_per_s": 6.330728369971673,
+        "latency_ms": {
+          "n": 32,
+          "median": 629.6970365,
+          "min": 345.340074,
+          "max": 755.711962,
+          "p05": 473.89051485,
+          "p95": 740.1099286499999
+        },
+        "server_rss_sum_mib": 982.375,
+        "server_worker_hwm_max_mib": 491.3046875
+      },
+      "clients=16": {
+        "vertices": 16130,
+        "requests": 64,
+        "wall_s": 12.018459771999915,
+        "reconnects": 0,
+        "host_busy_before_fraction": 0.23,
+        "throughput_per_s": 5.325141591695836,
+        "latency_ms": {
+          "n": 64,
+          "median": 2676.8472005000003,
+          "min": 626.913104,
+          "max": 4396.716402,
+          "p05": 1241.31907055,
+          "p95": 3599.9597270500003
+        },
+        "server_rss_sum_mib": 1136.046875,
+        "server_worker_hwm_max_mib": 572.84375
+      }
+    },
+    "ensite": {
+      "clients=1": {
+        "vertices": 16130,
+        "requests": 32,
+        "wall_s": 6.340243747999921,
+        "reconnects": 0,
+        "host_busy_before_fraction": 0.111,
+        "throughput_per_s": 5.047124569949641,
+        "latency_ms": {
+          "n": 32,
+          "median": 170.925434,
+          "min": 138.845629,
+          "max": 324.266478,
+          "p05": 140.40674190000001,
+          "p95": 314.1314318
+        },
+        "server_rss_sum_mib": 850.453125,
+        "server_worker_hwm_max_mib": 433.2421875
+      },
+      "clients=4": {
+        "vertices": 16130,
+        "requests": 32,
+        "wall_s": 5.062588476999736,
+        "reconnects": 0,
+        "host_busy_before_fraction": 0.212,
+        "throughput_per_s": 6.3208771847409375,
+        "latency_ms": {
+          "n": 32,
+          "median": 583.5479745,
+          "min": 173.204405,
+          "max": 866.487462,
+          "p05": 198.78730645,
+          "p95": 824.7846386499999
+        },
+        "server_rss_sum_mib": 953.16015625,
+        "server_worker_hwm_max_mib": 492.06640625
+      },
+      "clients=16": {
+        "vertices": 16130,
+        "requests": 64,
+        "wall_s": 11.177105693000158,
+        "reconnects": 0,
+        "host_busy_before_fraction": 0.0,
+        "throughput_per_s": 5.725990409134364,
+        "latency_ms": {
+          "n": 64,
+          "median": 2439.681325,
+          "min": 724.978877,
+          "max": 3860.962977,
+          "p05": 768.4960902,
+          "p95": 3524.01955365
+        },
+        "server_rss_sum_mib": 1025.71484375,
+        "server_worker_hwm_max_mib": 521.34765625
+      }
+    }
+  },
+  "fits": {
+    "carto": {
+      "x": "vertices (acquisition points grow in proportion: 64, 256, 1,024, 4,096)",
+      "decode_ms": {
+        "model": "y = c * x^b (least squares on log10 values)",
+        "c": 0.07267078995360045,
+        "b": 0.9546384351991115,
+        "x": [
+          962,
+          3970,
+          16130,
+          65026
+        ],
+        "observed": [
+          44.73948,
+          246.628026,
+          731.470107,
+          2712.90304
+        ],
+        "fitted": [
+          51.193339851222646,
+          198.10873238505673,
+          755.3171912875033,
+          2858.365498857513
+        ],
+        "relative_residual": [
+          -0.1260683493200241,
+          0.2449124429338032,
+          -0.03157227792850037,
+          -0.050890083481505144
+        ],
+        "valid_range_x": [
+          962,
+          65026
+        ],
+        "note": "Descriptive fit of the listed medians; not valid outside valid_range_x."
+      },
+      "write_ms": {
+        "model": "y = c * x^b (least squares on log10 values)",
+        "c": 0.6647328259817068,
+        "b": 0.7889505072471238,
+        "x": [
+          962,
+          3970,
+          16130,
+          65026
+        ],
+        "observed": [
+          173.688169,
+          400.036952,
+          1175.349988,
+          4878.639875
+        ],
+        "fitted": [
+          150.04606555414207,
+          459.10785312328863,
+          1387.5939390369908,
+          4168.065998701234
+        ],
+        "relative_residual": [
+          0.15756563398409784,
+          -0.12866454085120116,
+          -0.15295825750312164,
+          0.17048047620171558
+        ],
+        "valid_range_x": [
+          962,
+          65026
+        ],
+        "note": "Descriptive fit of the listed medians; not valid outside valid_range_x."
+      },
+      "import_ms": {
+        "model": "y = c * x^b (least squares on log10 values)",
+        "c": 0.6804525535073902,
+        "b": 0.8328155794056586,
+        "x": [
+          962,
+          3970,
+          16130,
+          65026
+        ],
+        "observed": [
+          221.89402900000002,
+          646.664978,
+          1941.767316,
+          7591.542915
+        ],
+        "fitted": [
+          207.6024737923151,
+          675.9687970525813,
+          2172.607636870711,
+          6937.639356079221
+        ],
+        "relative_residual": [
+          0.0688409677718107,
+          -0.043350845749618006,
+          -0.10625034955837631,
+          0.09425447552960287
+        ],
+        "valid_range_x": [
+          962,
+          65026
+        ],
+        "note": "Descriptive fit of the listed medians; not valid outside valid_range_x."
+      },
+      "rel_growth_bytes": {
+        "model": "y = a + b * x (least squares)",
+        "a": 172674.98888426088,
+        "b": 151.65268149408695,
+        "x": [
+          962,
+          3970,
+          16130,
+          65026
+        ],
+        "observed": [
+          319488.0,
+          778240.0,
+          2613248.0,
+          10035200.0
+        ],
+        "fitted": [
+          318564.8684815725,
+          774736.134415786,
+          2618832.741383883,
+          10034042.255718758
+        ],
+        "residual": [
+          923.1315184275154,
+          3503.865584213985,
+          -5584.741383883171,
+          1157.7442812416703
+        ],
+        "relative_residual": [
+          0.0028977819268884986,
+          0.00452265671957619,
+          -0.0021325307628971,
+          0.00011538164298463549
+        ],
+        "valid_range_x": [
+          962,
+          65026
+        ],
+        "note": "Descriptive fit of the listed values; not valid outside valid_range_x."
+      },
+      "rss_attributable_to_import_mib": {
+        "model": "y = a + b * x (least squares)",
+        "a": 1.8464311299812834,
+        "b": 0.003778757570510116,
+        "x": [
+          962,
+          3970,
+          16130,
+          65026
+        ],
+        "observed": [
+          5.46484375,
+          16.86328125,
+          62.80078125,
+          247.5625
+        ],
+        "fitted": [
+          5.481595912812015,
+          16.848098684906443,
+          62.79779074230945,
+          247.56392090997207
+        ],
+        "residual": [
+          -0.01675216281201486,
+          0.015182565093557088,
+          0.0029905076905478722,
+          -0.0014209099720687846
+        ],
+        "relative_residual": [
+          -0.003056074011741794,
+          0.0009011441218087501,
+          4.76212244922003e-05,
+          -5.739568055163069e-06
+        ],
+        "valid_range_x": [
+          962,
+          65026
+        ],
+        "note": "Descriptive fit of the listed values; not valid outside valid_range_x."
+      },
+      "rest_warm_ms|area|triangle_mean|none": {
+        "model": "y = c * x^b (least squares on log10 values)",
+        "c": 0.02671984257791164,
+        "b": 0.9600790477512017,
+        "x": [
+          962,
+          3970,
+          16130,
+          65026
+        ],
+        "observed": [
+          23.9360615,
+          56.283561000000006,
+          291.07577749999996,
+          1240.8180975
+        ],
+        "fitted": [
+          19.53969487147677,
+          76.20040119748437,
+          292.74904827491986,
+          1116.2922688744964
+        ],
+        "relative_residual": [
+          0.22499668789305738,
+          -0.26137447945801473,
+          -0.005715717215068583,
+          0.11155306911787277
+        ],
+        "valid_range_x": [
+          962,
+          65026
+        ],
+        "note": "Descriptive fit of the listed medians; not valid outside valid_range_x."
+      },
+      "rest_warm_ms|area|triangle_mean|5mm": {
+        "model": "y = c * x^b (least squares on log10 values)",
+        "c": 0.029136225094228016,
+        "b": 0.9591123568037556,
+        "x": [
+          962,
+          3970,
+          16130,
+          65026
+        ],
+        "observed": [
+          23.340256,
+          71.753235,
+          310.791902,
+          1276.574681
+        ],
+        "fitted": [
+          21.16573516500546,
+          82.42856290347424,
+          316.24771649217627,
+          1204.2718583303665
+        ],
+        "relative_residual": [
+          0.10273778907475895,
+          -0.12951005728409093,
+          -0.01725171189437269,
+          0.060038621819060056
+        ],
+        "valid_range_x": [
+          962,
+          65026
+        ],
+        "note": "Descriptive fit of the listed medians; not valid outside valid_range_x."
+      },
+      "rest_warm_ms|raw_map_all": {
+        "model": "y = c * x^b (least squares on log10 values)",
+        "c": 0.08354896852232328,
+        "b": 0.9662839507638036,
+        "x": [
+          962,
+          3970,
+          16130,
+          65026
+        ],
+        "observed": [
+          71.582903,
+          216.9420215,
+          916.680779,
+          4083.375124
+        ],
+        "fitted": [
+          63.758088319627106,
+          250.83873469704199,
+          972.0993493490082,
+          3738.951680197966
+        ],
+        "relative_residual": [
+          0.1227266200508732,
+          -0.13513348820700177,
+          -0.05700916309235338,
+          0.09211765041686704
+        ],
+        "valid_range_x": [
+          962,
+          65026
+        ],
+        "note": "Descriptive fit of the listed medians; not valid outside valid_range_x."
+      },
+      "rest_warm_ms|openep_export": {
+        "model": "y = c * x^b (least squares on log10 values)",
+        "c": 0.04299682723487081,
+        "b": 1.0036326239054771,
+        "x": [
+          962,
+          3970,
+          16130,
+          65026
+        ],
+        "observed": [
+          38.0839575,
+          217.1619245,
+          651.6880739999999,
+          2894.3149785
+        ],
+        "fitted": [
+          42.408043333973545,
+          175.91382387802636,
+          718.3821463487576,
+          2910.7679519358903
+        ],
+        "relative_residual": [
+          -0.10196381379636721,
+          0.23447901769547053,
+          -0.09283926763455408,
+          -0.005652451073933196
+        ],
+        "valid_range_x": [
+          962,
+          65026
+        ],
+        "note": "Descriptive fit of the listed medians; not valid outside valid_range_x."
+      },
+      "area_in_memory_warm_ms|triangle_mean|none": {
+        "model": "y = c * x^b (least squares on log10 values)",
+        "c": 0.015013625428208922,
+        "b": 0.659279692410431,
+        "x": [
+          962,
+          3970,
+          16130,
+          65026
+        ],
+        "observed": [
+          1.548469,
+          3.360098,
+          7.1622875,
+          26.3736825
+        ],
+        "fitted": [
+          1.3906963680316873,
+          3.5407484596690675,
+          8.922641995053816,
+          22.369491898265405
+        ],
+        "relative_residual": [
+          0.11344865464171394,
+          -0.05102041608625085,
+          -0.19729072353565824,
+          0.17900230456486543
+        ],
+        "valid_range_x": [
+          962,
+          65026
+        ],
+        "note": "Descriptive fit of the listed medians; not valid outside valid_range_x."
+      }
+    },
+    "ensite": {
+      "x": "vertices (acquisition points grow in proportion: 64, 256, 1,024, 4,096)",
+      "decode_ms": {
+        "model": "y = c * x^b (least squares on log10 values)",
+        "c": 0.010996967551820799,
+        "b": 0.9389177370744776,
+        "x": [
+          962,
+          3970,
+          16130,
+          65026
+        ],
+        "observed": [
+          7.970453,
+          17.905246,
+          140.690701,
+          325.089274
+        ],
+        "fitted": [
+          6.953907853632,
+          26.317290986083076,
+          98.15117030423902,
+          363.38394485992393
+        ],
+        "relative_residual": [
+          0.14618329258376095,
+          -0.31963947165122253,
+          0.43340828809173915,
+          -0.10538349699155158
+        ],
+        "valid_range_x": [
+          962,
+          65026
+        ],
+        "note": "Descriptive fit of the listed medians; not valid outside valid_range_x."
+      },
+      "write_ms": {
+        "model": "y = c * x^b (least squares on log10 values)",
+        "c": 1.054809945361403,
+        "b": 0.7013592922230513,
+        "x": [
+          962,
+          3970,
+          16130,
+          65026
+        ],
+        "observed": [
+          151.84049,
+          314.736991,
+          747.779045,
+          3038.629075
+        ],
+        "fitted": [
+          130.452309758872,
+          352.54891188925285,
+          942.4052086119835,
+          2505.402667580238
+        ],
+        "relative_residual": [
+          0.16395401722408676,
+          -0.1072529785629599,
+          -0.20652067903851856,
+          0.21283062172786837
+        ],
+        "valid_range_x": [
+          962,
+          65026
+        ],
+        "note": "Descriptive fit of the listed medians; not valid outside valid_range_x."
+      },
+      "import_ms": {
+        "model": "y = c * x^b (least squares on log10 values)",
+        "c": 1.0050857944005125,
+        "b": 0.7172635492244555,
+        "x": [
+          962,
+          3970,
+          16130,
+          65026
+        ],
+        "observed": [
+          161.358496,
+          330.837471,
+          889.632478,
+          3337.5979909999996
+        ],
+        "fitted": [
+          138.6519158688022,
+          383.2519618192783,
+          1047.5768559726469,
+          2847.4429246616232
+        ],
+        "relative_residual": [
+          0.163766796794093,
+          -0.1367624853646392,
+          -0.1507711601990288,
+          0.17213867996901966
+        ],
+        "valid_range_x": [
+          962,
+          65026
+        ],
+        "note": "Descriptive fit of the listed medians; not valid outside valid_range_x."
+      },
+      "rel_growth_bytes": {
+        "model": "y = a + b * x (least squares)",
+        "a": 147431.61819579336,
+        "b": 82.31318566137936,
+        "x": [
+          962,
+          3970,
+          16130,
+          65026
+        ],
+        "observed": [
+          262144.0,
+          483328.0,
+          1417216.0,
+          5513216.0
+        ],
+        "fitted": [
+          226616.9028020403,
+          474214.96527146944,
+          1475143.3029138425,
+          5499928.829012648
+        ],
+        "residual": [
+          35527.097197959694,
+          9113.034728530562,
+          -57927.30291384249,
+          13287.170987351798
+        ],
+        "relative_residual": [
+          0.1567716121731404,
+          0.0192170964560634,
+          -0.03926893258398623,
+          0.002415880532355308
+        ],
+        "valid_range_x": [
+          962,
+          65026
+        ],
+        "note": "Descriptive fit of the listed values; not valid outside valid_range_x."
+      },
+      "rss_attributable_to_import_mib": {
+        "model": "y = a + b * x (least squares)",
+        "a": 1.6136393325806537,
+        "b": 0.002014455471955178,
+        "x": [
+          962,
+          3970,
+          16130,
+          65026
+        ],
+        "observed": [
+          3.171875,
+          9.70703125,
+          34.484375,
+          132.51171875
+        ],
+        "fitted": [
+          3.551545496601535,
+          9.61102755624271,
+          34.10680609521768,
+          132.60562085193806
+        ],
+        "residual": [
+          -0.37967049660153496,
+          0.09600369375728945,
+          0.3775689047823221,
+          -0.09390210193805615
+        ],
+        "relative_residual": [
+          -0.10690289536339626,
+          0.009988910467219725,
+          0.011070192375335353,
+          -0.0007081306307740176
+        ],
+        "valid_range_x": [
+          962,
+          65026
+        ],
+        "note": "Descriptive fit of the listed values; not valid outside valid_range_x."
+      },
+      "rest_warm_ms|area|triangle_mean|none": {
+        "model": "y = c * x^b (least squares on log10 values)",
+        "c": 0.020164685075106454,
+        "b": 0.9388371554285928,
+        "x": [
+          962,
+          3970,
+          16130,
+          65026
+        ],
+        "observed": [
+          12.958491500000001,
+          51.772287,
+          148.3004495,
+          739.52656
+        ],
+        "fitted": [
+          12.744037552459433,
+          48.224716818493434,
+          179.83529195111714,
+          665.7273339576955
+        ],
+        "relative_residual": [
+          0.016827786849951787,
+          0.07356331805656402,
+          -0.17535402594774852,
+          0.11085503370212257
+        ],
+        "valid_range_x": [
+          962,
+          65026
+        ],
+        "note": "Descriptive fit of the listed medians; not valid outside valid_range_x."
+      },
+      "rest_warm_ms|area|triangle_mean|5mm": {
+        "model": "y = c * x^b (least squares on log10 values)",
+        "c": 0.034726363061551364,
+        "b": 0.8932222481081872,
+        "x": [
+          962,
+          3970,
+          16130,
+          65026
+        ],
+        "observed": [
+          18.828426,
+          51.849974,
+          147.9088155,
+          870.4578255
+        ],
+        "fitted": [
+          16.043445591892063,
+          56.90875025312867,
+          199.07280246234959,
+          691.5374869821487
+        ],
+        "relative_residual": [
+          0.1735899182102998,
+          -0.0888927665890985,
+          -0.2570114366678802,
+          0.25872832910136934
+        ],
+        "valid_range_x": [
+          962,
+          65026
+        ],
+        "note": "Descriptive fit of the listed medians; not valid outside valid_range_x."
+      },
+      "rest_warm_ms|raw_map_all": {
+        "model": "y = c * x^b (least squares on log10 values)",
+        "c": 0.03929941232770129,
+        "b": 0.9951940276037171,
+        "x": [
+          962,
+          3970,
+          16130,
+          65026
+        ],
+        "observed": [
+          33.88765,
+          177.0752985,
+          545.921628,
+          2454.2307405
+        ],
+        "fitted": [
+          36.57834662689318,
+          149.9273535308095,
+          605.0602867611074,
+          2422.9337104958363
+        ],
+        "relative_residual": [
+          -0.07355982090548951,
+          0.18107399570427085,
+          -0.0977401096305246,
+          0.012916998046041961
+        ],
+        "valid_range_x": [
+          962,
+          65026
+        ],
+        "note": "Descriptive fit of the listed medians; not valid outside valid_range_x."
+      },
+      "rest_warm_ms|openep_export": {
+        "model": "y = c * x^b (least squares on log10 values)",
+        "c": 0.040365596862959166,
+        "b": 0.9753172453655291,
+        "x": [
+          962,
+          3970,
+          16130,
+          65026
+        ],
+        "observed": [
+          39.08552,
+          100.2207985,
+          512.1142845,
+          2184.1102790000004
+        ],
+        "fitted": [
+          32.77581293335181,
+          130.60921590523978,
+          512.6131456864624,
+          1996.6326644678768
+        ],
+        "relative_residual": [
+          0.19251107758879105,
+          -0.23266671646882353,
+          -0.0009731728315205412,
+          0.09389689844731075
+        ],
+        "valid_range_x": [
+          962,
+          65026
+        ],
+        "note": "Descriptive fit of the listed medians; not valid outside valid_range_x."
+      },
+      "area_in_memory_warm_ms|triangle_mean|none": {
+        "model": "y = c * x^b (least squares on log10 values)",
+        "c": 0.02202145426134326,
+        "b": 0.6239522913771776,
+        "x": [
+          962,
+          3970,
+          16130,
+          65026
+        ],
+        "observed": [
+          1.9062155,
+          3.159165,
+          8.252753,
+          25.726051
+        ],
+        "fitted": [
+          1.6003129420099225,
+          3.8754271598717045,
+          9.294137654915676,
+          22.181079720142552
+        ],
+        "relative_residual": [
+          0.19115171161827726,
+          -0.18482147394957527,
+          -0.11204747482569155,
+          0.1598195996130103
+        ],
+        "valid_range_x": [
+          962,
+          65026
+        ],
+        "note": "Descriptive fit of the listed medians; not valid outside valid_range_x."
+      }
+    },
+    "collection": {
+      "x": "studies in the database (one 962-vertex EnSite map with 64 points each)",
+      "rel_growth_bytes": {
+        "model": "y = a + b * x (least squares)",
+        "a": 185869.22358979937,
+        "b": 76018.92909685698,
+        "x": [
+          1,
+          16,
+          64,
+          256
+        ],
+        "observed": [
+          262144.0,
+          1392640.0,
+          5062656.0,
+          19644416.0
+        ],
+        "fitted": [
+          261888.15268665634,
+          1402172.089139511,
+          5051080.685788646,
+          19646715.07238519
+        ],
+        "residual": [
+          255.8473133436637,
+          -9532.08913951111,
+          11575.31421135366,
+          -2299.072385188192
+        ],
+        "relative_residual": [
+          0.0009769335142464364,
+          -0.006798087918980622,
+          0.002291651021121277,
+          -0.0001170207017671121
+        ],
+        "valid_range_x": [
+          1,
+          256
+        ],
+        "note": "Descriptive fit of the listed values; not valid outside valid_range_x."
+      },
+      "rest_warm_ms|study_list": {
+        "model": "y = a + b * x (least squares)",
+        "a": 2.2058886987113446,
+        "b": 0.005104169748233296,
+        "x": [
+          1,
+          16,
+          64,
+          256
+        ],
+        "observed": [
+          2.285307,
+          2.0569135,
+          2.7221595,
+          3.47928
+        ],
+        "fitted": [
+          2.210992868459578,
+          2.2875554146830774,
+          2.5325555625982754,
+          3.5125561542590686
+        ],
+        "residual": [
+          0.07431413154042188,
+          -0.2306419146830776,
+          0.18960393740172465,
+          -0.03327615425906849
+        ],
+        "relative_residual": [
+          0.03361120363639958,
+          -0.1008246240517986,
+          0.07486664466591231,
+          -0.009473486770800843
+        ],
+        "valid_range_x": [
+          1,
+          256
+        ],
+        "note": "Descriptive fit of the listed values; not valid outside valid_range_x."
+      },
+      "rest_warm_ms|map_list": {
+        "model": "y = a + b * x (least squares)",
+        "a": 4.023324497505829,
+        "b": 0.0034350059643225065,
+        "x": [
+          1,
+          16,
+          64,
+          256
+        ],
+        "observed": [
+          4.1793035,
+          4.2664065,
+          3.805415,
+          4.99977
+        ],
+        "fitted": [
+          4.026759503470152,
+          4.078284592934989,
+          4.243164879222469,
+          4.90268602437239
+        ],
+        "residual": [
+          0.15254399652984763,
+          0.1881219070650113,
+          -0.4377498792224692,
+          0.0970839756276094
+        ],
+        "relative_residual": [
+          0.037882569445329306,
+          0.04612770462142435,
+          -0.10316588953825523,
+          0.019802201312705492
+        ],
+        "valid_range_x": [
+          1,
+          256
+        ],
+        "note": "Descriptive fit of the listed values; not valid outside valid_range_x."
+      },
+      "rest_warm_ms|area|triangle_mean|5mm": {
+        "model": "y = a + b * x (least squares)",
+        "a": 14.861086112300963,
+        "b": -0.008620087386361577,
+        "x": [
+          1,
+          16,
+          64,
+          256
+        ],
+        "observed": [
+          12.0366605,
+          14.8314425,
+          17.913795,
+          11.757477000000002
+        ],
+        "fitted": [
+          14.852466024914602,
+          14.723164714119179,
+          14.309400519573822,
+          12.654343741392399
+        ],
+        "residual": [
+          -2.8158055249146017,
+          0.10827778588082104,
+          3.604394480426178,
+          -0.8968667413923974
+        ],
+        "relative_residual": [
+          -0.18958505073778087,
+          0.007354246725025382,
+          0.2518899708968052,
+          -0.0708742199296154
+        ],
+        "valid_range_x": [
+          1,
+          256
+        ],
+        "note": "Descriptive fit of the listed values; not valid outside valid_range_x."
+      }
+    },
+    "signals": {
+      "x": "point-linked windows (2,500 samples x 16 channels each)",
+      "waveform_ingest_ms": {
+        "model": "y = a + b * x (least squares)",
+        "a": -77.52269950000027,
+        "b": 14.283071602678573,
+        "x": [
+          16,
+          64,
+          256
+        ],
+        "observed": [
+          211.276983,
+          761.255712,
+          3594.011265
+        ],
+        "fitted": [
+          151.0064461428569,
+          836.5938830714284,
+          3578.9436307857145
+        ],
+        "residual": [
+          60.2705368571431,
+          -75.3381710714284,
+          15.06763421428559
+        ],
+        "relative_residual": [
+          0.39912558964618805,
+          -0.09005345675590604,
+          0.004210078662506778
+        ],
+        "valid_range_x": [
+          16,
+          256
+        ],
+        "note": "Descriptive fit of the listed values; not valid outside valid_range_x."
+      },
+      "parquet_bytes": {
+        "model": "y = a + b * x (least squares)",
+        "a": -65.16666666790843,
+        "b": 125012.5074404762,
+        "x": [
+          16,
+          64,
+          256
+        ],
+        "observed": [
+          2001648,
+          7998844,
+          32003515
+        ],
+        "fitted": [
+          2000134.9523809513,
+          8000735.309523809,
+          32003136.73809524
+        ],
+        "residual": [
+          1513.0476190487389,
+          -1891.3095238087699,
+          378.2619047611952
+        ],
+        "relative_residual": [
+          0.0007564727656239612,
+          -0.00023639196281843855,
+          1.1819525937539765e-05
+        ],
+        "valid_range_x": [
+          16,
+          256
+        ],
+        "note": "Descriptive fit of the listed values; not valid outside valid_range_x."
+      },
+      "waveforms_table_growth_bytes": {
+        "model": "y = a + b * x (least squares)",
+        "a": 53248.0,
+        "b": 475.42857142857144,
+        "x": [
+          16,
+          64,
+          256
+        ],
+        "observed": [
+          49152,
+          98304,
+          172032
+        ],
+        "fitted": [
+          60854.857142857145,
+          83675.42857142858,
+          174957.7142857143
+        ],
+        "residual": [
+          -11702.857142857145,
+          14628.57142857142,
+          -2925.71428571429
+        ],
+        "relative_residual": [
+          -0.1923076923076923,
+          0.1748251748251748,
+          -0.01672240802675584
+        ],
+        "valid_range_x": [
+          16,
+          256
+        ],
+        "note": "Descriptive fit of the listed values; not valid outside valid_range_x."
+      }
+    }
+  }
+}

@@ -1,5 +1,19 @@
 #!/usr/bin/env python3
-"""Time pulse-ep on synthetic vendor exports. See docs/guides/scaling-benchmark.md."""
+"""Time pulse-ep on synthetic vendor exports. See docs/guides/scaling-benchmark.md.
+
+What the columns of ``maps.csv`` are, and are not:
+
+* ``parse_ms`` is decoding into memory. Nothing is written to a database unless
+  ``--with-postgres`` is given, and then the write is the separate ``persist_ms``.
+* ``area_ms`` is one call, the first in a fresh process; it includes first-use
+  initialisation and is not a warm computation time.
+* ``*_peak_mib`` is the resident high-water mark of the whole worker process,
+  interpreter and libraries included (``initial_peak_mib`` is that baseline).
+
+``tools/benchmark_native.py`` measures decode, database write, REST requests, memory
+and storage on a PostgreSQL server and reports cold and warm calls separately; use
+it for any statement about import time, latency or memory.
+"""
 
 from __future__ import annotations
 
@@ -33,6 +47,20 @@ def timer(function, *args, **kwargs):
 
 
 def peak_mib():
+    """Resident high-water mark of this process in MiB.
+
+    On Linux ``ru_maxrss`` is not usable for a worker: exec carries the launching
+    process's mark over, and the orchestrator has generated all fixtures in its own
+    memory before it starts a worker, so every worker would report at least that
+    value. ``VmHWM`` in /proc/self/status belongs to the worker's own address space.
+    """
+    try:
+        with open("/proc/self/status") as stream:
+            for line in stream:
+                if line.startswith("VmHWM:"):
+                    return int(line.split()[1]) / 1024
+    except OSError:
+        pass
     import resource
 
     peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
