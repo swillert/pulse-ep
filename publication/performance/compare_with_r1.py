@@ -21,7 +21,7 @@ from pathlib import Path
 
 VENDOR = {"carto": "CARTO 3", "ensite": "EnSite X"}
 R1_LABEL = (
-    "first-round package, build 0.6.0+softx.r1, Apple M4 (32 GB); database figures on "
+    "first-round package (unreleased build of 10 November 2026), Apple M4 (32 GB); database figures on "
     "PGlite 0.5.7 (PostgreSQL 18.3 compiled to WebAssembly, one connection)"
 )
 

@@ -29,7 +29,7 @@ No vendor export and no patient data are involved.
 | --- | --- |
 | Run | `4e600d66`, 15 November 2026, full mode, `--quiet-wait 300 --verbose` |
 | Duration | 2,329 s (38.8 min): setup 19 s, import 352 s, import command 129 s, REST 1,163 s, concurrency 90 s, collection 382 s, signals 194 s. 300 s of it were spent waiting for other work on the host to stop |
-| Software | git commit `3b6eefd` (version string `0.6.0+softx.r1.1`), installed as a copy into its own virtual environment; SHA-256 over its 77 Python files `f5e934c8...607ca6`; `tools/benchmark_native.py` SHA-256 `fb3f52e5...ccfef0c85` |
+| Software | git commit `3b6eefd` (unreleased build preceding 0.7.0), installed as a copy into its own virtual environment; SHA-256 over its 77 Python files `f5e934c8...607ca6`; `tools/benchmark_native.py` SHA-256 `fb3f52e5...ccfef0c85` |
 | Host | virtual machine, 2 logical CPUs (Intel Xeon, 2.10 GHz), 7.8 GiB RAM, Ubuntu 24.04.5, Linux 6.18; client, server and database on this one machine |
 | PostgreSQL | 16.15, distribution defaults: `shared_buffers` 128 MB, `fsync` on, `synchronous_commit` on, `full_page_writes` on, `work_mem` 4 MB, `autovacuum` on, `jit` on, block size 8,192, `default_toast_compression` pglz |
 | Libraries | Python 3.13.18, SQLAlchemy 2.0.57, psycopg2-binary 2.9.13, NumPy 2.5.3, SciPy 1.18.1, pyarrow 25.0.1, Flask 3.1.3, gunicorn 23.0.0 |

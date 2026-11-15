@@ -10,5 +10,5 @@ recursive-include examples *.md *.m *.R *.py *.sh *.ipynb
 recursive-include tests *.py *.m *.md *.R *.mjs
 graft tests/fixtures/synthetic
 recursive-include tools *.py *.mjs *.sql
-recursive-include publication *.md *.py *.png *.json
+recursive-include publication *.md *.py *.png *.json *.csv *.pdf *.tex *.log
 global-exclude __pycache__ *.py[cod] .DS_Store
