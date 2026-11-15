@@ -90,16 +90,74 @@ of this release are collected at the end of the entry.
   instead of the stops themselves, so the listed areas belong to the colours
   shown. A report created in the browser without a chosen quantity uses each
   map's primary field instead of `act`.
+- **A vertex the vendor marks invalid is missing in every computation.**
+  EnSite X writes a number for every vertex of a surface and states per vertex
+  in `<Map_status>` whether it is a measurement (`0=good, 1=scar (lowV_id),
+  2=unsampled (beyond InterpDist)`). Up to 0.6.0 only the OpenEP export used
+  that status; interval areas, the range and `n_valid` of
+  `GET /epmaps/<id>/scalars`, report statistics, map comparison and the
+  display mesh used every finite number. They now treat a vertex with a
+  `false` entry in the field's `status_mask` as missing, exactly like a NaN,
+  through one function (`pulse_ep.core.scalar_field.valid_values`;
+  `EPMap.get_scalar` returns its result). Size of the effect: none on a
+  surface whose vertices are all sampled, and none on any CARTO map, whose
+  fields carry no status (CARTO marks a missing datum by a sentinel value that
+  the reader turns into NaN at import). On an EnSite X surface with unsampled
+  vertices, unmasked interval areas, `n_valid`, `max` and report statistics
+  lose the contribution of those vertices; where a chamber is mapped in part
+  this can be most of the unmasked area of a voltage band. With a
+  measurement-distance mask the change is confined to unsampled vertices
+  inside the mask. An area computed from the OpenEP file of a map and the
+  area returned by the service now refer to the same vertices. The mask is
+  stored with the field, so maps already in the database are affected without
+  a new import. The stored values are not altered: the raw export
+  (`representation=raw`) returns them with `status_mask` and states
+  `processing.status_mask_applied: false`; `surface.signalMaps` of the OpenEP
+  export is unchanged. `GET /epmaps/<id>/scalars` and the MCP tool
+  `map_summary` add `n_status_invalid`. See `docs/reference/quantities.md`,
+  *Validity of a vertex*.
+- EnSite X `Map_status` code 1 (scar) is a valid vertex; 0.6.0 masked it
+  together with code 2 in the stored mask and in the OpenEP export. A map
+  stored by an earlier release keeps code 1 masked until its export is
+  imported again, because the stored mask does not record the code. No
+  clinical export examined for this release contains code 1.
 - EnSite X: the quantity of a DIF surface field is taken from the file name
-  (a DxL token such as `LAT` or `Score`, or a polarity suffix) and, when the
-  name says nothing, from the label the file itself carries in the comment
-  before `<Map_data>` ("Data values at each vertex of DxL map …"). The label
-  `P-P Voltage (omni)` maps to `voltage_bipolar` in mV and is kept verbatim in
-  the field's source. An array with neither is imported as `ensite_map_data`
-  with kind `unknown` and no unit, and the import plan reports it; 0.6.0 typed
-  every such array as `voltage_bipolar`. `_omni` point tables resolve like
-  `_bi` tables. Maps already stored keep their fields. A bipolar/unipolar pair
-  is merged into one map only when the triangles agree as well as the vertices.
+  (a DxL token such as `LAT` or `Score`, or a polarity suffix) and from the
+  label the file itself carries in the comment before `<Map_data>` ("Data
+  values at each vertex of DxL map …"). Both are read and compared. The labels
+  `P-P Voltage (omni)` and `(bi)` map to `voltage_bipolar`, `(uni)` to
+  `voltage_unipolar`, in mV; the label and the basis of the kind are kept in
+  the field's source. An array that neither identifies, or on which the two
+  disagree, is imported as `ensite_map_data` with kind `unknown` and no unit,
+  and the import plan reports it; 0.6.0 typed every array without a name token
+  as `voltage_bipolar`. `_omni` point tables resolve like `_bi` tables. Maps
+  already stored keep their fields. A bipolar/unipolar pair is merged into one
+  map only when the triangles agree as well as the vertices.
+- EnSite X DxL signal files: a row holding fewer samples than the file
+  declares is imported with the samples it has (`n_samples` is its true
+  length; the window's metadata records `samples_declared` and
+  `samples_missing_at_end`), and the plan and the import report the count per
+  file; 0.6.0 stopped the signal import at the first such row. The five
+  per-direction files of an omnipolar export (`Wave_bi_along`, `Wave_bi_across`,
+  `Wave_uni_corner`, `Wave_uni_along`, `Wave_uni_across`) are stored under
+  their own signal types instead of `egm_unknown`. All signal files are
+  checked before the first window is written.
+- EnSite X point tables: a row whose roving and surface coordinates are all
+  zero has no recorded position and is not imported as a point; the plan
+  states the number. 0.6.0 imported it as a point at the frame origin, which
+  entered the measurement-distance mask.
+- An import stores a study and its optional signals together or not at all
+  (`pulse-ep-import-ensite --waveforms`, the import queue). 0.6.0 committed
+  the study first; when the signal stage then failed, the study stayed
+  without signals; in the queue the job ended in `error`, and committing it
+  again found the study present and ended in `done`. `persist_study` takes
+  `commit=False` for this.
+  `pulse-ep-import-ensite` prints the map and points line after the commit
+  and adds how many signal rows are linked to a map.
+- `pulse-ep-import-ensite --clear` removes the signal files of the study it
+  clears when `--store-dir` names their store, with or without `--waveforms`;
+  otherwise it says how many files stay. 0.6.0 removed the rows and left the
+  files.
 - SQLAlchemy is limited to the 2.0 series. Version 2.1 resolves a bare
   `postgresql://` URL to psycopg 3, which is not a dependency, so
   `pulse-ep-init` failed on a fresh install with the documented URL.
@@ -146,9 +204,28 @@ of this release are collected at the end of the entry.
 
 ### Fixed
 
+- A failure in the signal stage of an import no longer leaves Parquet files
+  without a database row. `ingest_waveforms` removes the windows it created
+  when the reader or the store raises; the command-line importers and the
+  import queue remove them when the database then refuses the rows
+  (`discard_stored_waveforms`). `FilesystemStore` gained `delete`, `exists`
+  and `uri_for`, and writes a window under a temporary name that it moves into
+  place, so a failed write leaves no truncated file.
+- `pulse-ep-import-ensite --waveforms` stored every signal row without a map
+  (`map_id` NULL), so a point's windows could not be selected by map and were
+  listed under every map of the study, anatomy shells included. A row of a
+  DxL signal file is now linked to the map whose point tables lie beside the
+  file, as the import queue already did. Continuous recordings belong to the
+  study and keep `map_id` NULL. Two maps of one name in a study are not
+  guessed between (`study_map_ids`). Rows stored by an earlier command-line
+  import keep NULL until the export is imported again.
+- The error of `iter_dxl_waveforms` for a short or unreadable row, which is
+  raised only when no `DxlSignalReport` is passed, states the row's sample
+  count and names that argument.
 - `tools/audit_native_surfaces.py` rejected the public EnSite X fixture, whose
   polygon indices are written as `3.0000`; it now accepts integral values in
-  either notation. A test runs the audit on both public fixtures.
+  either notation. A test runs the audit on both public fixtures. Its
+  independent reader takes `Map_status` 0 and 1 as valid.
 - The `Map_status` codes of EnSite X are documented as the export states them
   (0 good, 1 scar, 2 unsampled).
 

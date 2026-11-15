@@ -73,6 +73,56 @@ reports `scalar_kind: "unknown"` in that case (see the
     - Fields stored before 0.7.0 carry no `kind_basis`. Whether their kind was
       declared cannot be read from the database.
 
+## Validity of a vertex
+
+A surface field has a value slot for every vertex of the mesh. Whether the
+slot holds a measurement is the vendor's statement, and the two vendors make
+it differently.
+
+| Vendor | How an export marks a vertex without a measurement | Stored as |
+| --- | --- | --- |
+| CARTO | A sentinel value in the mesh column (`-10000`). | NaN in `values`, set by the reader at import. No `status_mask`. |
+| EnSite X | A code per vertex in `<Map_status>`, beside a number in `<Map_data>` that is present for every vertex. The export states the codes as `0=good, 1=scar (lowV_id), 2=unsampled (beyond InterpDist)`. | The number as exported in `values`; `status_mask` is `true` for codes 0 and 1 and `false` for every other code. |
+
+Code 1 marks a sampled vertex that the mapping system classifies as low
+voltage. It is a measurement and counts. Code 2 marks a vertex farther from
+any acquired point than the interpolation distance of the map. Its number is
+filled in by the mapping system and does not count.
+
+**One rule, applied in one place**
+(`pulse_ep.core.scalar_field.valid_values`): a vertex whose `status_mask`
+entry is `false` is missing, exactly like a NaN. Everything that computes on
+a surface field reads its values through this rule:
+
+| Consumer | Effect |
+| --- | --- |
+| `EPMap.get_scalar`, `EPMap.calculate_areas_for_intervals`, `POST /calculate_areas_for_intervals`, MCP `area_of_range` | Under `triangle_mean` a face counts by the mean of its valid vertices. Under `openep` and `piecewise_linear` a face needs three valid vertices. The measurement-distance mask is applied in addition. |
+| `GET /epmaps/<id>/scalars`, MCP `map_summary` | `min`, `max` and `n_valid` describe valid vertices. `n_status_invalid` is the number of vertices the status excludes, `null` for a field without a status. |
+| Reports (`POST /save_report`) | Areas and the Min, Max, Mean and Std columns. |
+| `POST /api/compare` | No difference is reported at a vertex that is invalid in either map. |
+| `GET /get_mesh_data` (display representation) and the viewer | Invalid vertices are shown as missing. |
+| OpenEP export, positional columns `surface.act_bip` and `surface.uni_imp_frc` | NaN at invalid vertices. An area computed in OpenEP from the exported file and the area returned by the service therefore refer to the same vertices. |
+
+Two places hand out the stored numbers without applying the rule, so that
+nothing the vendor exported is hidden:
+`GET /get_mesh_data?representation=raw` returns `values` and `status_mask`
+of every field and states `"status_mask_applied": false` under `processing`;
+`surface.signalMaps` of the OpenEP export carries `map` and `statusMask`.
+In Python, `EPMap.resolve_field(name)[1].values` are the numbers as exported
+and `.valid_values()` the ones an analysis uses.
+
+!!! note "Maps stored by an earlier release"
+
+    The mask is stored with the field, so the rule applies to EnSite X maps
+    already in the database without importing them again: unmasked interval
+    areas, `n_valid` and report statistics of a map with unsampled vertices
+    change with the upgrade to 0.7.0. Releases up to 0.6.0 built the mask
+    from code 0 alone. A vertex with code 1 in a map stored by such a release
+    therefore stays invalid until the export is imported again
+    (`pulse-ep-import-ensite --clear`); the stored mask no longer says which
+    code a `false` entry had. CARTO maps are unaffected: their fields carry no
+    mask.
+
 ## Pace-match scores
 
 **Read scores from `pacemap_score`.** In every typed place the score is a

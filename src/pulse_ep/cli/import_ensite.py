@@ -9,6 +9,13 @@ Runs the prepare -> commit -> persist pipeline for an export folder or ZIP:
 
 Idempotent by study identity (the export GUID): an already-imported study is
 skipped unless ``--clear`` is given.
+
+A study and its signals are stored together or not at all: if the signal stage
+fails — in the reader, the signal store or the database — the study's rows are
+rolled back and the signal files written so far are removed, so no file is
+left without a row and no study without the signals that were asked for.
+``--clear`` removes the stored study first, with its signal files when
+``--store-dir`` names the store they are in.
 """
 
 from __future__ import annotations
@@ -41,8 +48,13 @@ def _print_plan(plan: ImportPlan) -> None:
         print(f"  ! {issue}")
 
 
-def _delete_study(session, study_model) -> None:
-    """Remove a study and its maps / attributes / measurement points."""
+def _delete_study(session, study_model) -> list[str]:
+    """Remove a study and its maps / attributes / measurement points.
+
+    Returns the store uris its signal rows pointed at. The rows are gone when
+    this returns; their files are the caller's to remove, since only it knows
+    the store.
+    """
     from pulse_ep.core.models import (
         EPMapAttributes,
         EPMapModel,
@@ -53,6 +65,12 @@ def _delete_study(session, study_model) -> None:
     )
 
     map_ids = [e.id for e in session.query(EPMapModel).filter_by(study_id=study_model.id).all()]
+    stored = [
+        uri
+        for (uri,) in session.query(WaveformModel.data_uri)
+        .filter_by(study_id=study_model.id)
+        .distinct()
+    ]
     session.query(WaveformModel).filter_by(study_id=study_model.id).delete(
         synchronize_session=False
     )
@@ -74,6 +92,17 @@ def _delete_study(session, study_model) -> None:
     )
     session.delete(study_model)
     session.commit()
+    # A window another study's rows still point at is not this study's to remove.
+    shared: set[str] = set()
+    for start in range(0, len(stored), 500):
+        chunk = stored[start : start + 500]
+        shared.update(
+            uri
+            for (uri,) in session.query(WaveformModel.data_uri).filter(
+                WaveformModel.data_uri.in_(chunk)
+            )
+        )
+    return [uri for uri in stored if uri not in shared]
 
 
 def import_ensite(
@@ -84,7 +113,13 @@ def import_ensite(
     dry_run: bool = False,
 ) -> list[int]:
     from pulse_ep.core.database import get_db_session
-    from pulse_ep.core.models import StudyModel, ingest_waveforms, persist_study
+    from pulse_ep.core.models import (
+        StudyModel,
+        discard_stored_waveforms,
+        ingest_waveforms,
+        persist_study,
+        study_map_ids,
+    )
     from pulse_ep.core.waveform import FilesystemStore
 
     if waveforms and not store_dir:
@@ -103,7 +138,9 @@ def import_ensite(
         return []
 
     studies = importer.commit(plan, source)
-    store = FilesystemStore(store_dir) if (waveforms and store_dir) else None
+    # The store is also needed without --waveforms: a study cleared for
+    # reimport may have signal files in it.
+    store = FilesystemStore(store_dir) if store_dir else None
 
     imported: list[int] = []
     with get_db_session() as session:
@@ -113,22 +150,63 @@ def import_ensite(
                 if not clear:
                     print(f"skip existing study {study.name} (use --clear to reimport)")
                     continue
-                _delete_study(session, existing)
+                stale = _delete_study(session, existing)
+                if stale and store is not None:
+                    removed = discard_stored_waveforms(store, stale)
+                    print(
+                        f"  cleared {removed} of {len(stale)} stored signal files of {study.name}"
+                    )
+                elif stale:
+                    print(
+                        f"  ! {len(stale)} signal files of the cleared study stay in the store "
+                        "they were written to (no --store-dir given); nothing refers to them now"
+                    )
 
-            study_model = persist_study(session, study)
+            # The study and its signals become permanent together. The windows
+            # are files, which a rollback does not undo, so every file this
+            # study created is recorded and removed if the commit never happens.
+            created: list[str] = []
+            want_signals = waveforms and store is not None and sp.waveforms.include
+            try:
+                study_model = persist_study(session, study, commit=False)
+                study_id = study_model.id
+                rows = []
+                if want_signals:
+                    # A DxL signal row belongs to a point of one map; the ids
+                    # exist once the study is flushed.
+                    map_ids = study_map_ids(session, study_id)
+                    rows = ingest_waveforms(
+                        ImportPlan(studies=[sp]),
+                        source,
+                        store,
+                        study_id=study_id,
+                        map_ids=map_ids,
+                        created=created,
+                    )
+                    session.add_all(rows)
+                # Counted before the commit: afterwards every row is expired,
+                # and reading an attribute would fetch it again, row by row.
+                n_rows = len(rows)
+                linked = sum(1 for row in rows if row.map_id is not None)
+                session.commit()
+            except BaseException:
+                session.rollback()
+                removed = discard_stored_waveforms(store, created) if store is not None else 0
+                print(
+                    f"import of {study.name} failed: nothing of this study was stored"
+                    + (f"; {removed} signal files written so far were removed" if removed else "")
+                )
+                raise
+
             n_points = sum(len(getattr(e, "measurement_points", None) or []) for e in study.epmaps)
             print(f"imported {study.name}: {len(study.epmaps)} maps, {n_points} points")
-
-            if store is not None and sp.waveforms.include:
-                rows = ingest_waveforms(
-                    ImportPlan(studies=[sp]), source, store, study_id=study_model.id
+            if want_signals:
+                print(
+                    f"  + {n_rows} waveforms -> {store_dir} "
+                    f"({linked} linked to a map, {n_rows - linked} to the study)"
                 )
-                for row in rows:
-                    session.add(row)
-                session.commit()
-                print(f"  + {len(rows)} waveforms -> {store_dir}")
 
-            imported.append(study_model.id)
+            imported.append(study_id)
     return imported
 
 

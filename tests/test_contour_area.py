@@ -187,9 +187,14 @@ def test_display_mesh_and_masks_preserve_source_fields_for_later_analysis():
     assert len(display) < len(values)
     assert np.isnan(rendered["mesh_data"]["scalar_data"]).any()
     nearest = cKDTree(m.vertices).query(display)[1]
+    # What an analysis reads: the stored values with the vendor-invalid vertices
+    # missing. Rendering with a distance mask must not change that view, nor the
+    # stored numbers behind it.
+    usable = np.where(values < 0.5, values, np.nan)
     _, unmasked = m.interpolate_scalar_values(m.get_scalar("voltage_bipolar"), "voltage_bipolar")
-    np.testing.assert_array_equal(unmasked, values[nearest])
-    np.testing.assert_array_equal(m.get_scalar("voltage_bipolar"), values)
+    np.testing.assert_array_equal(unmasked, usable[nearest])
+    np.testing.assert_array_equal(m.get_scalar("voltage_bipolar"), usable)
+    np.testing.assert_array_equal(m.scalar_fields["voltage_bipolar"].values, values)
     np.testing.assert_array_equal(m.act_bip, np.column_stack([values, values]))
     np.testing.assert_array_equal(m.scalar_fields["voltage_bipolar"].status_mask, values < 0.5)
     assert m.calculate_areas_for_intervals(intervals, method="piecewise_linear") == expected

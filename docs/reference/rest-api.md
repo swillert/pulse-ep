@@ -310,6 +310,13 @@ added in 0.7.0; `areas`, `method` and `distance_threshold_mm` are unchanged.
 A string, a boolean or a non-finite value is answered with 400, here and in
 `POST /save_report`.
 
+A vertex that the vendor's status marks invalid is missing in this
+calculation, with and without the distance mask: on an EnSite X map the
+vertices with `Map_status` 2 (unsampled), which carry a number in the export.
+`mask_applied` refers to the distance mask only. The rule and its effect on
+maps stored by earlier releases are under
+[Validity of a vertex](quantities.md#validity-of-a-vertex).
+
 
 
 ## Colormaps
@@ -420,16 +427,21 @@ differ per vendor and per map type.
   "scalars": [
     {"name": "voltage_bipolar", "kind": "voltage_bipolar", "unit": "mV",
      "source": "ensite/6.0.0.683129", "kind_basis": null,
-     "min": 0.05, "max": 4.2, "n_valid": 13483},
+     "min": 0.05, "max": 4.2, "n_valid": 13483, "n_status_invalid": 35},
     {"name": "voltage_unipolar", "kind": "voltage_unipolar", "unit": "mV",
      "source": "ensite/6.0.0.683129", "kind_basis": null,
-     "min": 0.4, "max": 11.6, "n_valid": 13483}
+     "min": 0.4, "max": 11.6, "n_valid": 13483, "n_status_invalid": 35}
   ]
 }
 ```
 
 The values in this example are illustrative. `min`, `max` and `n_valid`
-describe the finite values of the stored field. `kind_basis` is `"declared"`
+describe the valid vertices of the stored field: those with a finite value
+that the vendor's status does not mark invalid.
+`n_status_invalid` is the number of vertices the status excludes — on an
+EnSite X map the vertices with `Map_status` 2 (unsampled) — and `null` for a
+field without a status, as on every CARTO map. See
+[Validity of a vertex](quantities.md#validity-of-a-vertex). `kind_basis` is `"declared"`
 or `"inferred"` for a field decoded from the CARTO `LAT` column, whose quantity
 the export does not state, and `null` otherwise; see
 [Quantities](quantities.md#how-a-kind-is-settled).
@@ -499,12 +511,20 @@ catheter takes several points from it, so **rows can share a `download_url`**:
 each row is one point's view of the same stored window. `404` if the map does
 not exist.
 
+Which rows are a map's own (`map_id` set) follows from the export. A CARTO
+point window and a row of an EnSite X DxL signal file (`Wave_*.csv`) belong to
+a point of one map. An EnSite X continuous recording (`*Waveforms*.csv`,
+contact force, locations, the model point cloud) belongs to the study and has
+`map_id: null`; it is listed under every map of that study. To select the
+windows of one acquisition point, filter on `map_id` and `point_source_id`.
+
 ## Map comparison
 
 ### `POST /api/compare`
 
 Delta of one quantity between two maps (`a − b`), projected onto map A's
-geometry.
+geometry. A vertex that is missing in either map — NaN, or marked invalid by
+the vendor's status — has no delta.
 
 ```json
 {
@@ -603,6 +623,14 @@ archive: decoding and sentinel handling already performed during import
 cannot be undone by this endpoint. Coordinates are in mm, triangle areas
 in mm², faces are zero-based, and IEEE non-finite values become JSON `null`
 without dropping array positions. Normalised arrays are empty in raw mode.
+
+Raw mode does not apply the vendor's validity status either. `scalar_data`
+and `scalar_fields[name].values` are the numbers as exported, including those
+at vertices the mapping system marks as unsampled, and
+`scalar_fields[name].status_mask` says which vertices are valid.
+`processing.status_mask_applied` is `false`. Every computing endpoint applies
+the mask; a client that computes on a raw mesh has to apply it itself
+([Validity of a vertex](quantities.md#validity-of-a-vertex)).
 
 The response includes:
 

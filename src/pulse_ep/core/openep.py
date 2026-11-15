@@ -71,14 +71,15 @@ def _column(epmap: EPMap, kind: str, n: int) -> tuple[np.ndarray, str | None]:
             return np.full(
                 n, np.nan
             ), f"{name}: unsupported unit {field.unit!r}; original retained in signalMaps"
-        values = values * factor
-        if field.status_mask is not None:
-            mask = np.asarray(field.status_mask, bool).ravel()
-            if mask.size != n:
-                return np.full(
-                    n, np.nan
-                ), f"{name}: invalid-length status mask; standard column omitted"
-            values[~mask] = np.nan
+        # The same validity rule as every computation on the server
+        # (:func:`pulse_ep.core.scalar_field.valid_values`), so an area read
+        # from this file and one asked of the service see the same vertices.
+        try:
+            values = np.asarray(field.valid_values(), dtype=float).ravel() * factor
+        except ValueError:
+            return np.full(
+                n, np.nan
+            ), f"{name}: invalid-length status mask; standard column omitted"
         return values, None
     return np.full(n, np.nan), None
 

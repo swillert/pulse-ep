@@ -21,11 +21,12 @@ from pulse_ep.core.models import (
     JOB_ERROR,
     JOB_IMPORTING,
     JOB_NEEDS_REVIEW,
-    EPMapModel,
     ImportJobModel,
     StudyModel,
+    discard_stored_waveforms,
     ingest_waveforms,
     persist_study,
+    study_map_ids,
 )
 
 
@@ -87,9 +88,19 @@ def commit_job(session, job: ImportJobModel) -> ImportJobModel:
     imports exactly what ``pulse-ep-import-ensite`` does. Opting in without a
     configured ``PULSE_EP_WAVEFORM_STORE_DIR`` fails the job *before* anything
     is written, rather than silently dropping the signals.
+
+    A study and its signals are committed together. If the signal stage of a
+    study fails, that study's rows are rolled back and the signal files it
+    wrote are removed; the job ends in ``error``. Before 0.7.0 the study had
+    already been committed at that point, so the job said ``error`` while the
+    study stayed, without signals, and committing the job again found the study
+    present and ended in ``done``.
+    Studies of the same job committed before the failing one stay.
     """
     job.status = JOB_IMPORTING
     session.commit()
+    store = None
+    created: list[str] = []
     try:
         importer = get_importer(job.vendor)
         if importer is None:
@@ -111,28 +122,36 @@ def commit_job(session, job: ImportJobModel) -> ImportJobModel:
             if existing is not None:
                 study_ids.append(existing.id)
                 continue
-            model = persist_study(session, study)
-            study_ids.append(model.id)
+            # Files are not undone by a rollback: what this study writes to
+            # the store is recorded and removed if its commit never happens.
+            created = []
+            model = persist_study(session, study, commit=False)
 
             sp = wanted.get(study.name)
             if sp is not None:
                 # Per-point signals belong to the map they were acquired on;
-                # the ids only exist once the study is persisted.
-                session.flush()
-                map_ids = {
-                    m.map_name: m.id
-                    for m in session.query(EPMapModel).filter_by(study_id=model.id).all()
-                }
-                for row in ingest_waveforms(
-                    ImportPlan(studies=[sp]), source, store, study_id=model.id, map_ids=map_ids
-                ):
-                    session.add(row)
+                # the ids exist once the study is flushed.
+                session.add_all(
+                    ingest_waveforms(
+                        ImportPlan(studies=[sp]),
+                        source,
+                        store,
+                        study_id=model.id,
+                        map_ids=study_map_ids(session, model.id),
+                        created=created,
+                    )
+                )
+            session.commit()
+            created = []
+            study_ids.append(model.id)
 
         job.study_id = study_ids[0] if study_ids else None
         job.status = JOB_DONE
         job.error = None
     except Exception as exc:
         session.rollback()
+        if store is not None:
+            discard_stored_waveforms(store, created)
         job.status = JOB_ERROR
         job.error = str(exc)
     session.commit()

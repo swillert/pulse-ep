@@ -1,3 +1,4 @@
+import logging
 from typing import Optional
 
 import numpy as np
@@ -23,6 +24,8 @@ from pulse_ep.core.measurement import Measurement, MeasurementPoint
 from pulse_ep.core.placed_point import PlacedPoint
 from pulse_ep.core.scalar_field import ScalarField
 from pulse_ep.core.study import Study
+
+logger = logging.getLogger(__name__)
 
 Base = declarative_base()
 
@@ -643,7 +646,51 @@ def waveform_row(
     )
 
 
-def ingest_waveforms(plan, source, store, study_id=None, map_ids=None) -> list[WaveformModel]:
+def discard_stored_waveforms(store, uris) -> int:
+    """Remove stored windows that no database row will point at; return how many.
+
+    The second half of every signal import that did not finish. Windows are
+    written to the store first and their rows enter the database afterwards;
+    when the rows never arrive — the parser, the store or the database failed
+    — the files written so far would stay behind with nothing referring to
+    them (884 of them on one clinical export, before its cause was fixed).
+
+    A uri whose file is already gone is not an error. A store without a
+    ``delete`` cannot be cleaned; that is logged with the count, not hidden.
+    """
+    uris = list(dict.fromkeys(uris or ()))
+    if not uris:
+        return 0
+    delete = getattr(store, "delete", None)
+    if not callable(delete):
+        logger.warning(
+            "%d stored signal windows are not referenced by any row and this store "
+            "cannot remove them (first: %s)",
+            len(uris),
+            uris[0],
+        )
+        return 0
+    return sum(1 for uri in uris if delete(uri))
+
+
+def study_map_ids(session, study_id: int) -> dict[str, int]:
+    """``{map name: map id}`` of a stored study, for linking signals to maps.
+
+    Only names that one map of the study carries: two maps of one name cannot
+    be told apart by a signal file that names its map, and a window linked to
+    the wrong one of them is worse than a window linked to the study.
+    """
+    names: dict[str, list[int]] = {}
+    for map_id, name in session.query(EPMapModel.id, EPMapModel.map_name).filter_by(
+        study_id=study_id
+    ):
+        names.setdefault(name, []).append(map_id)
+    return {name: ids[0] for name, ids in names.items() if name and len(ids) == 1}
+
+
+def ingest_waveforms(
+    plan, source, store, study_id=None, map_ids=None, created=None
+) -> list[WaveformModel]:
     """Parse + store the opt-in waveforms of a prepared plan.
 
     Only runs for studies whose ``waveforms.include`` is True (default off).
@@ -652,39 +699,68 @@ def ingest_waveforms(plan, source, store, study_id=None, map_ids=None) -> list[W
     the EnSite parser directly, so a CARTO plan with waveforms selected either
     imported nothing or failed on the first file.
 
-    :param map_ids: ``{map name: map id}``. CARTO signals belong to one map;
-        without this they are only reachable as study-level signals, which for
-        a few thousand per-point windows means every map appears to carry all
-        of them.
+    **Nothing is left behind by a failure in here.** If the parser, the store
+    or anything else raises, every window this call created is removed from the
+    store before the exception leaves. A file that was already there before the
+    call is replaced by the write but not removed: a row from an earlier import
+    may point at it.
+
+    **After it returns, the rows are not yet in the database.** The caller adds
+    and commits them, and owns the same clean-up if that fails: pass a list as
+    ``created``, and on failure give it to :func:`discard_stored_waveforms`.
+
+    :param map_ids: ``{map name: map id}``
+        (:func:`study_map_ids`). A window that names its map — a CARTO point
+        window, a row of an EnSite X DxL signal file — is linked to it.
+        Without this, or for a window that belongs to no single map (an EnSite
+        X per-segment recording), ``map_id`` stays ``NULL`` and the window is
+        reachable from every map of the study.
+    :param created: a list that receives the uri of every window this call
+        created in the store.
     """
     from pulse_ep.core.importers.base import waveform_iterator
 
     rows: list[WaveformModel] = []
-    for sp in plan.studies:
-        if not sp.waveforms.include:
-            continue
-        # An iterator may yield one window several times, once per point taken
-        # from it. The samples are written on first sight and shared after
-        # that — storing them once per point would multiply a study's signal
-        # data by the number of electrodes on the catheter.
-        written: dict[str, tuple[str, int | None]] = {}
-        for stem, wave, point_id, map_name in waveform_iterator(sp.vendor)(sp, source):
-            key = f"{sp.study_name}/{stem}"
-            stored = written.get(key)
-            if stored is None:
-                uri = store.write(wave, key)
-                stored = written[key] = (uri, _stored_size(store, uri))
-            uri, size = stored
-            rows.append(
-                waveform_row(
-                    wave,
-                    uri,
-                    study_id=study_id,
-                    map_id=(map_ids or {}).get(map_name),
-                    point_source_id=point_id,
-                    size_bytes=size,
+    new_files: list[str] = created if created is not None else []
+    uri_for = getattr(store, "uri_for", None)
+    exists = getattr(store, "exists", None)
+    try:
+        for sp in plan.studies:
+            if not sp.waveforms.include:
+                continue
+            # An iterator may yield one window several times, once per point
+            # taken from it. The samples are written on first sight and shared
+            # after that — storing them once per point would multiply a study's
+            # signal data by the number of electrodes on the catheter.
+            written: dict[str, tuple[str, int | None]] = {}
+            for stem, wave, point_id, map_name in waveform_iterator(sp.vendor)(sp, source):
+                key = f"{sp.study_name}/{stem}"
+                stored = written.get(key)
+                if stored is None:
+                    was_there = (
+                        bool(exists(uri_for(key)))
+                        if callable(uri_for) and callable(exists)
+                        else False
+                    )
+                    uri = store.write(wave, key)
+                    if not was_there:
+                        new_files.append(uri)
+                    stored = written[key] = (uri, _stored_size(store, uri))
+                uri, size = stored
+                rows.append(
+                    waveform_row(
+                        wave,
+                        uri,
+                        study_id=study_id,
+                        map_id=(map_ids or {}).get(map_name),
+                        point_source_id=point_id,
+                        size_bytes=size,
+                    )
                 )
-            )
+    except BaseException:
+        discard_stored_waveforms(store, new_files)
+        del new_files[:]
+        raise
     return rows
 
 
@@ -763,12 +839,16 @@ def measurement_points_to_models(
     return rows
 
 
-def persist_study(session, study) -> StudyModel:
+def persist_study(session, study, *, commit: bool = True) -> StudyModel:
     """Persist a domain Study (+ its maps and measurement points) to the DB.
 
     Writes the vendor-neutral study, one EPMapModel per map (with scalar_fields),
     an empty EPMapAttributes tag bag per map, and any attached measurement
     points. Commits and returns the StudyModel (with its assigned id).
+
+    :param commit: ``False`` flushes instead, so the ids exist and the caller
+        decides when the study becomes permanent — an import that also stores
+        signals commits the study and its signal rows together, or neither.
     """
     study_model = StudyModel.from_study(study)
     session.add(study_model)
@@ -791,7 +871,10 @@ def persist_study(session, study) -> StudyModel:
         ):
             session.add(row)
 
-    session.commit()
+    if commit:
+        session.commit()
+    else:
+        session.flush()
     return study_model
 
 

@@ -13,10 +13,13 @@ Verified DIF quirks handled here (see the project notes):
   an XML comment in front of the element (``Data values at each vertex of DxL
   map P-P Voltage (omni)``) and states no unit; see :func:`dif_typing`.
 - ``<Map_status>`` codes, in the words of a 6.0.0.683129 export's own comment:
-  ``0=good, 1=scar (lowV_id), 2=unsampled (beyond InterpDist)``. Only ``0`` is
-  kept as valid in the per-scalar mask. Unsampled vertices still carry a finite
-  ``Map_data`` value (33 479 of 65 739 in one clinical export), so the mask is
-  what separates a mapped vertex from a filled-in one.
+  ``0=good, 1=scar (lowV_id), 2=unsampled (beyond InterpDist)``. Codes ``0``
+  and ``1`` are valid in the per-scalar mask — a scar vertex is a measured
+  low-voltage vertex — and every other code is not (:func:`dif_status_valid`).
+  Unsampled vertices still carry a finite ``Map_data`` value (33 479 of 65 739
+  in one clinical export), so the mask is what separates a mapped vertex from a
+  filled-in one; :func:`pulse_ep.core.scalar_field.valid_values` is where every
+  computation applies it.
 """
 
 from __future__ import annotations
@@ -69,12 +72,33 @@ class DifVolume:
     map_data: np.ndarray | None = None  # (N,) per-vertex scalar
     #: What the export says the array holds, from the comment in front of it.
     map_label: str | None = None
-    status_mask: np.ndarray | None = None  # (N,) bool, True = valid (not interpolated)
+    #: (N,) bool, True = the vertex carries a measurement (:func:`dif_status_valid`).
+    status_mask: np.ndarray | None = None
     color_high_low: tuple[float, float] | None = None
     rotation: np.ndarray | None = None
     scaling: np.ndarray | None = None
     translation: np.ndarray | None = None
     labels: list[str] = field(default_factory=list)
+
+
+#: ``<Map_status>`` codes of a vertex that carries a measurement. The export
+#: states the codes as ``0=good, 1=scar (lowV_id), 2=unsampled (beyond
+#: InterpDist)``. ``1`` is the console's low-voltage classification of a sampled
+#: vertex, not a statement that the vertex has no value; up to 0.6.0 it was
+#: masked together with ``2``, which removed exactly the tissue a low-voltage
+#: area asks about.
+DIF_STATUS_VALID = (0, 1)
+
+
+def dif_status_valid(status: np.ndarray) -> np.ndarray:
+    """Per-vertex validity from ``<Map_status>`` codes: ``True`` for 0 and 1.
+
+    Any other code is invalid — ``2`` (unsampled) by the export's definition,
+    and a code this reader has never seen because nothing says it marks a
+    measurement. What the mask then does is not decided here: see
+    :func:`pulse_ep.core.scalar_field.valid_values`.
+    """
+    return np.isin(np.asarray(status, dtype=float), DIF_STATUS_VALID)
 
 
 def _floats(elem) -> np.ndarray | None:
@@ -167,7 +191,7 @@ def parse_dif(xml: bytes | str) -> list[DifVolume]:
         map_data_element = vol.find("Map_data")
         map_data = _floats(map_data_element)
         status = _floats(vol.find("Map_status"))
-        status_mask = None if status is None else (status == 0.0)
+        status_mask = None if status is None else dif_status_valid(status)
 
         chl = _floats(vol.find("Color_high_low"))
         color_high_low = (

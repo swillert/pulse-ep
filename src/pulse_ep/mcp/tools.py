@@ -135,6 +135,9 @@ class Tools:
                             "min": s.get("min"),
                             "max": s.get("max"),
                             "n_valid": s.get("n_valid"),
+                            # vertices the vendor's status excludes from the
+                            # range and from every area; null without a status
+                            "n_status_invalid": s.get("n_status_invalid"),
                         }
                         for s in scalars.get("scalars", [])
                     ],

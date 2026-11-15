@@ -162,10 +162,17 @@ one query spans both vendors.
 ```
 
 `kind` comes from the controlled inventory in `pulse_ep.core.scalar_field`
-(listed under [Quantities](quantities.md));
-`status_mask` records imported validity status where supplied; it is not a
-guarantee that a vertex was directly measured. `source` identifies the
-importer, source channel or software version where recorded. A field decoded
+(listed under [Quantities](quantities.md)). `source` identifies the
+importer, source channel or software version where recorded.
+
+`status_mask` is the vendor's statement of which vertices carry a
+measurement (`true` = valid); `null` when the export makes none. `values`
+holds the numbers as exported, also at vertices the mask marks invalid.
+The two are combined in one place, `pulse_ep.core.scalar_field.valid_values`:
+**a vertex whose mask entry is `false` is missing, exactly like a NaN, for
+everything that computes** — see
+[Validity of a vertex](quantities.md#validity-of-a-vertex). The raw export
+returns `values` and `status_mask` unchanged. A field decoded
 from the CARTO `LAT` column additionally carries `kind_basis`, `"declared"` or
 `"inferred"`; the key is absent on every other field and on fields stored
 before 0.7.0.

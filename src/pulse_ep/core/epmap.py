@@ -138,12 +138,20 @@ class EPMap:
         the map actually carries — ``act`` held either an activation time or a
         pace-mapping score.
 
-        :raises ValueError: if the name resolves to no registered scalar.
+        These are the values an analysis may use: a vertex the vendor marks as
+        not carrying a measurement is NaN here, whatever number the export
+        wrote for it (:func:`~pulse_ep.core.scalar_field.valid_values`). An
+        EnSite X field has such a mark for every vertex; a CARTO field has
+        none and is returned as stored. The numbers as exported stay in
+        ``resolve_field(name)[1].values``, with the mask beside them.
+
+        :raises ValueError: if the name resolves to no registered scalar, or if
+            its status mask does not match the values in length.
         """
         resolved = self.resolve_field(scalar_name)
         if resolved is None:
             raise ValueError(f"Unsupported scalar_name: {scalar_name}")
-        return resolved[1].values
+        return resolved[1].valid_values()
 
     def resolve_field(self, scalar_name: str | None) -> tuple[str, ScalarField] | None:
         """``(registered name, field)`` a request for ``scalar_name`` is answered from.
@@ -509,7 +517,9 @@ class EPMap:
             display.point_data["act_bip_0"] = self.act_bip[nearest, 0]
             display.point_data["act_bip_1"] = self.act_bip[nearest, 1]
         for name, field in self.scalar_fields.items():
-            display.point_data[name] = field.values[nearest]
+            # The display mesh shows what an analysis would use: a vertex the
+            # vendor marks invalid is missing here too.
+            display.point_data[name] = field.valid_values()[nearest]
         self.pv_mesh = display
 
     def get_average_face_scalars(
@@ -855,6 +865,8 @@ class EPMap:
         :param scalar_name: Scalar attribute name; defaults to the map's primary scalar.
         :param distance: Maximum Euclidean distance (mm) from a surface vertex to the
             nearest projected measurement vertex. None disables this mask.
+            A vertex the vendor marks invalid (EnSite X ``Map_status`` 2,
+            unsampled) is missing like a NaN, with or without this mask.
         :param method: triangle_mean assigns whole faces by their finite vertex mean.
             piecewise_linear integrates scalar bands on faces with three finite values.
             openep assigns complete faces whose three finite vertex values have a mean
@@ -877,7 +889,9 @@ class EPMap:
         pv_mesh = self.generate_anatomical_pv_mesh(simplify=False)
 
         # Resolve already-conditioned values (see :meth:`get_scalar`); no
-        # scalar-specific handling lives here anymore.
+        # scalar-specific handling lives here anymore. Vendor-invalid vertices
+        # arrive as NaN, so the three rules below treat them as they treat any
+        # missing value.
         scalar_data = self.get_scalar(scalar_name)
 
         pv_mesh.point_data[scalar_name] = scalar_data

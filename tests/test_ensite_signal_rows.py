@@ -152,9 +152,14 @@ def test_the_report_says_how_many_rows_were_short():
 
 
 def test_without_a_report_a_short_row_still_raises():
-    # Nobody would be told the count, so the old refusal stands.
-    with pytest.raises(ValueError, match="truncated signal row 4"):
+    # Nobody would be told the count, so the refusal stands — and it names the
+    # row, what the row holds, and the argument that turns it into a count.
+    with pytest.raises(ValueError) as refused:
         list(iter_dxl_waveforms(FILE, "Wave_rov.csv"))
+    assert str(refused.value) == (
+        "Wave_rov.csv: truncated signal row 4 (5 of 8 declared samples); "
+        "pass report=DxlSignalReport() to import such rows and count them"
+    )
 
 
 def test_rows_that_cannot_be_read_are_counted_and_left_out():

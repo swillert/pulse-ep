@@ -54,7 +54,7 @@ def test_polygons_are_converted_to_zero_based():
 
 def test_map_status_becomes_validity_mask():
     (vol,) = parse_dif(_dif(_ONE_VOLUME))
-    # status 0=valid, 2=interpolated → third vertex invalid
+    # status 0 = good, 2 = unsampled → third vertex invalid (code 1: test_validity_rule.py)
     np.testing.assert_array_equal(vol.status_mask, [True, True, False, True])
 
 
@@ -89,7 +89,9 @@ def test_dif_to_epmap_registers_voltage_with_mask():
     field = epmap.get_field("voltage_bipolar")
     assert field.kind == VOLTAGE_BIPOLAR and field.unit == "mV"
     np.testing.assert_array_equal(field.status_mask, [True, True, False, True])
-    np.testing.assert_array_equal(epmap.get_scalar("voltage_bipolar"), [0.5, 1.5, 2.5, 3.5])
+    # stored as exported; the unsampled vertex is missing for an analysis
+    np.testing.assert_array_equal(field.values, [0.5, 1.5, 2.5, 3.5])
+    np.testing.assert_array_equal(epmap.get_scalar("voltage_bipolar"), [0.5, 1.5, np.nan, 3.5])
 
 
 def test_dif_to_epmap_unipolar_kind():

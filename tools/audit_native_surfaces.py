@@ -167,11 +167,17 @@ def audit_ensite(name, data, counts):
             counts["map_data_arrays"] += 1
             counts["map_data_entries"] += len(expected)
             if raw_status:
-                valid = np.array([int(x) == 0 for x in raw_status])
+                # 0 = good, 1 = scar (a measured low-voltage vertex), 2 = unsampled
+                valid = np.array([int(x) in (0, 1) for x in raw_status])
                 if len(valid) != len(xyz) or not np.array_equal(field.status_mask, valid):
                     raise ValueError("DIF status mask differs")
                 counts["map_status_arrays"] += 1
                 counts["map_status_entries"] += len(valid)
+                counts["map_status_entries_valid"] += int(valid.sum())
+                # How often each code occurs, so that a report can say whether
+                # code 1 was present in the audited files at all.
+                for code, n in Counter(int(x) for x in raw_status).items():
+                    counts[f"map_status_code_{code}"] += n
 
 
 def audit(inputs, vendor):

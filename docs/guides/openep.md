@@ -49,6 +49,8 @@ native_cm2 = epmap.calculate_areas_for_intervals(
 )[0]
 ```
 
+Both sides use the same vertices. The exported bipolar column is NaN at a vertex the vendor's status marks invalid (on an EnSite X map: `Map_status` 2, unsampled), and the service treats such a vertex as missing ([Validity of a vertex](../reference/quantities.md#validity-of-a-vertex)). Releases up to 0.6.0 blanked those vertices in the export but counted them in the service, so the two areas differed on any EnSite X map with unsampled vertices.
+
 For a new analysis that asks how much of a linearly interpolated voltage map is below threshold, select `piecewise_linear`. It clips each complete triangle at the isovalue. `triangle_mean` reproduces pulse-ep's historical use of partial faces. Report the scalar and its unit, interval boundaries, method and distance mask. The [worked example](https://github.com/swillert/pulse-ep/blob/main/examples/python/compare_interval_methods.py) runs all three on the two redistributable vendor fixtures without a database.
 
 The bundled demo runs these analyses and independently checks both areas:

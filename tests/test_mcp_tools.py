@@ -227,6 +227,8 @@ def test_map_summary_answers_what_a_map_measured(tools):
         "min": 0.05,
         "max": 4.2,
         "n_valid": 13483,
+        # a CARTO field carries no vendor status
+        "n_status_invalid": None,
     }
     # attributes travel, but the free-text ones do not
     assert result["attributes"]["atrium"] == "RA"

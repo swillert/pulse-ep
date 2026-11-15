@@ -20,9 +20,17 @@ Such a row is imported with the samples it has. Its length is the stored
 window's own (``n_samples``), its time axis starts at zero like every other,
 and ``meta`` records the declared length and the number missing at the end.
 Nothing is padded: a filled-in value would be indistinguishable from a
-measured one in every later read. A caller has to take the count
-(:class:`DxlSignalReport`); without one a short row still raises, so it cannot
-pass unnoticed.
+measured one in every later read.
+
+**Strict unless a report is passed.** Tolerating such rows and accounting for
+them are one decision, made by one argument: :func:`iter_dxl_waveforms` with a
+:class:`DxlSignalReport` imports short rows, leaves unreadable ones out and
+counts both in the report; without one it raises ``ValueError`` at the first
+such row. There is no way to ask for the tolerance without receiving the
+count, so a file cannot be read short or lose rows without someone holding the
+numbers. Every import path passes a report
+(:func:`pulse_ep.core.importers.ensite.iter_waveforms`) and logs it; the strict
+form is what a direct call gets.
 """
 
 from __future__ import annotations
@@ -197,6 +205,11 @@ def _samples(cells: list[str]) -> np.ndarray:
         return np.array([float(x) if x.strip() else np.nan for x in cells])
 
 
+#: Appended to the two errors of the strict form, so that the way to the
+#: tolerant one is in the message and not only in the documentation.
+_STRICT_HINT = "; pass report=DxlSignalReport() to import such rows and count them"
+
+
 def iter_dxl_waveforms(data, name: str, report: DxlSignalReport | None = None):
     """Yield ``(row number, waveform, point id)`` for each row of a DxL signal file.
 
@@ -204,8 +217,12 @@ def iter_dxl_waveforms(data, name: str, report: DxlSignalReport | None = None):
     :param report: Filled in while iterating. With a report, a row shorter than
         declared is imported with the samples it has and counted, and a row
         that cannot be read at all (no sample, a cell that is not a number) is
-        counted and left out. Without one, either raises ``ValueError`` — the
-        caller would have nowhere to put the count.
+        counted and left out. Without one — the default — either raises
+        ``ValueError`` and the message names this argument: the caller would
+        have nowhere to put the count.
+    :raises ValueError: for a file whose header cannot be read (with or
+        without a report), and without a report for the first short or
+        unreadable row.
     """
     lines = _lines(data)
     role = dxl_signal_role(name)
@@ -222,7 +239,7 @@ def iter_dxl_waveforms(data, name: str, report: DxlSignalReport | None = None):
 
     def skip(reason: str, number: int) -> None:
         if report is None:
-            raise ValueError(f"{name}: {reason} in signal row {number}")
+            raise ValueError(f"{name}: {reason} in signal row {number}{_STRICT_HINT}")
         report.skipped[reason] = report.skipped.get(reason, 0) + 1
 
     # Numbered by line under the header, blank ones included: the number is
@@ -243,7 +260,10 @@ def iter_dxl_waveforms(data, name: str, report: DxlSignalReport | None = None):
         while cells and not cells[-1].strip():
             cells.pop()
         if len(cells) < declared and report is None:
-            raise ValueError(f"{name}: truncated signal row {number}")
+            raise ValueError(
+                f"{name}: truncated signal row {number} "
+                f"({len(cells)} of {declared} declared samples){_STRICT_HINT}"
+            )
         if not cells:
             skip("without samples", number)
             continue

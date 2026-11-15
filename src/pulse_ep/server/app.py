@@ -32,7 +32,7 @@ from pulse_ep.core.models import (
     StudyModel,
     UserModel,
 )
-from pulse_ep.core.scalar_field import default_unit
+from pulse_ep.core.scalar_field import default_unit, valid_values
 from pulse_ep.core.surface_area import AREA_METHODS, checked_distance
 from pulse_ep.server.roles import ADMIN, ROLES, USER, admin_only, writes
 
@@ -273,21 +273,35 @@ def list_epmaps_in_study(study_id):
     return jsonify(epmaps_serializable)
 
 
-def _scalar_range(values) -> dict:
+def _scalar_range(values, status_mask=None) -> dict:
     """``{"min": …, "max": …, "n_valid": …}`` for a stored scalar field.
 
     Exports mark absent measurements as NaN, so the range must ignore them;
-    a field that is entirely NaN reports nulls rather than failing.
+    a field that is entirely NaN reports nulls rather than failing. A vertex
+    the vendor's status marks invalid is absent in the same way
+    (:func:`pulse_ep.core.scalar_field.valid_values`): an EnSite X vertex
+    beyond the interpolation distance carries a number, and counting it made
+    ``n_valid`` the vertex count of the mesh. A mask that does not match the
+    values in length says nothing about any vertex, so nothing is valid.
     """
-    import numpy as np
-
     if values is None:
         return {"min": None, "max": None, "n_valid": 0}
-    arr = np.asarray(values, dtype=float)
+    try:
+        arr = np.asarray(valid_values(np.asarray(values, dtype=float), status_mask), dtype=float)
+    except ValueError:
+        return {"min": None, "max": None, "n_valid": 0}
     finite = arr[np.isfinite(arr)]
     if finite.size == 0:
         return {"min": None, "max": None, "n_valid": 0}
     return {"min": float(finite.min()), "max": float(finite.max()), "n_valid": int(finite.size)}
+
+
+def _status_invalid(status_mask) -> int | None:
+    """Vertices a stored field's status mask marks invalid; ``None`` without a mask."""
+    if status_mask is None:
+        return None
+    mask = np.asarray(status_mask, dtype=bool)
+    return int(mask.size - np.count_nonzero(mask))
 
 
 @app.route("/epmaps/<int:map_id>/scalars", methods=["GET"])
@@ -327,7 +341,10 @@ def list_map_scalars(map_id):
             # (50-100 %) reported zero area for every voltage map in mV.
             # Note this is the stored mesh; /get_mesh_data serves a repaired,
             # smaller one, so its range can be marginally narrower.
-            **_scalar_range(f.get("values")),
+            **_scalar_range(f.get("values"), f.get("status_mask")),
+            # How many vertices the vendor's status excludes from the three
+            # numbers above; null where the export carries no status (CARTO).
+            "n_status_invalid": _status_invalid(f.get("status_mask")),
         }
         for name, f in fields.items()
     ]
@@ -1240,11 +1257,12 @@ def _build_report_excel(report_id):
             try:
                 ep = ep_maps[mid]
                 scalar_name = datatype or ep.primary_scalar()
-                values = ep.get_scalar(scalar_name) if scalar_name else None
-                field_name = next(
-                    (name for name, field in ep.scalar_fields.items() if field.values is values),
-                    scalar_name,
-                )
+                # The registered name the request resolves to (a legacy
+                # "act" / "vol" names another field), not an identity test on
+                # the value array: get_scalar returns a masked copy for a field
+                # that carries a vendor status.
+                resolved = ep.resolve_field(scalar_name) if scalar_name else None
+                field_name = resolved[0] if resolved else scalar_name
                 field = ep.scalar_fields.get(field_name)
                 masked = distance is not None and ep.measurement_positions() is not None
                 map_settings.append((mid, field_name, field.unit if field else None, masked))

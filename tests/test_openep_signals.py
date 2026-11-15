@@ -5,7 +5,7 @@ import pytest
 
 from pulse_ep import EPMap
 from pulse_ep.core.importers.carto_signal import parse_carto_force
-from pulse_ep.core.importers.ensite_signal import iter_dxl_waveforms
+from pulse_ep.core.importers.ensite_signal import DxlSignalReport, iter_dxl_waveforms
 from pulse_ep.core.measurement import MeasurementPoint
 from pulse_ep.core.openep import to_userdata
 from pulse_ep.core.placed_point import ABLATION, ABLATION_PFA, PlacedPoint
@@ -127,9 +127,27 @@ def test_dxl_signals_use_reference_group_and_zero_based_ticks():
     assert np.isnan(e["egmRef"]).all()
 
 
-def test_dxl_truncated_samples_fail_but_explicitly_absent_reference_is_empty():
-    with pytest.raises(ValueError, match="truncated"):
-        list(iter_dxl_waveforms(DXL.replace(",0.4", ""), "Wave_rov.csv"))
+def test_dxl_short_row_raises_without_a_report_and_is_kept_and_counted_with_one():
+    """One argument decides both: no report, no tolerance.
+
+    A direct call is strict and the error says how to get the other form; the
+    import path always passes a report, so an import keeps the row with the
+    samples it has (``tests/test_ensite_signal_rows.py``).
+    """
+    short = DXL.replace(",0.4", "")
+    with pytest.raises(ValueError, match=r"truncated signal row 1 \(3 of 4 declared samples\)"):
+        list(iter_dxl_waveforms(short, "Wave_rov.csv"))
+    with pytest.raises(ValueError, match=r"pass report=DxlSignalReport\(\)"):
+        list(iter_dxl_waveforms(short, "Wave_rov.csv"))
+
+    report = DxlSignalReport()
+    ((_, wave, _),) = iter_dxl_waveforms(short, "Wave_rov.csv", report)
+    np.testing.assert_allclose(wave.data[:, 0], [0.1, 0.2, 0.3])
+    assert wave.meta["samples_declared"] == 4 and wave.meta["samples_missing_at_end"] == 1
+    assert (report.rows, report.imported, report.short_rows) == (1, 1, {3: 1})
+
+
+def test_dxl_file_declaring_no_samples_yields_nothing():
     assert (
         list(iter_dxl_waveforms(DXL.replace("exported:,4", "exported:,0"), "Wave_refs2.csv")) == []
     )

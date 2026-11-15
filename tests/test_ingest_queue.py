@@ -175,6 +175,9 @@ class _FakeSession:
     def add(self, row):
         self.added.append(row)
 
+    def add_all(self, rows):
+        self.added.extend(rows)
+
     def commit(self):
         pass
 
@@ -184,7 +187,7 @@ class _FakeSession:
     def flush(self):
         pass
 
-    def query(self, _model):
+    def query(self, *_columns):
         return self
 
     def filter_by(self, **_kwargs):
@@ -192,6 +195,9 @@ class _FakeSession:
 
     def all(self):
         return self._maps
+
+    def __iter__(self):  # study_map_ids asks for (id, map_name)
+        return iter([(m.id, m.map_name) for m in self._maps])
 
 
 def _job(plan):
@@ -226,7 +232,7 @@ def _patch_commit_job(monkeypatch, studies, existing=None, persisted=None):
     )
     sink = persisted if persisted is not None else []
 
-    def _persist(session, study):
+    def _persist(session, study, commit=True):
         sink.append(study)
         return SimpleNamespace(id=7)
 
@@ -307,7 +313,9 @@ def test_commit_job_ingests_waveforms_when_a_store_is_configured(monkeypatch):
     monkeypatch.setattr(
         q,
         "ingest_waveforms",
-        lambda plan, src, store, study_id, map_ids: ["row1", "row2"] if map_ids == {"m": 9} else [],
+        lambda plan, src, store, study_id, map_ids, created: (
+            ["row1", "row2"] if map_ids == {"m": 9} else []
+        ),
     )
     job = _job(
         ImportPlan(

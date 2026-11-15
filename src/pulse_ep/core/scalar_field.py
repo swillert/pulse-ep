@@ -87,6 +87,48 @@ KIND_SPECS: dict[str, KindSpec] = {
 }
 
 
+def valid_values(values, status_mask=None) -> np.ndarray:
+    """The values of a per-vertex field that an analysis may use.
+
+    **The validity rule, in its one place.** A vertex whose export marks it as
+    not carrying a measurement is *missing*, exactly like a NaN: the returned
+    array holds NaN there, whatever number the export wrote into the slot. Every
+    consumer of a surface field that computes something — interval areas, the
+    range and ``n_valid`` of the scalar listing, statistics and reports, map
+    comparison, the display mesh, the positional columns of the OpenEP export —
+    takes its values from here, so they cannot disagree about which vertices
+    count.
+
+    What "marked" means is the importer's business and is stored as the field's
+    ``status_mask`` (``True`` = valid): EnSite X writes a ``<Map_status>`` code
+    per vertex (:func:`pulse_ep.core.importers.ensite.dif_status_valid`); CARTO
+    has no such array and writes a sentinel value instead, which its reader
+    turns into NaN at import, so a CARTO field carries no mask and comes back
+    unchanged.
+
+    The stored ``values`` are never altered: the raw REST export and
+    ``ScalarField.values`` keep the numbers as exported, next to the mask.
+
+    :param values: per-vertex values as stored.
+    :param status_mask: per-vertex validity, or ``None`` for a field without one.
+    :return: ``values`` itself when there is no mask; otherwise a float copy
+        with NaN at every vertex whose mask entry is false.
+    :raises ValueError: if the mask does not have one entry per value — which
+        vertices are valid is then unknown, and guessing would produce a number.
+    """
+    if status_mask is None:
+        return np.asarray(values)
+    mask = np.asarray(status_mask, dtype=bool).ravel()
+    out = np.array(values, dtype=float)
+    if mask.size != out.size:
+        raise ValueError(
+            f"status mask has {mask.size} entries for {out.size} values; "
+            "the valid vertices cannot be determined"
+        )
+    out[~mask.reshape(out.shape)] = np.nan
+    return out
+
+
 def default_unit(kind: str) -> str:
     spec = KIND_SPECS.get(kind)
     return spec.unit if spec is not None else ""
@@ -123,7 +165,9 @@ class ScalarField:
     :param kind: one of the controlled ``*_TIME`` / ``*_SCORE`` / ``VOLTAGE_*``
         constants — declared by the importer.
     :param unit: physical unit; defaults from the kind.
-    :param status_mask: optional per-vertex validity (``True`` = valid).
+    :param status_mask: optional per-vertex validity (``True`` = valid), as
+        the vendor states it. A vertex with ``False`` is missing for every
+        computation, see :func:`valid_values`; its number stays in ``values``.
     :param source: provenance tag (vendor / export version).
     :param kind_basis: how ``kind`` was settled where the export itself does
         not say — :data:`KIND_DECLARED` (the operator stated it at import) or
@@ -142,6 +186,13 @@ class ScalarField:
         self.values = np.asarray(self.values)
         if not self.unit:
             self.unit = default_unit(self.kind)
+
+    def valid_values(self) -> np.ndarray:
+        """``values`` with NaN wherever the vendor marks the vertex invalid.
+
+        What every computation reads; see :func:`valid_values` for the rule.
+        """
+        return valid_values(self.values, self.status_mask)
 
     @property
     def relative_comparison(self) -> bool:

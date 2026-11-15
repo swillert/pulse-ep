@@ -80,14 +80,47 @@ so the omnipolar origin stays visible beside the coarser kind. The DxL point
 tables are not used for typing: one map exports a table per channel on the
 same geometry, so their presence does not say which channel the surface shows.
 
-`<Map_status>` is kept as a validity mask. In the export's own words the
-codes are `0=good, 1=scar (lowV_id), 2=unsampled (beyond InterpDist)`;
-only `0` counts as valid. An unsampled vertex still carries a finite
-`Map_data` value — in one clinical export 33,479 of 65,739 vertices. The
-OpenEP export blanks those vertices; `calculate_areas_for_intervals` does not
-look at the mask, so on such a map an unmasked interval area includes them.
-Use the measurement-distance mask, or apply `status_mask` from the raw mesh,
-before reading such an area as tissue.
+### Which vertices count: `<Map_status>`
+
+A DIF file writes a number for every vertex of the surface and says in
+`<Map_status>` which of them are measurements. In the export's own words the
+codes are `0=good, 1=scar (lowV_id), 2=unsampled (beyond InterpDist)`.
+
+| Code | Meaning | In pulse-ep |
+| ---- | ------- | ----------- |
+| 0 | sampled | valid |
+| 1 | sampled, classified as low voltage by the mapping system | valid |
+| 2 | farther from every acquired point than the interpolation distance; the value is filled in | missing |
+| any other | not defined by the exports seen so far | missing |
+
+The codes become the field's `status_mask` (`true` = valid). The numbers of
+`<Map_data>` are stored as exported, for every vertex. **A vertex with a
+`false` mask entry is missing, like a NaN, in everything pulse-ep computes**:
+interval areas (in Python, over REST, through MCP and in reports), the range
+and `n_valid` of `GET /epmaps/<id>/scalars`, map comparison, the display mesh
+and the positional columns of the OpenEP export. The rule is in one function,
+`pulse_ep.core.scalar_field.valid_values`; the reference is
+[Validity of a vertex](../reference/quantities.md#validity-of-a-vertex).
+
+Why it matters: an unsampled vertex carries a finite value. In one clinical
+export 33,479 of 65,739 vertices were unsampled. Counting them, as releases
+up to 0.6.0 did in the area calculation, attributes to a voltage band the
+area of surface the catheter did not reach.
+
+What still returns the exported numbers: the raw mesh
+(`GET /get_mesh_data?representation=raw`: `values` and `status_mask` per
+field, `processing.status_mask_applied: false`) and `surface.signalMaps` of
+the OpenEP export (`map` and `statusMask`).
+
+Two limits. No clinical export examined so far contains code 1; its handling
+is tested on synthetic files only. Releases up to 0.6.0 stored the mask from
+code 0 alone, so a map imported by such a release treats code 1 as missing
+until it is imported again with `--clear`; code 2 is handled correctly from
+the stored mask without a new import.
+
+CARTO has no status array. Its mesh columns mark a vertex without a datum by
+the value `-10000`, which the CARTO reader turns into NaN at import. A CARTO
+field therefore carries no mask, and nothing changes for it.
 
 ## Measurement points
 
@@ -169,10 +202,36 @@ length (`n_samples`), and its metadata records `samples_declared` and
 cell that is not a number, is left out. The plan lists the short rows per file
 before the import, and the import logs the counts as warnings.
 
-All signal files are checked before the first window is written, so a file
-that cannot be read stops the signal import without leaving Parquet files
-behind. Map, points and placed points are committed before the signals; an
-import whose signal stage fails has them and no signal rows.
+`pulse_ep.core.importers.ensite_signal.iter_dxl_waveforms` does this when it
+is given a `DxlSignalReport`, which then holds the counts; every import path
+passes one. Called without a report it is strict: the first short or
+unreadable row raises `ValueError`, and the message names the argument. There
+is no tolerant reading without the count.
+
+**A study and its signals are stored together or not at all.** All signal
+files are checked before the first window is written, so a file that cannot
+be read stops the import before anything is stored. If the signal stage fails
+later — the signal store cannot write, the database refuses the rows — the
+Parquet files written so far are removed, and the study, its maps and points
+are rolled back. The command exits with the error and the line
+`import of … failed: nothing of this study was stored`; in the import queue
+the job ends in `error`. No Parquet file is left without a database row and
+no study is left without the signals that were asked for. Run the import
+again once the cause is removed; `--clear` is not needed.
+
+**Which map a signal belongs to.** A row of a DxL signal file belongs to a
+point of the map whose point tables lie in the same folder; it is stored with
+that map's id and the point's id. This holds for the command line and for the
+import queue (up to 0.6.0 the command line stored every row without a map).
+A row is linked to the study only, with no map id, when the export does not
+determine the map: a continuous recording, which belongs to no single map; a
+DxL signal file whose folder holds the point tables of no map or of more than
+one; a map that was not stored under the name the plan gives it (a
+bipolar/unipolar pair whose geometries differ is stored as two maps under
+their file names); and a map name that two maps of the study share. The
+import prints the two counts. For a clinical export with eight DxL signal
+files and one model point cloud:
+`+ 36336 waveforms -> … (36335 linked to a map, 1 to the study)`.
 
 Signal traces are **off by default** — they can be larger than the rest
 of the export combined. Turn them on explicitly and say where to put
@@ -205,6 +264,11 @@ pulse-ep-import-ensite -i /path/to/export.zip --clear
 The input may be a folder or a ZIP. Imports are idempotent by the
 export's study GUID: running the same import twice does nothing the
 second time unless `--clear` is given.
+
+`--clear` removes the stored study before importing. Its signal windows are
+files outside the database: they are removed too when `--store-dir` names the
+store they are in (with or without `--waveforms`). Without `--store-dir` the
+rows are removed, the files stay, and the command says how many.
 
 A dry run prints the plan — here for the synthetic study in
 `tests/fixtures/synthetic/ensite`:

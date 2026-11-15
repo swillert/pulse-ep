@@ -26,6 +26,16 @@
   "piecewise_linear": "contour"
  },
  "mask_mm": 5.0,
+ "validity_rule": {
+  "status_codes_as_the_export_states_them": "0=good, 1=scar (lowV_id), 2=unsampled (beyond InterpDist)",
+  "valid_codes": [
+   0,
+   1
+  ],
+  "served": "a vertex with any other code is missing in every computation",
+  "valid_vertices": "this script's own areas after blanking those vertices",
+  "if_status_were_ignored": "this script's own areas with every finite value counted; not served, kept to state the size of the effect"
+ },
  "host": {
   "python": "3.13.18",
   "numpy": "2.5.3",
@@ -72,16 +82,18 @@
  "reader_in_memory": {
   "pulse_ep_version": "0.7.0",
   "reader_sha256": {
-   "ensite.py": "5e2960eba7ee251bb444899ed207efda98a5ceeca2b805c1a10d2176066d1a34",
-   "ensite_signal.py": "6268a5604c011d654e67d9271c7636e47462c8080c5496a50c7d41dd0ac9f57e",
+   "ensite.py": "2638662270dd8daab63aa03acf72a3e7b2bf1422641a9fe5cb3869aa681169aa",
+   "ensite_signal.py": "d5c8995a22736933f3ee7f85a031c57db92c6613ff0a14e37935887eb8635166",
    "lexicon.py": "2c25f6349a320a60e028d1620b3bc6e82601d6890612b50e26d1d62d6fc777e4"
   },
   "area_code_sha256": {
-   "epmap.py": "c3d892c3f1b26a60c301ef0bcebeac62e26fc841001e2935db681f445ec75e67"
+   "epmap.py": "778d905a45303e085fae7976f107d132aada056dfc1b7ec25a68f492d10c42f8",
+   "scalar_field.py": "4b8d2716ac74b552a01b15c9ffed3ab9b1717fe5b85af8f0c708cf6cb7dbb8ed",
+   "surface_area.py": "d112cbc62f5046cb3a930ce41961df370a4d46b11767d739147dd515ffdf0efe"
   },
   "software_version_in_provenance": "6.0.0.683129",
-  "prepare_s": 0.338,
-  "commit_s": 1.426,
+  "prepare_s": 0.351,
+  "commit_s": 1.789,
   "plan": {
    "maps": [
     {
@@ -144,66 +156,66 @@
     "init_returncode": 0,
     "import": {
      "returncode": 0,
-     "wall_s": 16.351,
-     "peak_rss_mib": 613.7,
-     "cpu_user_s": 10.335,
-     "cpu_sys_s": 0.587,
-     "summary": [
-      "imported <study withheld>: 4 maps, 0 points"
-     ]
-    },
-    "relation_growth_mib": 19.367
-   },
-   {
-    "init_returncode": 0,
-    "import": {
-     "returncode": 0,
-     "wall_s": 15.808,
-     "peak_rss_mib": 614.0,
-     "cpu_user_s": 10.273,
-     "cpu_sys_s": 0.436,
-     "summary": [
-      "imported <study withheld>: 4 maps, 0 points"
-     ]
-    },
-    "relation_growth_mib": 19.367
-   },
-   {
-    "init_returncode": 0,
-    "import": {
-     "returncode": 0,
-     "wall_s": 15.597,
-     "peak_rss_mib": 614.0,
-     "cpu_user_s": 9.955,
-     "cpu_sys_s": 0.48,
-     "summary": [
-      "imported <study withheld>: 4 maps, 0 points"
-     ]
-    },
-    "relation_growth_mib": 19.367
-   },
-   {
-    "init_returncode": 0,
-    "import": {
-     "returncode": 0,
-     "wall_s": 15.665,
-     "peak_rss_mib": 613.8,
-     "cpu_user_s": 9.723,
-     "cpu_sys_s": 0.545,
-     "summary": [
-      "imported <study withheld>: 4 maps, 0 points"
-     ]
-    },
-    "relation_growth_mib": 19.367
-   },
-   {
-    "init_returncode": 0,
-    "import": {
-     "returncode": 0,
-     "wall_s": 16.069,
+     "wall_s": 17.348,
      "peak_rss_mib": 613.9,
-     "cpu_user_s": 10.029,
-     "cpu_sys_s": 0.564,
+     "cpu_user_s": 11.103,
+     "cpu_sys_s": 0.559,
+     "summary": [
+      "imported <study withheld>: 4 maps, 0 points"
+     ]
+    },
+    "relation_growth_mib": 19.367
+   },
+   {
+    "init_returncode": 0,
+    "import": {
+     "returncode": 0,
+     "wall_s": 16.084,
+     "peak_rss_mib": 614.0,
+     "cpu_user_s": 10.175,
+     "cpu_sys_s": 0.527,
+     "summary": [
+      "imported <study withheld>: 4 maps, 0 points"
+     ]
+    },
+    "relation_growth_mib": 19.367
+   },
+   {
+    "init_returncode": 0,
+    "import": {
+     "returncode": 0,
+     "wall_s": 16.449,
+     "peak_rss_mib": 614.4,
+     "cpu_user_s": 10.59,
+     "cpu_sys_s": 0.525,
+     "summary": [
+      "imported <study withheld>: 4 maps, 0 points"
+     ]
+    },
+    "relation_growth_mib": 19.367
+   },
+   {
+    "init_returncode": 0,
+    "import": {
+     "returncode": 0,
+     "wall_s": 16.245,
+     "peak_rss_mib": 614.2,
+     "cpu_user_s": 10.754,
+     "cpu_sys_s": 0.522,
+     "summary": [
+      "imported <study withheld>: 4 maps, 0 points"
+     ]
+    },
+    "relation_growth_mib": 19.367
+   },
+   {
+    "init_returncode": 0,
+    "import": {
+     "returncode": 0,
+     "wall_s": 17.207,
+     "peak_rss_mib": 614.2,
+     "cpu_user_s": 10.47,
+     "cpu_sys_s": 0.527,
      "summary": [
       "imported <study withheld>: 4 maps, 0 points"
      ]
@@ -219,10 +231,10 @@
   "postgresql": "16.15",
   "dry_run": {
    "returncode": 0,
-   "wall_s": 3.751,
-   "peak_rss_mib": 460.7,
-   "cpu_user_s": 3.405,
-   "cpu_sys_s": 0.322,
+   "wall_s": 3.566,
+   "peak_rss_mib": 462.3,
+   "cpu_user_s": 3.266,
+   "cpu_sys_s": 0.291,
    "output": [
     "study <withheld>  (vendor=ensite)",
     "  map <name withheld>  verts=70399  fields=['voltage_unipolar', 'voltage_bipolar']  point-files=0",
@@ -237,21 +249,21 @@
   "import_summary": {
    "wall_s": {
     "n": 5,
-    "median": 15.808,
-    "min": 15.597,
-    "max": 16.351
+    "median": 16.449,
+    "min": 16.084,
+    "max": 17.348
    },
    "peak_rss_mib": {
     "n": 5,
-    "median": 613.9,
-    "min": 613.7,
-    "max": 614.0
+    "median": 614.2,
+    "min": 613.9,
+    "max": 614.4
    },
    "cpu_user_plus_sys_s": {
     "n": 5,
-    "median": 10.593,
-    "min": 10.268,
-    "max": 10.922
+    "median": 11.115,
+    "min": 10.702,
+    "max": 11.662
    },
    "relation_growth_mib": {
     "n": 5,
@@ -283,9 +295,9 @@
   "area_request_latency_ms": {
    "settings": 24,
    "calls_per_setting": 5,
-   "median_of_setting_medians": 726.4,
-   "min_setting_median": 588.8,
-   "max_setting_median": 889.8,
+   "median_of_setting_medians": 646.6,
+   "min_setting_median": 563.2,
+   "max_setting_median": 768.3,
    "definition": "client-side wall time of one authenticated POST over loopback HTTP after one warm-up per setting; includes database read, mask, calculation and JSON"
   }
  },
@@ -304,10 +316,13 @@
     "2": 318
    },
    "status_0_and_finite": 70081,
-   "median_finite_mV": 0.745955,
+   "valid_and_finite": 70081,
+   "finite_values_at_invalid_vertices": 318,
+   "median_valid_mV": 0.749771,
+   "min_valid_mV": 0.037181,
+   "max_valid_mV": 15.367665,
    "median_status_0_mV": 0.749771,
-   "min_mV": 0.037181,
-   "max_mV": 15.367665,
+   "median_all_finite_mV": 0.745955,
    "values_not_positive": 0,
    "surface_cm2": 283.9816177988044,
    "label_check": null,
@@ -315,33 +330,7 @@
     "present": false
    },
    "areas_cm2_numpy": {
-    "as_served": {
-     "unmasked": {
-      "triangle_mean": [
-       103.435119776669,
-       106.29050331671223,
-       74.25599470542316
-      ],
-      "openep": [
-       103.435119776669,
-       106.29050331671223,
-       74.25599470542316
-      ],
-      "piecewise_linear": [
-       104.08075488975913,
-       105.68810992594739,
-       74.21275298309655
-      ],
-      "vertices_retained": 70399,
-      "faces_complete": 140794,
-      "faces_partial": 0,
-      "faces_with_mean_on_a_threshold": 0,
-      "area_complete_faces_cm2": 283.9816177988044,
-      "area_partial_faces_cm2": 0.0
-     },
-     "5mm": "not available: the export has no point table"
-    },
-    "status_0_only": {
+    "valid_vertices": {
      "unmasked": {
       "triangle_mean": [
        102.60745713841688,
@@ -367,17 +356,63 @@
      },
      "5mm": "not available: the export has no point table"
     },
-    "rule_differences_as_served": {
+    "if_status_were_ignored": {
+     "unmasked": {
+      "triangle_mean": [
+       103.435119776669,
+       106.29050331671223,
+       74.25599470542316
+      ],
+      "openep": [
+       103.435119776669,
+       106.29050331671223,
+       74.25599470542316
+      ],
+      "piecewise_linear": [
+       104.08075488975913,
+       105.68810992594739,
+       74.21275298309655
+      ],
+      "vertices_retained": 70399,
+      "faces_complete": 140794,
+      "faces_partial": 0,
+      "faces_with_mean_on_a_threshold": 0,
+      "area_complete_faces_cm2": 283.9816177988044,
+      "area_partial_faces_cm2": 0.0
+     },
+     "5mm": "not available: the export has no point table"
+    },
+    "effect_of_ignoring_status_cm2": {
+     "unmasked": {
+      "vertices_retained": 318,
+      "triangle_mean": [
+       0.8276626382521215,
+       0.0059326467349194445,
+       0.04755365176121984
+      ],
+      "openep": [
+       1.3364304836453016,
+       0.03827177045374697,
+       0.15121570339121604
+      ],
+      "piecewise_linear": [
+       1.3364304836453016,
+       0.040343832974258476,
+       0.14914364087074716
+      ]
+     }
+    },
+    "rule_differences": {
      "unmasked": {
       "legacy_minus_openep": [
-       0.0,
-       0.0,
-       0.0
+       0.5087678453931801,
+       0.03233912371882752,
+       0.1036620516299962
       ],
       "contour_minus_openep": [
        0.6456351130901368,
-       -0.6023933907648455,
-       -0.04324172232661283
+       -0.6044654532853571,
+       -0.041169659806143954
       ]
      }
     }
@@ -387,6 +422,8 @@
     "unit": "mV",
     "source": "ensite/6.0.0.683129 [DIF: DxL map P-P Voltage (bi); kind from file name and DIF label]",
     "status_valid": 70081,
+    "finite_values_used": 70081,
+    "finite_values_used_equal_valid_and_finite": true,
     "points_imported": 0,
     "point_measurements": {},
     "values_identical_to_file": true
@@ -395,11 +432,16 @@
     "kind": "voltage_bipolar",
     "unit": "mV",
     "source": "ensite/6.0.0.683129 [DIF: DxL map P-P Voltage (bi); kind from file name and DIF label]",
-    "n_valid_as_listed": 70399,
+    "n_valid_as_listed": 70081,
+    "n_valid_as_listed_equals_valid_and_finite": true,
+    "n_status_invalid_as_listed": 318,
+    "n_status_invalid_as_listed_equals_invalid_vertices": true,
+    "min_max_as_listed_equal_valid_range": true,
+    "raw_mesh_says_status_mask_applied": false,
     "is_primary_field_of_its_map": true,
     "points_listed": 0,
     "points_in_raw_mesh": 0,
-    "raw_mesh_load_s": 3.113,
+    "raw_mesh_load_s": 2.8,
     "vertices_max_abs_diff_mm": 0.0,
     "triangles_identical": true,
     "values_max_abs_diff": 0.0,
@@ -407,39 +449,39 @@
     "latency_ms": {
      "triangle_mean|None": {
       "n": 5,
-      "median": 889.8,
-      "min": 752.7,
-      "max": 937.8
+      "median": 687.1,
+      "min": 582.9,
+      "max": 779.1
      },
      "openep|None": {
       "n": 5,
-      "median": 826.4,
-      "min": 716.0,
-      "max": 1031.2
+      "median": 575.5,
+      "min": 572.7,
+      "max": 674.3
      },
      "piecewise_linear|None": {
       "n": 5,
-      "median": 703.3,
-      "min": 620.8,
-      "max": 741.1
+      "median": 707.9,
+      "min": 659.3,
+      "max": 830.0
      },
      "triangle_mean|5.0": {
       "n": 5,
-      "median": 795.9,
-      "min": 591.9,
-      "max": 866.6
+      "median": 722.4,
+      "min": 641.5,
+      "max": 788.9
      },
      "openep|5.0": {
       "n": 5,
-      "median": 740.9,
-      "min": 712.6,
-      "max": 851.4
+      "median": 617.6,
+      "min": 585.6,
+      "max": 761.1
      },
      "piecewise_linear|5.0": {
       "n": 5,
-      "median": 753.3,
-      "min": 704.4,
-      "max": 865.9
+      "median": 637.9,
+      "min": 595.4,
+      "max": 762.9
      }
     },
     "area_responses_identical_on_repeat": true
@@ -447,81 +489,81 @@
    "areas_cm2_by_route": {
     "triangle_mean|None": {
      "numpy": [
-      103.43512,
-      106.290503,
-      74.255995
+      102.607457,
+      106.284571,
+      74.208441
      ],
      "memory": [
-      103.43512,
-      106.290503,
-      74.255995
+      102.607457,
+      106.284571,
+      74.208441
      ],
      "rest": [
-      103.43512,
-      106.290503,
-      74.255995
+      102.607457,
+      106.284571,
+      74.208441
      ],
      "mask_applied": false
     },
     "openep|None": {
      "numpy": [
-      103.43512,
-      106.290503,
-      74.255995
+      102.098689,
+      106.252232,
+      74.104779
      ],
      "memory": [
-      103.43512,
-      106.290503,
-      74.255995
+      102.098689,
+      106.252232,
+      74.104779
      ],
      "rest": [
-      103.43512,
-      106.290503,
-      74.255995
+      102.098689,
+      106.252232,
+      74.104779
      ],
      "mask_applied": false
     },
     "piecewise_linear|None": {
      "numpy": [
-      104.080755,
-      105.68811,
-      74.212753
+      102.744324,
+      105.647766,
+      74.063609
      ],
      "memory": [
-      104.080755,
-      105.68811,
-      74.212753
+      102.744324,
+      105.647766,
+      74.063609
      ],
      "rest": [
-      104.080755,
-      105.68811,
-      74.212753
+      102.744324,
+      105.647766,
+      74.063609
      ],
      "mask_applied": false
     },
     "triangle_mean|5.0": {
      "rest": [
-      103.43512,
-      106.290503,
-      74.255995
+      102.607457,
+      106.284571,
+      74.208441
      ],
      "mask_applied": false,
      "equals_unmasked_response": true
     },
     "openep|5.0": {
      "rest": [
-      103.43512,
-      106.290503,
-      74.255995
+      102.098689,
+      106.252232,
+      74.104779
      ],
      "mask_applied": false,
      "equals_unmasked_response": true
     },
     "piecewise_linear|5.0": {
      "rest": [
-      104.080755,
-      105.68811,
-      74.212753
+      102.744324,
+      105.647766,
+      74.063609
      ],
      "mask_applied": false,
      "equals_unmasked_response": true
@@ -530,13 +572,13 @@
    "area_agreement_max_abs_diff_cm2": {
     "values_compared": 9,
     "rest_vs_memory": 0.0,
-    "memory_vs_numpy": 1.3358203432289883e-12,
-    "rest_vs_numpy": 1.3358203432289883e-12
+    "memory_vs_numpy": 1.3073986337985843e-12,
+    "rest_vs_numpy": 1.3073986337985843e-12
    },
    "surface_cm2_reader": 283.9816177988044,
    "surface_cm2_abs_diff": 0.0,
    "openep": {
-    "export_wall_s": 3.527,
+    "export_wall_s": 3.615,
     "file_mib": 10.41,
     "X": [
      70399,
@@ -554,13 +596,34 @@
     ],
     "column": "surface.act_bip(:,2)",
     "finite_values": 70081,
-    "finite_values_equal_status_0_count": true,
-    "finite_only_where_status_0": true,
+    "finite_values_equal_valid_count": true,
+    "finite_exactly_at_valid_vertices": true,
     "max_abs_diff_to_file_where_finite": 0.0,
     "egmX_shape": [
      0
     ],
-    "electric_voltages_bipolar_finite": 0
+    "electric_voltages_bipolar_finite": 0,
+    "areas_cm2_from_the_file": {
+     "triangle_mean": [
+      102.607457,
+      106.284571,
+      74.208441
+     ],
+     "openep": [
+      102.098689,
+      106.252232,
+      74.104779
+     ],
+     "piecewise_linear": [
+      102.744324,
+      105.647766,
+      74.063609
+     ]
+    },
+    "rest_unmasked_vs_areas_from_the_file": {
+     "values_compared": 9,
+     "max_abs_diff_cm2": 1.3073986337985843e-12
+    }
    }
   },
   {
@@ -577,10 +640,13 @@
     "2": 228
    },
    "status_0_and_finite": 70171,
-   "median_finite_mV": 3.695598,
+   "valid_and_finite": 70171,
+   "finite_values_at_invalid_vertices": 228,
+   "median_valid_mV": 3.702835,
+   "min_valid_mV": 0.763769,
+   "max_valid_mV": 13.307135,
    "median_status_0_mV": 3.702835,
-   "min_mV": 0.763769,
-   "max_mV": 13.307135,
+   "median_all_finite_mV": 3.695598,
    "values_not_positive": 0,
    "surface_cm2": 283.9816177988044,
    "label_check": null,
@@ -593,6 +659,8 @@
     "unit": "mV",
     "source": "ensite/6.0.0.683129 [DIF: DxL map P-P Voltage (uni); kind from file name and DIF label]",
     "status_valid": 70171,
+    "finite_values_used": 70171,
+    "finite_values_used_equal_valid_and_finite": true,
     "points_imported": 0,
     "point_measurements": {},
     "values_identical_to_file": true
@@ -601,18 +669,23 @@
     "kind": "voltage_unipolar",
     "unit": "mV",
     "source": "ensite/6.0.0.683129 [DIF: DxL map P-P Voltage (uni); kind from file name and DIF label]",
-    "n_valid_as_listed": 70399,
+    "n_valid_as_listed": 70171,
+    "n_valid_as_listed_equals_valid_and_finite": true,
+    "n_status_invalid_as_listed": 228,
+    "n_status_invalid_as_listed_equals_invalid_vertices": true,
+    "min_max_as_listed_equal_valid_range": true,
+    "raw_mesh_says_status_mask_applied": false,
     "is_primary_field_of_its_map": false,
     "points_listed": 0,
     "points_in_raw_mesh": 0,
-    "raw_mesh_load_s": 3.113,
+    "raw_mesh_load_s": 2.8,
     "vertices_max_abs_diff_mm": 0.0,
     "triangles_identical": true,
     "values_max_abs_diff": 0.0,
     "status_mask_identical": true
    },
    "openep": {
-    "export_wall_s": 3.527,
+    "export_wall_s": 3.615,
     "file_mib": 10.41,
     "X": [
      70399,
@@ -630,8 +703,8 @@
     ],
     "column": "surface.uni_imp_frc(:,1)",
     "finite_values": 70171,
-    "finite_values_equal_status_0_count": true,
-    "finite_only_where_status_0": true,
+    "finite_values_equal_valid_count": true,
+    "finite_exactly_at_valid_vertices": true,
     "max_abs_diff_to_file_where_finite": 0.0,
     "egmX_shape": [
      0
@@ -653,10 +726,13 @@
     "2": 41305
    },
    "status_0_and_finite": 29094,
-   "median_finite_mV": 1.242485,
+   "valid_and_finite": 29094,
+   "finite_values_at_invalid_vertices": 41305,
+   "median_valid_mV": 0.534971,
+   "min_valid_mV": 0.014122,
+   "max_valid_mV": 5.179392,
    "median_status_0_mV": 0.534971,
-   "min_mV": 0.014122,
-   "max_mV": 5.179392,
+   "median_all_finite_mV": 1.242485,
    "values_not_positive": 0,
    "surface_cm2": 283.9816177988044,
    "label_check": null,
@@ -664,33 +740,7 @@
     "present": false
    },
    "areas_cm2_numpy": {
-    "as_served": {
-     "unmasked": {
-      "triangle_mean": [
-       79.6178954793834,
-       67.7822607030606,
-       136.5814616163604
-      ],
-      "openep": [
-       79.6178954793834,
-       67.7822607030606,
-       136.5814616163604
-      ],
-      "piecewise_linear": [
-       79.80808564071314,
-       68.08491885211255,
-       136.08861330597836
-      ],
-      "vertices_retained": 70399,
-      "faces_complete": 140794,
-      "faces_partial": 0,
-      "faces_with_mean_on_a_threshold": 0,
-      "area_complete_faces_cm2": 283.9816177988044,
-      "area_partial_faces_cm2": 0.0
-     },
-     "5mm": "not available: the export has no point table"
-    },
-    "status_0_only": {
+    "valid_vertices": {
      "unmasked": {
       "triangle_mean": [
        56.52435507809892,
@@ -716,17 +766,63 @@
      },
      "5mm": "not available: the export has no point table"
     },
-    "rule_differences_as_served": {
+    "if_status_were_ignored": {
+     "unmasked": {
+      "triangle_mean": [
+       79.6178954793834,
+       67.7822607030606,
+       136.5814616163604
+      ],
+      "openep": [
+       79.6178954793834,
+       67.7822607030606,
+       136.5814616163604
+      ],
+      "piecewise_linear": [
+       79.80808564071314,
+       68.08491885211255,
+       136.08861330597836
+      ],
+      "vertices_retained": 70399,
+      "faces_complete": 140794,
+      "faces_partial": 0,
+      "faces_with_mean_on_a_threshold": 0,
+      "area_complete_faces_cm2": 283.9816177988044,
+      "area_partial_faces_cm2": 0.0
+     },
+     "5mm": "not available: the export has no point table"
+    },
+    "effect_of_ignoring_status_cm2": {
+     "unmasked": {
+      "vertices_retained": 41305,
+      "triangle_mean": [
+       23.093540401284486,
+       13.21365265587022,
+       127.9847214884914
+      ],
+      "openep": [
+       24.53568631347894,
+       14.37186316363021,
+       128.14384810850424
+      ],
+      "piecewise_linear": [
+       24.622683684297407,
+       14.778834317768649,
+       127.64987958354706
+      ]
+     }
+    },
+    "rule_differences": {
      "unmasked": {
       "legacy_minus_openep": [
-       0.0,
-       0.0,
-       0.0
+       1.442145912194455,
+       1.1582105077599891,
+       0.1591266200128345
       ],
       "contour_minus_openep": [
-       0.19019016132973832,
-       0.30265814905195043,
-       -0.492848310382044
+       0.10319279051127239,
+       -0.10431300508648889,
+       0.001120214575133005
       ]
      }
     }
@@ -736,6 +832,8 @@
     "unit": "mV",
     "source": "ensite/6.0.0.683129 [DIF: DxL map P-P Voltage (bi); kind from file name and DIF label]",
     "status_valid": 29094,
+    "finite_values_used": 29094,
+    "finite_values_used_equal_valid_and_finite": true,
     "points_imported": 0,
     "point_measurements": {},
     "values_identical_to_file": true
@@ -744,11 +842,16 @@
     "kind": "voltage_bipolar",
     "unit": "mV",
     "source": "ensite/6.0.0.683129 [DIF: DxL map P-P Voltage (bi); kind from file name and DIF label]",
-    "n_valid_as_listed": 70399,
+    "n_valid_as_listed": 29094,
+    "n_valid_as_listed_equals_valid_and_finite": true,
+    "n_status_invalid_as_listed": 41305,
+    "n_status_invalid_as_listed_equals_invalid_vertices": true,
+    "min_max_as_listed_equal_valid_range": true,
+    "raw_mesh_says_status_mask_applied": false,
     "is_primary_field_of_its_map": true,
     "points_listed": 0,
     "points_in_raw_mesh": 0,
-    "raw_mesh_load_s": 2.537,
+    "raw_mesh_load_s": 2.837,
     "vertices_max_abs_diff_mm": 0.0,
     "triangles_identical": true,
     "values_max_abs_diff": 0.0,
@@ -756,39 +859,39 @@
     "latency_ms": {
      "triangle_mean|None": {
       "n": 5,
-      "median": 825.6,
-      "min": 585.5,
-      "max": 875.1
+      "median": 722.4,
+      "min": 636.7,
+      "max": 881.1
      },
      "openep|None": {
       "n": 5,
-      "median": 698.7,
-      "min": 671.4,
-      "max": 901.0
+      "median": 695.5,
+      "min": 580.3,
+      "max": 781.0
      },
      "piecewise_linear|None": {
       "n": 5,
-      "median": 716.1,
-      "min": 606.4,
-      "max": 817.3
+      "median": 634.1,
+      "min": 617.7,
+      "max": 819.6
      },
      "triangle_mean|5.0": {
       "n": 5,
-      "median": 673.9,
-      "min": 634.3,
-      "max": 763.3
+      "median": 649.9,
+      "min": 605.6,
+      "max": 733.9
      },
      "openep|5.0": {
       "n": 5,
-      "median": 758.4,
-      "min": 673.3,
-      "max": 881.8
+      "median": 645.8,
+      "min": 560.9,
+      "max": 843.1
      },
      "piecewise_linear|5.0": {
       "n": 5,
-      "median": 663.4,
-      "min": 650.9,
-      "max": 846.0
+      "median": 666.4,
+      "min": 598.0,
+      "max": 777.8
      }
     },
     "area_responses_identical_on_repeat": true
@@ -796,81 +899,81 @@
    "areas_cm2_by_route": {
     "triangle_mean|None": {
      "numpy": [
-      79.617895,
-      67.782261,
-      136.581462
+      56.524355,
+      54.568608,
+      8.59674
      ],
      "memory": [
-      79.617895,
-      67.782261,
-      136.581462
+      56.524355,
+      54.568608,
+      8.59674
      ],
      "rest": [
-      79.617895,
-      67.782261,
-      136.581462
+      56.524355,
+      54.568608,
+      8.59674
      ],
      "mask_applied": false
     },
     "openep|None": {
      "numpy": [
-      79.617895,
-      67.782261,
-      136.581462
+      55.082209,
+      53.410398,
+      8.437614
      ],
      "memory": [
-      79.617895,
-      67.782261,
-      136.581462
+      55.082209,
+      53.410398,
+      8.437614
      ],
      "rest": [
-      79.617895,
-      67.782261,
-      136.581462
+      55.082209,
+      53.410398,
+      8.437614
      ],
      "mask_applied": false
     },
     "piecewise_linear|None": {
      "numpy": [
-      79.808086,
-      68.084919,
-      136.088613
+      55.185402,
+      53.306085,
+      8.438734
      ],
      "memory": [
-      79.808086,
-      68.084919,
-      136.088613
+      55.185402,
+      53.306085,
+      8.438734
      ],
      "rest": [
-      79.808086,
-      68.084919,
-      136.088613
+      55.185402,
+      53.306085,
+      8.438734
      ],
      "mask_applied": false
     },
     "triangle_mean|5.0": {
      "rest": [
-      79.617895,
-      67.782261,
-      136.581462
+      56.524355,
+      54.568608,
+      8.59674
      ],
      "mask_applied": false,
      "equals_unmasked_response": true
     },
     "openep|5.0": {
      "rest": [
-      79.617895,
-      67.782261,
-      136.581462
+      55.082209,
+      53.410398,
+      8.437614
      ],
      "mask_applied": false,
      "equals_unmasked_response": true
     },
     "piecewise_linear|5.0": {
      "rest": [
-      79.808086,
-      68.084919,
-      136.088613
+      55.185402,
+      53.306085,
+      8.438734
      ],
      "mask_applied": false,
      "equals_unmasked_response": true
@@ -879,13 +982,13 @@
    "area_agreement_max_abs_diff_cm2": {
     "values_compared": 9,
     "rest_vs_memory": 0.0,
-    "memory_vs_numpy": 1.9895196601282805e-13,
-    "rest_vs_numpy": 1.9895196601282805e-13
+    "memory_vs_numpy": 1.1368683772161603e-13,
+    "rest_vs_numpy": 1.1368683772161603e-13
    },
    "surface_cm2_reader": 283.9816177988044,
    "surface_cm2_abs_diff": 0.0,
    "openep": {
-    "export_wall_s": 3.769,
+    "export_wall_s": 3.321,
     "file_mib": 10.41,
     "X": [
      70399,
@@ -903,13 +1006,34 @@
     ],
     "column": "surface.act_bip(:,2)",
     "finite_values": 29094,
-    "finite_values_equal_status_0_count": true,
-    "finite_only_where_status_0": true,
+    "finite_values_equal_valid_count": true,
+    "finite_exactly_at_valid_vertices": true,
     "max_abs_diff_to_file_where_finite": 0.0,
     "egmX_shape": [
      0
     ],
-    "electric_voltages_bipolar_finite": 0
+    "electric_voltages_bipolar_finite": 0,
+    "areas_cm2_from_the_file": {
+     "triangle_mean": [
+      56.524355,
+      54.568608,
+      8.59674
+     ],
+     "openep": [
+      55.082209,
+      53.410398,
+      8.437614
+     ],
+     "piecewise_linear": [
+      55.185402,
+      53.306085,
+      8.438734
+     ]
+    },
+    "rest_unmasked_vs_areas_from_the_file": {
+     "values_compared": 9,
+     "max_abs_diff_cm2": 1.1368683772161603e-13
+    }
    }
   },
   {
@@ -926,10 +1050,13 @@
     "2": 41160
    },
    "status_0_and_finite": 29239,
-   "median_finite_mV": 4.286,
+   "valid_and_finite": 29239,
+   "finite_values_at_invalid_vertices": 41160,
+   "median_valid_mV": 2.302885,
+   "min_valid_mV": 0.446427,
+   "max_valid_mV": 6.559609,
    "median_status_0_mV": 2.302885,
-   "min_mV": 0.446427,
-   "max_mV": 6.559609,
+   "median_all_finite_mV": 4.286,
    "values_not_positive": 0,
    "surface_cm2": 283.9816177988044,
    "label_check": null,
@@ -942,6 +1069,8 @@
     "unit": "mV",
     "source": "ensite/6.0.0.683129 [DIF: DxL map P-P Voltage (uni); kind from file name and DIF label]",
     "status_valid": 29239,
+    "finite_values_used": 29239,
+    "finite_values_used_equal_valid_and_finite": true,
     "points_imported": 0,
     "point_measurements": {},
     "values_identical_to_file": true
@@ -950,18 +1079,23 @@
     "kind": "voltage_unipolar",
     "unit": "mV",
     "source": "ensite/6.0.0.683129 [DIF: DxL map P-P Voltage (uni); kind from file name and DIF label]",
-    "n_valid_as_listed": 70399,
+    "n_valid_as_listed": 29239,
+    "n_valid_as_listed_equals_valid_and_finite": true,
+    "n_status_invalid_as_listed": 41160,
+    "n_status_invalid_as_listed_equals_invalid_vertices": true,
+    "min_max_as_listed_equal_valid_range": true,
+    "raw_mesh_says_status_mask_applied": false,
     "is_primary_field_of_its_map": false,
     "points_listed": 0,
     "points_in_raw_mesh": 0,
-    "raw_mesh_load_s": 2.537,
+    "raw_mesh_load_s": 2.837,
     "vertices_max_abs_diff_mm": 0.0,
     "triangles_identical": true,
     "values_max_abs_diff": 0.0,
     "status_mask_identical": true
    },
    "openep": {
-    "export_wall_s": 3.769,
+    "export_wall_s": 3.321,
     "file_mib": 10.41,
     "X": [
      70399,
@@ -979,8 +1113,8 @@
     ],
     "column": "surface.uni_imp_frc(:,1)",
     "finite_values": 29239,
-    "finite_values_equal_status_0_count": true,
-    "finite_only_where_status_0": true,
+    "finite_values_equal_valid_count": true,
+    "finite_exactly_at_valid_vertices": true,
     "max_abs_diff_to_file_where_finite": 0.0,
     "egmX_shape": [
      0
@@ -1002,10 +1136,13 @@
     "2": 12911
    },
    "status_0_and_finite": 57488,
-   "median_finite_mV": 0.753545,
+   "valid_and_finite": 57488,
+   "finite_values_at_invalid_vertices": 12911,
+   "median_valid_mV": 0.6848,
+   "min_valid_mV": 0.03165,
+   "max_valid_mV": 15.054893,
    "median_status_0_mV": 0.6848,
-   "min_mV": 0.03165,
-   "max_mV": 15.054893,
+   "median_all_finite_mV": 0.753545,
    "values_not_positive": 0,
    "surface_cm2": 283.9816177988044,
    "label_check": null,
@@ -1013,33 +1150,7 @@
     "present": false
    },
    "areas_cm2_numpy": {
-    "as_served": {
-     "unmasked": {
-      "triangle_mean": [
-       109.61748667490512,
-       109.54137497064761,
-       64.82275615325166
-      ],
-      "openep": [
-       109.61748667490512,
-       109.54137497064761,
-       64.82275615325166
-      ],
-      "piecewise_linear": [
-       110.14622114046061,
-       109.21744291998105,
-       64.6179537383625
-      ],
-      "vertices_retained": 70399,
-      "faces_complete": 140794,
-      "faces_partial": 0,
-      "faces_with_mean_on_a_threshold": 0,
-      "area_complete_faces_cm2": 283.9816177988044,
-      "area_partial_faces_cm2": 0.0
-     },
-     "5mm": "not available: the export has no point table"
-    },
-    "status_0_only": {
+    "valid_vertices": {
      "unmasked": {
       "triangle_mean": [
        96.83901140792824,
@@ -1065,17 +1176,63 @@
      },
      "5mm": "not available: the export has no point table"
     },
-    "rule_differences_as_served": {
+    "if_status_were_ignored": {
+     "unmasked": {
+      "triangle_mean": [
+       109.61748667490512,
+       109.54137497064761,
+       64.82275615325166
+      ],
+      "openep": [
+       109.61748667490512,
+       109.54137497064761,
+       64.82275615325166
+      ],
+      "piecewise_linear": [
+       110.14622114046061,
+       109.21744291998105,
+       64.6179537383625
+      ],
+      "vertices_retained": 70399,
+      "faces_complete": 140794,
+      "faces_partial": 0,
+      "faces_with_mean_on_a_threshold": 0,
+      "area_complete_faces_cm2": 283.9816177988044,
+      "area_partial_faces_cm2": 0.0
+     },
+     "5mm": "not available: the export has no point table"
+    },
+    "effect_of_ignoring_status_cm2": {
+     "unmasked": {
+      "vertices_retained": 12911,
+      "triangle_mean": [
+       12.778475266976884,
+       20.607791339364525,
+       15.270605369864
+      ],
+      "openep": [
+       14.238396472810663,
+       22.809908557323638,
+       16.433447929161204
+      ],
+      "piecewise_linear": [
+       14.32958508668517,
+       22.894361950682992,
+       16.25780592192708
+      ]
+     }
+    },
+    "rule_differences": {
      "unmasked": {
       "legacy_minus_openep": [
-       0.0,
-       0.0,
-       0.0
+       1.4599212058337798,
+       2.2021172179591133,
+       1.1628425592972036
       ],
       "contour_minus_openep": [
-       0.5287344655554875,
-       -0.3239320506665564,
-       -0.2048024148891585
+       0.43754585168098004,
+       -0.40838544402591026,
+       -0.02916040765503425
       ]
      }
     }
@@ -1085,6 +1242,8 @@
     "unit": "mV",
     "source": "ensite/6.0.0.683129 [DIF: DxL map P-P Voltage (bi); kind from file name and DIF label]",
     "status_valid": 57488,
+    "finite_values_used": 57488,
+    "finite_values_used_equal_valid_and_finite": true,
     "points_imported": 0,
     "point_measurements": {},
     "values_identical_to_file": true
@@ -1093,11 +1252,16 @@
     "kind": "voltage_bipolar",
     "unit": "mV",
     "source": "ensite/6.0.0.683129 [DIF: DxL map P-P Voltage (bi); kind from file name and DIF label]",
-    "n_valid_as_listed": 70399,
+    "n_valid_as_listed": 57488,
+    "n_valid_as_listed_equals_valid_and_finite": true,
+    "n_status_invalid_as_listed": 12911,
+    "n_status_invalid_as_listed_equals_invalid_vertices": true,
+    "min_max_as_listed_equal_valid_range": true,
+    "raw_mesh_says_status_mask_applied": false,
     "is_primary_field_of_its_map": true,
     "points_listed": 0,
     "points_in_raw_mesh": 0,
-    "raw_mesh_load_s": 2.701,
+    "raw_mesh_load_s": 2.272,
     "vertices_max_abs_diff_mm": 0.0,
     "triangles_identical": true,
     "values_max_abs_diff": 0.0,
@@ -1105,39 +1269,39 @@
     "latency_ms": {
      "triangle_mean|None": {
       "n": 5,
-      "median": 777.3,
-      "min": 668.5,
-      "max": 797.6
+      "median": 689.6,
+      "min": 632.6,
+      "max": 755.6
      },
      "openep|None": {
       "n": 5,
-      "median": 678.2,
-      "min": 559.2,
-      "max": 817.2
+      "median": 563.2,
+      "min": 531.5,
+      "max": 582.3
      },
      "piecewise_linear|None": {
       "n": 5,
-      "median": 841.5,
-      "min": 624.4,
-      "max": 861.1
+      "median": 633.6,
+      "min": 587.0,
+      "max": 755.5
      },
      "triangle_mean|5.0": {
       "n": 5,
-      "median": 598.1,
-      "min": 586.5,
-      "max": 736.2
+      "median": 768.3,
+      "min": 599.9,
+      "max": 845.7
      },
      "openep|5.0": {
       "n": 5,
-      "median": 681.5,
-      "min": 570.5,
-      "max": 752.5
+      "median": 563.5,
+      "min": 552.6,
+      "max": 708.9
      },
      "piecewise_linear|5.0": {
       "n": 5,
-      "median": 696.3,
-      "min": 671.8,
-      "max": 848.5
+      "median": 583.5,
+      "min": 571.6,
+      "max": 852.4
      }
     },
     "area_responses_identical_on_repeat": true
@@ -1145,81 +1309,81 @@
    "areas_cm2_by_route": {
     "triangle_mean|None": {
      "numpy": [
-      109.617487,
-      109.541375,
-      64.822756
+      96.839011,
+      88.933584,
+      49.552151
      ],
      "memory": [
-      109.617487,
-      109.541375,
-      64.822756
+      96.839011,
+      88.933584,
+      49.552151
      ],
      "rest": [
-      109.617487,
-      109.541375,
-      64.822756
+      96.839011,
+      88.933584,
+      49.552151
      ],
      "mask_applied": false
     },
     "openep|None": {
      "numpy": [
-      109.617487,
-      109.541375,
-      64.822756
+      95.37909,
+      86.731466,
+      48.389308
      ],
      "memory": [
-      109.617487,
-      109.541375,
-      64.822756
+      95.37909,
+      86.731466,
+      48.389308
      ],
      "rest": [
-      109.617487,
-      109.541375,
-      64.822756
+      95.37909,
+      86.731466,
+      48.389308
      ],
      "mask_applied": false
     },
     "piecewise_linear|None": {
      "numpy": [
-      110.146221,
-      109.217443,
-      64.617954
+      95.816636,
+      86.323081,
+      48.360148
      ],
      "memory": [
-      110.146221,
-      109.217443,
-      64.617954
+      95.816636,
+      86.323081,
+      48.360148
      ],
      "rest": [
-      110.146221,
-      109.217443,
-      64.617954
+      95.816636,
+      86.323081,
+      48.360148
      ],
      "mask_applied": false
     },
     "triangle_mean|5.0": {
      "rest": [
-      109.617487,
-      109.541375,
-      64.822756
+      96.839011,
+      88.933584,
+      49.552151
      ],
      "mask_applied": false,
      "equals_unmasked_response": true
     },
     "openep|5.0": {
      "rest": [
-      109.617487,
-      109.541375,
-      64.822756
+      95.37909,
+      86.731466,
+      48.389308
      ],
      "mask_applied": false,
      "equals_unmasked_response": true
     },
     "piecewise_linear|5.0": {
      "rest": [
-      110.146221,
-      109.217443,
-      64.617954
+      95.816636,
+      86.323081,
+      48.360148
      ],
      "mask_applied": false,
      "equals_unmasked_response": true
@@ -1228,13 +1392,13 @@
    "area_agreement_max_abs_diff_cm2": {
     "values_compared": 9,
     "rest_vs_memory": 0.0,
-    "memory_vs_numpy": 5.115907697472721e-13,
-    "rest_vs_numpy": 5.115907697472721e-13
+    "memory_vs_numpy": 2.913225216616411e-13,
+    "rest_vs_numpy": 2.913225216616411e-13
    },
    "surface_cm2_reader": 283.9816177988044,
    "surface_cm2_abs_diff": 0.0,
    "openep": {
-    "export_wall_s": 3.588,
+    "export_wall_s": 3.254,
     "file_mib": 10.41,
     "X": [
      70399,
@@ -1252,13 +1416,34 @@
     ],
     "column": "surface.act_bip(:,2)",
     "finite_values": 57488,
-    "finite_values_equal_status_0_count": true,
-    "finite_only_where_status_0": true,
+    "finite_values_equal_valid_count": true,
+    "finite_exactly_at_valid_vertices": true,
     "max_abs_diff_to_file_where_finite": 0.0,
     "egmX_shape": [
      0
     ],
-    "electric_voltages_bipolar_finite": 0
+    "electric_voltages_bipolar_finite": 0,
+    "areas_cm2_from_the_file": {
+     "triangle_mean": [
+      96.839011,
+      88.933584,
+      49.552151
+     ],
+     "openep": [
+      95.37909,
+      86.731466,
+      48.389308
+     ],
+     "piecewise_linear": [
+      95.816636,
+      86.323081,
+      48.360148
+     ]
+    },
+    "rest_unmasked_vs_areas_from_the_file": {
+     "values_compared": 9,
+     "max_abs_diff_cm2": 2.913225216616411e-13
+    }
    }
   },
   {
@@ -1275,10 +1460,13 @@
     "2": 12111
    },
    "status_0_and_finite": 58288,
-   "median_finite_mV": 4.805623,
+   "valid_and_finite": 58288,
+   "finite_values_at_invalid_vertices": 12111,
+   "median_valid_mV": 4.85056,
+   "min_valid_mV": 1.330787,
+   "max_valid_mV": 17.32243,
    "median_status_0_mV": 4.85056,
-   "min_mV": 1.330787,
-   "max_mV": 17.32243,
+   "median_all_finite_mV": 4.805623,
    "values_not_positive": 0,
    "surface_cm2": 283.9816177988044,
    "label_check": null,
@@ -1291,6 +1479,8 @@
     "unit": "mV",
     "source": "ensite/6.0.0.683129 [DIF: DxL map P-P Voltage (uni); kind from file name and DIF label]",
     "status_valid": 58288,
+    "finite_values_used": 58288,
+    "finite_values_used_equal_valid_and_finite": true,
     "points_imported": 0,
     "point_measurements": {},
     "values_identical_to_file": true
@@ -1299,18 +1489,23 @@
     "kind": "voltage_unipolar",
     "unit": "mV",
     "source": "ensite/6.0.0.683129 [DIF: DxL map P-P Voltage (uni); kind from file name and DIF label]",
-    "n_valid_as_listed": 70399,
+    "n_valid_as_listed": 58288,
+    "n_valid_as_listed_equals_valid_and_finite": true,
+    "n_status_invalid_as_listed": 12111,
+    "n_status_invalid_as_listed_equals_invalid_vertices": true,
+    "min_max_as_listed_equal_valid_range": true,
+    "raw_mesh_says_status_mask_applied": false,
     "is_primary_field_of_its_map": false,
     "points_listed": 0,
     "points_in_raw_mesh": 0,
-    "raw_mesh_load_s": 2.701,
+    "raw_mesh_load_s": 2.272,
     "vertices_max_abs_diff_mm": 0.0,
     "triangles_identical": true,
     "values_max_abs_diff": 0.0,
     "status_mask_identical": true
    },
    "openep": {
-    "export_wall_s": 3.588,
+    "export_wall_s": 3.254,
     "file_mib": 10.41,
     "X": [
      70399,
@@ -1328,8 +1523,8 @@
     ],
     "column": "surface.uni_imp_frc(:,1)",
     "finite_values": 58288,
-    "finite_values_equal_status_0_count": true,
-    "finite_only_where_status_0": true,
+    "finite_values_equal_valid_count": true,
+    "finite_exactly_at_valid_vertices": true,
     "max_abs_diff_to_file_where_finite": 0.0,
     "egmX_shape": [
      0
@@ -1351,10 +1546,13 @@
     "2": 2196
    },
    "status_0_and_finite": 68203,
-   "median_finite_mV": 0.416816,
+   "valid_and_finite": 68203,
+   "finite_values_at_invalid_vertices": 2196,
+   "median_valid_mV": 0.435934,
+   "min_valid_mV": 0.012751,
+   "max_valid_mV": 8.383364,
    "median_status_0_mV": 0.435934,
-   "min_mV": 0.012751,
-   "max_mV": 8.383364,
+   "median_all_finite_mV": 0.416816,
    "values_not_positive": 0,
    "surface_cm2": 283.9816177988044,
    "label_check": null,
@@ -1362,33 +1560,7 @@
     "present": false
    },
    "areas_cm2_numpy": {
-    "as_served": {
-     "unmasked": {
-      "triangle_mean": [
-       158.7828444101473,
-       97.42883551246398,
-       27.769937876193104
-      ],
-      "openep": [
-       158.7828444101473,
-       97.42883551246398,
-       27.769937876193104
-      ],
-      "piecewise_linear": [
-       159.00871418044412,
-       97.15863452615466,
-       27.814269092206136
-      ],
-      "vertices_retained": 70399,
-      "faces_complete": 140794,
-      "faces_partial": 0,
-      "faces_with_mean_on_a_threshold": 0,
-      "area_complete_faces_cm2": 283.9816177988044,
-      "area_partial_faces_cm2": 0.0
-     },
-     "5mm": "not available: the export has no point table"
-    },
-    "status_0_only": {
+    "valid_vertices": {
      "unmasked": {
       "triangle_mean": [
        150.56197737691264,
@@ -1414,16 +1586,62 @@
      },
      "5mm": "not available: the export has no point table"
     },
-    "rule_differences_as_served": {
+    "if_status_were_ignored": {
+     "unmasked": {
+      "triangle_mean": [
+       158.7828444101473,
+       97.42883551246398,
+       27.769937876193104
+      ],
+      "openep": [
+       158.7828444101473,
+       97.42883551246398,
+       27.769937876193104
+      ],
+      "piecewise_linear": [
+       159.00871418044412,
+       97.15863452615466,
+       27.814269092206136
+      ],
+      "vertices_retained": 70399,
+      "faces_complete": 140794,
+      "faces_partial": 0,
+      "faces_with_mean_on_a_threshold": 0,
+      "area_complete_faces_cm2": 283.9816177988044,
+      "area_partial_faces_cm2": 0.0
+     },
+     "5mm": "not available: the export has no point table"
+    },
+    "effect_of_ignoring_status_cm2": {
+     "unmasked": {
+      "vertices_retained": 2196,
+      "triangle_mean": [
+       8.220867033234668,
+       0.019478200115074173,
+       0.0
+      ],
+      "openep": [
+       8.96633146725381,
+       0.058985057206470515,
+       0.0
+      ],
+      "piecewise_linear": [
+       8.962857751864988,
+       0.062458772595377354,
+       0.0
+      ]
+     }
+    },
+    "rule_differences": {
      "unmasked": {
       "legacy_minus_openep": [
-       0.0,
-       0.0,
+       0.7454644340191408,
+       0.03950685709139634,
        0.0
       ],
       "contour_minus_openep": [
-       0.22586977029681066,
-       -0.27020098630931955,
+       0.22934348568563223,
+       -0.2736747016982264,
        0.04433121601303114
       ]
      }
@@ -1434,6 +1652,8 @@
     "unit": "mV",
     "source": "ensite/6.0.0.683129 [DIF: DxL map P-P Voltage (bi); kind from file name and DIF label]",
     "status_valid": 68203,
+    "finite_values_used": 68203,
+    "finite_values_used_equal_valid_and_finite": true,
     "points_imported": 0,
     "point_measurements": {},
     "values_identical_to_file": true
@@ -1442,11 +1662,16 @@
     "kind": "voltage_bipolar",
     "unit": "mV",
     "source": "ensite/6.0.0.683129 [DIF: DxL map P-P Voltage (bi); kind from file name and DIF label]",
-    "n_valid_as_listed": 70399,
+    "n_valid_as_listed": 68203,
+    "n_valid_as_listed_equals_valid_and_finite": true,
+    "n_status_invalid_as_listed": 2196,
+    "n_status_invalid_as_listed_equals_invalid_vertices": true,
+    "min_max_as_listed_equal_valid_range": true,
+    "raw_mesh_says_status_mask_applied": false,
     "is_primary_field_of_its_map": true,
     "points_listed": 0,
     "points_in_raw_mesh": 0,
-    "raw_mesh_load_s": 3.081,
+    "raw_mesh_load_s": 2.34,
     "vertices_max_abs_diff_mm": 0.0,
     "triangles_identical": true,
     "values_max_abs_diff": 0.0,
@@ -1454,39 +1679,39 @@
     "latency_ms": {
      "triangle_mean|None": {
       "n": 5,
-      "median": 807.0,
-      "min": 749.5,
-      "max": 1109.9
+      "median": 647.4,
+      "min": 566.9,
+      "max": 949.0
      },
      "openep|None": {
       "n": 5,
-      "median": 671.9,
-      "min": 638.5,
-      "max": 862.0
+      "median": 601.5,
+      "min": 565.9,
+      "max": 751.5
      },
      "piecewise_linear|None": {
       "n": 5,
-      "median": 834.2,
-      "min": 618.8,
-      "max": 867.7
+      "median": 645.1,
+      "min": 569.8,
+      "max": 778.5
      },
      "triangle_mean|5.0": {
       "n": 5,
-      "median": 736.7,
-      "min": 595.0,
-      "max": 811.9
+      "median": 739.0,
+      "min": 647.7,
+      "max": 919.1
      },
      "openep|5.0": {
       "n": 5,
-      "median": 668.0,
-      "min": 560.8,
-      "max": 706.8
+      "median": 574.9,
+      "min": 547.4,
+      "max": 606.5
      },
      "piecewise_linear|5.0": {
       "n": 5,
-      "median": 588.8,
-      "min": 552.5,
-      "max": 854.8
+      "median": 731.8,
+      "min": 551.5,
+      "max": 976.7
      }
     },
     "area_responses_identical_on_repeat": true
@@ -1494,62 +1719,62 @@
    "areas_cm2_by_route": {
     "triangle_mean|None": {
      "numpy": [
-      158.782844,
-      97.428836,
+      150.561977,
+      97.409357,
       27.769938
      ],
      "memory": [
-      158.782844,
-      97.428836,
+      150.561977,
+      97.409357,
       27.769938
      ],
      "rest": [
-      158.782844,
-      97.428836,
+      150.561977,
+      97.409357,
       27.769938
      ],
      "mask_applied": false
     },
     "openep|None": {
      "numpy": [
-      158.782844,
-      97.428836,
+      149.816513,
+      97.36985,
       27.769938
      ],
      "memory": [
-      158.782844,
-      97.428836,
+      149.816513,
+      97.36985,
       27.769938
      ],
      "rest": [
-      158.782844,
-      97.428836,
+      149.816513,
+      97.36985,
       27.769938
      ],
      "mask_applied": false
     },
     "piecewise_linear|None": {
      "numpy": [
-      159.008714,
-      97.158635,
+      150.045856,
+      97.096176,
       27.814269
      ],
      "memory": [
-      159.008714,
-      97.158635,
+      150.045856,
+      97.096176,
       27.814269
      ],
      "rest": [
-      159.008714,
-      97.158635,
+      150.045856,
+      97.096176,
       27.814269
      ],
      "mask_applied": false
     },
     "triangle_mean|5.0": {
      "rest": [
-      158.782844,
-      97.428836,
+      150.561977,
+      97.409357,
       27.769938
      ],
      "mask_applied": false,
@@ -1557,8 +1782,8 @@
     },
     "openep|5.0": {
      "rest": [
-      158.782844,
-      97.428836,
+      149.816513,
+      97.36985,
       27.769938
      ],
      "mask_applied": false,
@@ -1566,8 +1791,8 @@
     },
     "piecewise_linear|5.0": {
      "rest": [
-      159.008714,
-      97.158635,
+      150.045856,
+      97.096176,
       27.814269
      ],
      "mask_applied": false,
@@ -1577,13 +1802,13 @@
    "area_agreement_max_abs_diff_cm2": {
     "values_compared": 9,
     "rest_vs_memory": 0.0,
-    "memory_vs_numpy": 4.263256414560601e-13,
-    "rest_vs_numpy": 4.263256414560601e-13
+    "memory_vs_numpy": 3.694822225952521e-13,
+    "rest_vs_numpy": 3.694822225952521e-13
    },
    "surface_cm2_reader": 283.9816177988044,
    "surface_cm2_abs_diff": 0.0,
    "openep": {
-    "export_wall_s": 3.622,
+    "export_wall_s": 3.33,
     "file_mib": 10.41,
     "X": [
      70399,
@@ -1601,13 +1826,34 @@
     ],
     "column": "surface.act_bip(:,2)",
     "finite_values": 68203,
-    "finite_values_equal_status_0_count": true,
-    "finite_only_where_status_0": true,
+    "finite_values_equal_valid_count": true,
+    "finite_exactly_at_valid_vertices": true,
     "max_abs_diff_to_file_where_finite": 0.0,
     "egmX_shape": [
      0
     ],
-    "electric_voltages_bipolar_finite": 0
+    "electric_voltages_bipolar_finite": 0,
+    "areas_cm2_from_the_file": {
+     "triangle_mean": [
+      150.561977,
+      97.409357,
+      27.769938
+     ],
+     "openep": [
+      149.816513,
+      97.36985,
+      27.769938
+     ],
+     "piecewise_linear": [
+      150.045856,
+      97.096176,
+      27.814269
+     ]
+    },
+    "rest_unmasked_vs_areas_from_the_file": {
+     "values_compared": 9,
+     "max_abs_diff_cm2": 3.694822225952521e-13
+    }
    }
   },
   {
@@ -1624,10 +1870,13 @@
     "2": 2107
    },
    "status_0_and_finite": 68292,
-   "median_finite_mV": 3.079637,
+   "valid_and_finite": 68292,
+   "finite_values_at_invalid_vertices": 2107,
+   "median_valid_mV": 3.10898,
+   "min_valid_mV": 0.501137,
+   "max_valid_mV": 37.438122,
    "median_status_0_mV": 3.10898,
-   "min_mV": 0.501137,
-   "max_mV": 37.438122,
+   "median_all_finite_mV": 3.079637,
    "values_not_positive": 0,
    "surface_cm2": 283.9816177988044,
    "label_check": null,
@@ -1640,6 +1889,8 @@
     "unit": "mV",
     "source": "ensite/6.0.0.683129 [DIF: DxL map P-P Voltage (uni); kind from file name and DIF label]",
     "status_valid": 68292,
+    "finite_values_used": 68292,
+    "finite_values_used_equal_valid_and_finite": true,
     "points_imported": 0,
     "point_measurements": {},
     "values_identical_to_file": true
@@ -1648,18 +1899,23 @@
     "kind": "voltage_unipolar",
     "unit": "mV",
     "source": "ensite/6.0.0.683129 [DIF: DxL map P-P Voltage (uni); kind from file name and DIF label]",
-    "n_valid_as_listed": 70399,
+    "n_valid_as_listed": 68292,
+    "n_valid_as_listed_equals_valid_and_finite": true,
+    "n_status_invalid_as_listed": 2107,
+    "n_status_invalid_as_listed_equals_invalid_vertices": true,
+    "min_max_as_listed_equal_valid_range": true,
+    "raw_mesh_says_status_mask_applied": false,
     "is_primary_field_of_its_map": false,
     "points_listed": 0,
     "points_in_raw_mesh": 0,
-    "raw_mesh_load_s": 3.081,
+    "raw_mesh_load_s": 2.34,
     "vertices_max_abs_diff_mm": 0.0,
     "triangles_identical": true,
     "values_max_abs_diff": 0.0,
     "status_mask_identical": true
    },
    "openep": {
-    "export_wall_s": 3.622,
+    "export_wall_s": 3.33,
     "file_mib": 10.41,
     "X": [
      70399,
@@ -1677,8 +1933,8 @@
     ],
     "column": "surface.uni_imp_frc(:,1)",
     "finite_values": 68292,
-    "finite_values_equal_status_0_count": true,
-    "finite_only_where_status_0": true,
+    "finite_values_equal_valid_count": true,
+    "finite_exactly_at_valid_vertices": true,
     "max_abs_diff_to_file_where_finite": 0.0,
     "egmX_shape": [
      0
@@ -1689,9 +1945,19 @@
  ],
  "area_agreement_all_surfaces_max_abs_diff_cm2": {
   "rest_vs_memory": 0.0,
-  "memory_vs_numpy": 1.3358203432289883e-12,
-  "rest_vs_numpy": 1.3358203432289883e-12,
+  "memory_vs_numpy": 1.3073986337985843e-12,
+  "rest_vs_numpy": 1.3073986337985843e-12,
   "values_compared": 36
+ },
+ "rest_vs_openep_file_all_surfaces": {
+  "values_compared": 36,
+  "max_abs_diff_cm2": 1.3073986337985843e-12
+ },
+ "scalar_listing_all_arrays": {
+  "arrays": 8,
+  "n_valid_equals_valid_and_finite": 8,
+  "n_status_invalid_equals_invalid_vertices": 8,
+  "min_max_equal_valid_range": 8
  },
  "signals_opt_in": {
   "attempted": false,

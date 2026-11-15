@@ -36,10 +36,19 @@ export labels as bipolar or omnipolar voltage: areas of 0-0.5, 0.5-1.5 and
 table — within 5 mm of an acquired position. For a unipolar array: import and
 medians only.
 
-The areas are given twice. ``as_served`` is what pulse-ep computes: every
-finite vertex value counts, also where ``Map_status`` marks the vertex as
-unsampled. ``status_0_only`` is computed by this script alone after blanking
-every vertex whose status is not 0.
+The export states its ``Map_status`` codes as ``0=good, 1=scar (lowV_id),
+2=unsampled (beyond InterpDist)``. pulse-ep treats a vertex with any code other
+than 0 or 1 as missing in every computation. The areas are therefore given by
+two routes that must agree: as served (in-memory and over REST), and
+``valid_vertices``, computed by this script alone on the arrays of ``raw``
+after blanking every vertex whose status is neither 0 nor 1. A third route
+reads the OpenEP file pulse-ep writes for the map and computes the same areas
+from its bipolar column.
+
+One extra block, ``if_status_were_ignored``, holds what the areas would be if
+every finite value counted, as pulse-ep computed them up to 0.6.0, and
+``effect_of_ignoring_status_cm2`` the difference. Nothing served is compared
+with that block; it states the size of the effect the rule removes.
 
 No file name, folder name, study identifier, map name, label text, coordinate,
 per-point value, date or clock time is written. ``scan`` checks that.
@@ -70,6 +79,10 @@ INTERVALS = [(0.0, 0.5), (0.5, 1.5), (1.5, 1.0e9)]  # mV; the last bound stands 
 INTERVAL_LABELS = ["0-0.5", "0.5-1.5", ">1.5"]
 METHODS = ("triangle_mean", "openep", "piecewise_linear")  # legacy, OpenEP rule, contour
 MASK_MM = 5.0
+#: ``Map_status`` codes of a vertex that carries a measurement, from the comment the export
+#: writes in front of the element: 0=good, 1=scar (lowV_id), 2=unsampled (beyond InterpDist).
+#: Stated here independently of pulse-ep; ``stage_raw`` keeps the comment of each file.
+VALID_STATUS = (0, 1)
 POLARITY_SUFFIX = re.compile(r"[-_ ]?(bi?polar|bipol|bi|uni?polar|unipol|uni)$", re.IGNORECASE)
 LABEL_POLARITY = re.compile(r"\((bi|uni|omni)\)\s*$")
 # File names the console gives every export; anything else may be operator text.
@@ -515,6 +528,7 @@ def stage_numpy(surfaces: list[dict]) -> list[dict]:
     for s in surfaces:
         V, T, D, S = s["V"], s["T"], s["map_data"], s["map_status"]
         status0 = np.ones(len(V), bool) if S is None else S == 0
+        valid = np.ones(len(V), bool) if S is None else np.isin(S, VALID_STATUS)
         finite = np.isfinite(D)
         rec = {
             "dif_label": s["label"],
@@ -529,12 +543,15 @@ def stage_numpy(surfaces: list[dict]) -> list[dict]:
                 str(int(k)): int(v) for k, v in zip(*np.unique(S, return_counts=True), strict=True)
             },
             "status_0_and_finite": int((status0 & finite).sum()),
-            "median_finite_mV": r6(np.median(D[finite])),
+            "valid_and_finite": int((valid & finite).sum()),
+            "finite_values_at_invalid_vertices": int((~valid & finite).sum()),
+            "median_valid_mV": r6(np.median(D[valid & finite])) if (valid & finite).any() else None,
+            "min_valid_mV": r6(D[valid & finite].min()) if (valid & finite).any() else None,
+            "max_valid_mV": r6(D[valid & finite].max()) if (valid & finite).any() else None,
             "median_status_0_mV": r6(np.median(D[status0 & finite]))
             if (status0 & finite).any()
             else None,
-            "min_mV": r6(D[finite].min()),
-            "max_mV": r6(D[finite].max()),
+            "median_all_finite_mV": r6(np.median(D[finite])),
             "values_not_positive": int((D[finite] <= 0).sum()),
             "surface_cm2": float(triangle_areas_cm2(V, T).sum()),
             "label_check": label_check(s),
@@ -580,8 +597,8 @@ def stage_numpy(surfaces: list[dict]) -> list[dict]:
             rec["point_table"] = {"present": False}
         if s["label_polarity"] in ("bipolar", "omnipolar"):
             areas = {
-                "as_served": {"unmasked": numpy_areas(V, T, D)},
-                "status_0_only": {"unmasked": numpy_areas(V, T, D, status0)},
+                "valid_vertices": {"unmasked": numpy_areas(V, T, D, valid)},
+                "if_status_were_ignored": {"unmasked": numpy_areas(V, T, D)},
             }
             if table is not None:
                 located = ~table["no_position"]
@@ -592,14 +609,16 @@ def stage_numpy(surfaces: list[dict]) -> list[dict]:
                 }
                 for key, positions in sets.items():
                     keep = vertex_mask(V, positions, MASK_MM)
-                    areas["as_served"][key] = numpy_areas(V, T, D, keep) | {
-                        "positions": int(len(positions))
+                    areas["valid_vertices"][key] = numpy_areas(V, T, D, keep & valid) | {
+                        "positions": int(len(positions)),
+                        "vertices_within_mask": int(keep.sum()),
                     }
-                    areas["status_0_only"][key] = numpy_areas(V, T, D, keep & status0) | {
-                        "positions": int(len(positions))
-                    }
-                base = areas["as_served"]["5mm"]
-                areas["effect_on_as_served_5mm"] = {
+                    if key == "5mm":
+                        areas["if_status_were_ignored"][key] = numpy_areas(V, T, D, keep) | {
+                            "positions": int(len(positions))
+                        }
+                base = areas["valid_vertices"]["5mm"]
+                areas["effect_on_5mm"] = {
                     key: {
                         "vertices_retained": other["vertices_retained"] - base["vertices_retained"],
                         **{
@@ -612,11 +631,11 @@ def stage_numpy(surfaces: list[dict]) -> list[dict]:
                     for key, other in (
                         (
                             "utilized_points_only_minus_all_positions",
-                            areas["as_served"]["5mm_utilized_points_only"],
+                            areas["valid_vertices"]["5mm_utilized_points_only"],
                         ),
                         (
                             "rows_without_position_included_minus_all_positions",
-                            areas["as_served"]["5mm_rows_without_position_included"],
+                            areas["valid_vertices"]["5mm_rows_without_position_included"],
                         ),
                     )
                 }
@@ -624,11 +643,29 @@ def stage_numpy(surfaces: list[dict]) -> list[dict]:
                     d0, _ = nearest(V, table["surface"][~located][:1])
                     areas["distance_from_frame_origin_to_nearest_vertex_mm"] = r6(d0[0])
             else:
-                areas["as_served"]["5mm"] = areas["status_0_only"]["5mm"] = (
+                areas["valid_vertices"]["5mm"] = areas["if_status_were_ignored"]["5mm"] = (
                     "not available: the export has no point table"
                 )
+            # What ignoring the status would add or remove: every finite value minus valid ones.
+            areas["effect_of_ignoring_status_cm2"] = {
+                key: {
+                    "vertices_retained": areas["if_status_were_ignored"][key]["vertices_retained"]
+                    - v["vertices_retained"],
+                    **{
+                        meth: [
+                            float(a - b)
+                            for a, b in zip(
+                                areas["if_status_were_ignored"][key][meth], v[meth], strict=True
+                            )
+                        ]
+                        for meth in METHODS
+                    },
+                }
+                for key, v in areas["valid_vertices"].items()
+                if key in ("unmasked", "5mm") and isinstance(v, dict)
+            }
             # differences a text is likely to quote, so that it need not compute them
-            areas["rule_differences_as_served"] = {
+            areas["rule_differences"] = {
                 key: {
                     "legacy_minus_openep": [
                         float(a - b) for a, b in zip(v["triangle_mean"], v["openep"], strict=True)
@@ -638,7 +675,7 @@ def stage_numpy(surfaces: list[dict]) -> list[dict]:
                         for a, b in zip(v["piecewise_linear"], v["openep"], strict=True)
                     ],
                 }
-                for key, v in areas["as_served"].items()
+                for key, v in areas["valid_vertices"].items()
                 if key in ("unmasked", "5mm") and isinstance(v, dict)
             }
             rec["areas_cm2_numpy"] = areas
@@ -686,7 +723,8 @@ def stage_memory(path: str) -> tuple[dict, list]:
             for name in ("ensite.py", "ensite_signal.py", "lexicon.py")
         },
         "area_code_sha256": {
-            "epmap.py": hashlib.sha256((package / "core" / "epmap.py").read_bytes()).hexdigest()
+            name: hashlib.sha256((package / "core" / name).read_bytes()).hexdigest()
+            for name in ("epmap.py", "scalar_field.py", "surface_area.py")
         },
         "software_version_in_provenance": sp.provenance.get("software_version"),
         "prepare_s": round(t_prepare, 3),
@@ -739,6 +777,7 @@ def stage_memory(path: str) -> tuple[dict, list]:
                 "status_valid": None
                 if f.status_mask is None
                 else int(np.asarray(f.status_mask).sum()),
+                "finite_values_used": int(np.isfinite(np.asarray(m.get_scalar(name), float)).sum()),
                 "points": len(points),
                 "point_measurements": measurements,
             }
@@ -1050,6 +1089,12 @@ def stage_rest(ctx: dict, workdir: Path, password: str, n_calls: int) -> tuple[d
                     "unit": s["unit"],
                     "source": scrub(s.get("source") or ""),
                     "n_valid_as_listed": s.get("n_valid"),
+                    "n_status_invalid_as_listed": s.get("n_status_invalid"),
+                    "min_as_listed": s.get("min"),
+                    "max_as_listed": s.get("max"),
+                    "status_mask_applied_to_raw_mesh": (mesh.get("processing") or {}).get(
+                        "status_mask_applied"
+                    ),
                     "is_primary": s["name"] == sc["primary"],
                     "vertices": verts,
                     "faces": faces,
@@ -1185,7 +1230,7 @@ def stage_signals(ctx: dict, path: str, workdir: Path, inventory: dict) -> dict:
         )
     ]
     out["reported_by_the_import"] = [
-        re.sub(r"-> .*$", "-> <dir>", ln) for ln in out["reported_by_the_import"]
+        re.sub(r"-> \S+", "-> <dir>", ln) for ln in out["reported_by_the_import"]
     ]
     files = [f for f in store.rglob("*.parquet")]
     dsn = ctx["dsn"]
@@ -1227,9 +1272,24 @@ def stage_signals(ctx: dict, path: str, workdir: Path, inventory: dict) -> dict:
                 "max": max(lengths),
             }
     out["rows_by_signal_type"] = by_type
+    out["rows_with_map_id"] = sum(e["rows_with_map_id"] for e in by_type.values())
+    out["rows_without_map_id"] = sum(e["rows"] - e["rows_with_map_id"] for e in by_type.values())
+    out["rows_with_point_id_and_without_map_id"] = int(
+        pg_query(
+            dsn,
+            "select count(*) from waveforms where point_source_id is not null and map_id is null",
+        )[0][0]
+    )
+    out["maps_that_signal_rows_are_linked_to"] = int(
+        pg_query(dsn, "select count(distinct map_id) from waveforms where map_id is not null")[0][0]
+    )
     out["units"] = sorted(
-        {str(u) for (u,) in pg_query(dsn, "select distinct units::text from waveforms")}
-    )[:6]
+        {
+            str(unit)
+            for (units,) in pg_query(dsn, "select distinct units::text from waveforms")
+            for unit in json.loads(units or "[]")
+        }
+    )
     out["rows_after_the_command"] = {
         t: int(pg_query(dsn, f"select count(*) from {t}")[0][0])
         for t in ("studies", "epmaps", "measurement_points", "waveforms")
@@ -1297,6 +1357,9 @@ def assemble(raw_surfaces, numpy_out, memory_fields, rest_fields, openep) -> lis
                 "unit": mem["unit"],
                 "source": mem["source"],
                 "status_valid": mem["status_valid"],
+                "finite_values_used": mem["finite_values_used"],
+                "finite_values_used_equal_valid_and_finite": mem["finite_values_used"]
+                == npy.get("valid_and_finite"),
                 "points_imported": mem["points"],
                 "point_measurements": mem["point_measurements"],
                 "values_identical_to_file": True,
@@ -1309,6 +1372,20 @@ def assemble(raw_surfaces, numpy_out, memory_fields, rest_fields, openep) -> lis
                 "unit": rest["unit"],
                 "source": rest["source"],
                 "n_valid_as_listed": rest["n_valid_as_listed"],
+                "n_valid_as_listed_equals_valid_and_finite": rest["n_valid_as_listed"]
+                == npy.get("valid_and_finite"),
+                "n_status_invalid_as_listed": rest["n_status_invalid_as_listed"],
+                "n_status_invalid_as_listed_equals_invalid_vertices": None
+                if raw["map_status"] is None
+                else rest["n_status_invalid_as_listed"]
+                == int((~np.isin(raw["map_status"], VALID_STATUS)).sum()),
+                "min_max_as_listed_equal_valid_range": None
+                if npy.get("min_valid_mV") is None or rest["min_as_listed"] is None
+                else bool(
+                    r6(rest["min_as_listed"]) == npy["min_valid_mV"]
+                    and r6(rest["max_as_listed"]) == npy["max_valid_mV"]
+                ),
+                "raw_mesh_says_status_mask_applied": rest["status_mask_applied_to_raw_mesh"],
                 "is_primary_field_of_its_map": rest["is_primary"],
                 "points_listed": rest["points_listed"],
                 "points_in_raw_mesh": rest["points_in_raw_mesh"],
@@ -1318,12 +1395,14 @@ def assemble(raw_surfaces, numpy_out, memory_fields, rest_fields, openep) -> lis
                 "values_max_abs_diff": float(np.abs(rest["values"] - raw["map_data"]).max()),
                 "status_mask_identical": None
                 if rest["status_mask"] is None or raw["map_status"] is None
-                else bool(np.array_equal(rest["status_mask"], raw["map_status"] == 0)),
+                else bool(
+                    np.array_equal(rest["status_mask"], np.isin(raw["map_status"], VALID_STATUS))
+                ),
             }
             if "latency_ms" in rest:
                 rec["client"]["latency_ms"] = rest["latency_ms"]
         if isinstance(npy.get("areas_cm2_numpy"), dict):
-            served = npy["areas_cm2_numpy"]["as_served"]
+            served = npy["areas_cm2_numpy"]["valid_vertices"]  # the independent value
             has_points = isinstance(served.get("5mm"), dict)
             agreement = {
                 "values_compared": 0,
@@ -1388,10 +1467,10 @@ def assemble(raw_surfaces, numpy_out, memory_fields, rest_fields, openep) -> lis
             if "X" not in o:
                 rec["openep"] = {"export": o["export"], "error": o.get("error")}
             else:
-                status0 = (
+                valid = (
                     np.ones(len(raw["V"]), bool)
                     if raw["map_status"] is None
-                    else raw["map_status"] == 0
+                    else np.isin(raw["map_status"], VALID_STATUS)
                 )
                 col = None
                 if rest["kind"] == "voltage_bipolar":
@@ -1416,16 +1495,38 @@ def assemble(raw_surfaces, numpy_out, memory_fields, rest_fields, openep) -> lis
                 if col is not None:
                     fin = np.isfinite(col)
                     rec["openep"]["finite_values"] = int(fin.sum())
-                    rec["openep"]["finite_values_equal_status_0_count"] = bool(
-                        fin.sum() == status0.sum()
+                    rec["openep"]["finite_values_equal_valid_count"] = bool(
+                        fin.sum() == valid.sum()
                     )
-                    rec["openep"]["finite_only_where_status_0"] = bool(not (fin & ~status0).any())
+                    rec["openep"]["finite_exactly_at_valid_vertices"] = bool(
+                        np.array_equal(fin, valid & np.isfinite(raw["map_data"]))
+                    )
                     rec["openep"]["max_abs_diff_to_file_where_finite"] = (
                         float(np.abs(col[fin] - raw["map_data"][fin]).max()) if fin.any() else None
                     )
                 for k in ("egmX_shape", "electric_voltages_bipolar_finite"):
                     if k in o:
                         rec["openep"][k] = o[k]
+                # Third route: the same areas from the file pulse-ep wrote, with this
+                # script's rules, against what the service answered without a mask.
+                if (
+                    col is not None
+                    and rest["kind"] == "voltage_bipolar"
+                    and isinstance(rec.get("areas_cm2_by_route"), dict)
+                ):
+                    from_file = numpy_areas(o["X"], o["Triangulation"].astype(np.int64) - 1, col)
+                    worst, compared = 0.0, 0
+                    by_method = {}
+                    for meth in METHODS:
+                        answered = np.array(rest["areas"][f"{meth}|None"], float)
+                        worst = max(worst, float(np.abs(answered - from_file[meth]).max()))
+                        compared += len(answered)
+                        by_method[meth] = [r6(x) for x in from_file[meth]]
+                    rec["openep"]["areas_cm2_from_the_file"] = by_method
+                    rec["openep"]["rest_unmasked_vs_areas_from_the_file"] = {
+                        "values_compared": compared,
+                        "max_abs_diff_cm2": worst,
+                    }
         records.append(rec)
     return records
 
@@ -1566,6 +1667,15 @@ def main(argv=None) -> int:
             "piecewise_linear": "contour",
         },
         "mask_mm": MASK_MM,
+        "validity_rule": {
+            "status_codes_as_the_export_states_them": "0=good, 1=scar (lowV_id), "
+            "2=unsampled (beyond InterpDist)",
+            "valid_codes": list(VALID_STATUS),
+            "served": "a vertex with any other code is missing in every computation",
+            "valid_vertices": "this script's own areas after blanking those vertices",
+            "if_status_were_ignored": "this script's own areas with every finite value "
+            "counted; not served, kept to state the size of the effect",
+        },
         "host": {
             "python": sys.version.split()[0],
             "numpy": np.__version__,
@@ -1609,6 +1719,31 @@ def main(argv=None) -> int:
                 if a[k] is not None:
                     worst[k] = a[k] if worst[k] is None else max(worst[k], a[k])
     results["area_agreement_all_surfaces_max_abs_diff_cm2"] = worst
+    file_route = [
+        s["openep"]["rest_unmasked_vs_areas_from_the_file"]
+        for s in results["surfaces"]
+        if isinstance(s.get("openep"), dict)
+        and "rest_unmasked_vs_areas_from_the_file" in s["openep"]
+    ]
+    if file_route:
+        results["rest_vs_openep_file_all_surfaces"] = {
+            "values_compared": sum(f["values_compared"] for f in file_route),
+            "max_abs_diff_cm2": max(f["max_abs_diff_cm2"] for f in file_route),
+        }
+    listed = [s["client"] for s in results["surfaces"] if "client" in s]
+    if listed:
+        results["scalar_listing_all_arrays"] = {
+            "arrays": len(listed),
+            "n_valid_equals_valid_and_finite": sum(
+                1 for c in listed if c["n_valid_as_listed_equals_valid_and_finite"]
+            ),
+            "n_status_invalid_equals_invalid_vertices": sum(
+                1 for c in listed if c["n_status_invalid_as_listed_equals_invalid_vertices"]
+            ),
+            "min_max_equal_valid_range": sum(
+                1 for c in listed if c["min_max_as_listed_equal_valid_range"]
+            ),
+        }
     if "signals" in stages and ctx is not None:
         results["signals_opt_in"] = stage_signals(ctx, str(export.path), workdir, inventory)
     if "scan" in stages:

@@ -223,7 +223,7 @@ UI, where a person is present.
 | ---- | ------- |
 | `list_studies` | Which studies exist (id, alias, vendor). |
 | `list_maps(study_id)` | A study's maps, and how many points each really holds. |
-| `map_summary(map_id)` | What the map measured: quantities, kinds, units, ranges, attributes. |
+| `map_summary(map_id)` | What the map measured: quantities, kinds, units, ranges, attributes. Ranges and `n_valid` describe valid vertices; `n_status_invalid` counts the vertices the vendor's status excludes (see [Validity of a vertex](../reference/quantities.md#validity-of-a-vertex)). |
 | `area_of_range(map_id, min, max, …)` | Surface area in a scalar interval. Choose `method="piecewise_linear"` for contours or `method="openep"` for strict whole-face areas. The reply names the field that was evaluated (`scalar_name`, `scalar_kind`, `scalar_unit`) — the map's primary field when none was given, which need not be a voltage — and whether the distance mask took effect (`mask_applied`). Record these with `distance_threshold_mm` and `method`. |
 | `compare_maps(a, b, scalar_name, metric)` | Difference statistics between two maps; `metric="geodesic"` measures along the surface. |
 | `read_points(map_id, limit, offset)` | The acquisition points and their measurements, paged (`limit=0` = all). |

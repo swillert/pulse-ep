@@ -92,6 +92,24 @@ class WaveformStore(Protocol):
         """
         ...
 
+    def uri_for(self, key: str) -> str:
+        """The uri :meth:`write` would return for ``key``, without writing."""
+        ...
+
+    def exists(self, uri: str) -> bool:
+        """Whether a window is stored under ``uri``."""
+        ...
+
+    def delete(self, uri: str) -> bool:
+        """Remove the window stored under ``uri``; ``False`` if there was none.
+
+        The store and the database are two systems: an import writes windows
+        first and their rows afterwards, and when the second step does not
+        happen the first has to be undone
+        (:func:`pulse_ep.core.models.discard_stored_waveforms`).
+        """
+        ...
+
 
 def _to_table(w: Waveform) -> pa.Table:
     arrays: dict[str, np.ndarray] = {}
@@ -184,12 +202,49 @@ class FilesystemStore:
     def __init__(self, root: str | Path) -> None:
         self.root = Path(root)
 
+    def uri_for(self, key: str) -> str:
+        return f"{key}{self.ext}"
+
     def write(self, waveform: Waveform, key: str) -> str:
-        rel = f"{key}{self.ext}"
+        rel = self.uri_for(key)
         path = self.root / rel
         path.parent.mkdir(parents=True, exist_ok=True)
-        pq.write_table(_to_table(waveform), path, compression="zstd")
+        # Written beside the target and moved into place: a write that fails
+        # half-way (disk full) leaves neither a truncated window under the
+        # final name nor the temporary file.
+        partial = path.with_name(path.name + ".part")
+        try:
+            pq.write_table(_to_table(waveform), partial, compression="zstd")
+            partial.replace(path)
+        except BaseException:
+            partial.unlink(missing_ok=True)
+            raise
         return rel
+
+    def exists(self, uri: str) -> bool:
+        return (self.root / uri).is_file()
+
+    def delete(self, uri: str) -> bool:
+        """Remove one stored window and the folders this leaves empty.
+
+        Folders are removed upwards as far as they are empty and never the
+        root itself, so a study whose every window is discarded leaves no
+        empty directory tree behind.
+        """
+        path = self.root / uri
+        try:
+            path.unlink()
+        except FileNotFoundError:
+            return False
+        root = self.root.resolve()
+        parent = path.parent.resolve()
+        while parent != root and root in parent.parents:
+            try:
+                parent.rmdir()
+            except OSError:  # not empty, or already gone
+                break
+            parent = parent.parent
+        return True
 
     def size(self, uri: str) -> int | None:
         try:

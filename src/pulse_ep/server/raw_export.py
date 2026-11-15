@@ -42,7 +42,15 @@ def raw_mesh(ep_map, scalar_name=None, *, include=None):
     if scalar_name and "fields" not in selected:
         raise ValueError("scalar_name requires the fields component")
     name = (scalar_name or ep_map.primary_scalar()) if "fields" in selected else None
-    values = ep_map.get_scalar(name) if name else []
+    # The raw representation hands out the stored numbers, not the analysis
+    # view: ``scalar_data`` is the field as exported, and the vendor's validity
+    # is beside it as ``scalar_fields[name]["status_mask"]``. Every computing
+    # endpoint applies that mask (``pulse_ep.core.scalar_field.valid_values``);
+    # here nothing is applied, and ``processing`` says so.
+    resolved = ep_map.resolve_field(name) if name else None
+    if name and resolved is None:
+        raise ValueError(f"Unsupported scalar_name: {name}")
+    values = resolved[1].values if resolved else []
     points = ep_map.measurement_points if "points" in selected else []
     coordinates = [p.position for p in points] if points else ep_map.xyz
     data = {
@@ -53,6 +61,7 @@ def raw_mesh(ep_map, scalar_name=None, *, include=None):
             "basis": "stored importer-conditioned data",
             "operations": [],
             "distance_applied": False,
+            "status_mask_applied": False,
             "nonfinite": "null",
         },
         "units": {"coordinates": "mm", "triangle_areas": "mm^2"},

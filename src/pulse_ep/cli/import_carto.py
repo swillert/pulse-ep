@@ -334,7 +334,7 @@ def _import_waveforms(session, study_dir, study_model, map_ids, store_dir) -> No
     from pulse_ep.core.importers.carto import _waveform_plan
     from pulse_ep.core.importers.plan import ImportPlan, StudyPlan
     from pulse_ep.core.importers.source import DirSource
-    from pulse_ep.core.models import ingest_waveforms
+    from pulse_ep.core.models import discard_stored_waveforms, ingest_waveforms
     from pulse_ep.core.waveform import FilesystemStore
 
     source = DirSource(study_dir)
@@ -345,16 +345,25 @@ def _import_waveforms(session, study_dir, study_model, map_ids, store_dir) -> No
     plan.include = True
 
     study_plan = StudyPlan(study_name=study_model.name, vendor="carto", waveforms=plan)
-    rows = ingest_waveforms(
-        ImportPlan(studies=[study_plan]),
-        source,
-        FilesystemStore(store_dir),
-        study_id=study_model.id,
-        map_ids=map_ids,
-    )
-    for row in rows:
-        session.add(row)
-    session.commit()
+    store = FilesystemStore(store_dir)
+    # Windows are files, which a rollback does not undo: what this stage wrote
+    # is removed if its rows do not reach the database.
+    created: list[str] = []
+    try:
+        rows = ingest_waveforms(
+            ImportPlan(studies=[study_plan]),
+            source,
+            store,
+            study_id=study_model.id,
+            map_ids=map_ids,
+            created=created,
+        )
+        session.add_all(rows)
+        session.commit()
+    except BaseException:
+        session.rollback()
+        discard_stored_waveforms(store, created)
+        raise
     log.info(f"  + {len(rows)} waveforms -> {store_dir}")
 
 
