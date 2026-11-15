@@ -113,15 +113,26 @@ ENSITE_POLARITY: Mapping[str, str] = {
 #: (``<!-- Data values at each vertex of <label> -->``) -> quantity, compared
 #: case-insensitively after collapsing whitespace.
 #:
-#: One entry, because one label has been seen: a 6.0.0.683129 export whose
-#: 13 518 vertex values equalled the ``P-P`` column of ``Map_PP_omni.csv``
-#: (declared "in mV") at every vertex lying on a utilised point (21 of 21 within
-#: 0.0005). Add a label only after seeing it in an export and checking it
-#: against that export's point table; a label that is not listed leaves the
-#: array untyped, which is the safe outcome. Omnipolar peak-to-peak voltage is
-#: recorded as bipolar voltage, as for the point tables (:data:`ENSITE_POLARITY`).
+#: Three entries, because three labels have been seen: every
+#: ``Contact_Mapping_Model*.xml`` of three clinical 6.0.0.683129 exports was
+#: read (ten files), and these are all the labels they carry.
+#:
+#: - ``(omni)``, one file. Its 13 518 vertex values equalled the ``P-P`` column
+#:   of ``Map_PP_omni.csv`` (declared "in mV") at every vertex lying on a
+#:   utilised point (21 of 21 within 0.0005).
+#: - ``(bi)``, five files. One has a ``Map_PP_bi.csv`` beside it and passed the
+#:   same check; the other four carry a ``bi`` polarity suffix in their names.
+#: - ``(uni)``, four files, each with a ``uni`` suffix in its name. That export
+#:   has no point table, so the label was compared with the names only.
+#:
+#: Add a label only after seeing it in an export. A label that is not listed
+#: leaves the array untyped, which is the safe outcome. Omnipolar peak-to-peak
+#: voltage is recorded as bipolar voltage, as for the point tables
+#: (:data:`ENSITE_POLARITY`); the label itself is kept in the field's source.
 ENSITE_DIF_MAP_LABELS: Mapping[str, str] = {
     "dxl map p-p voltage (omni)": VOLTAGE_BIPOLAR,
+    "dxl map p-p voltage (bi)": VOLTAGE_BIPOLAR,
+    "dxl map p-p voltage (uni)": VOLTAGE_UNIPOLAR,
 }
 
 #: Columns of the raw-archive-derived ``map_*_points.csv`` -> quantity.

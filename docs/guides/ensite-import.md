@@ -17,16 +17,17 @@ and DxL CSV tables. pulse-ep reads these:
 | `Contact_Mapping/Map_*.csv` | The map's measurement points, one DxL channel per file. |
 | `AutoMark_Data.csv`, `Duo_AutoMarksSummaryList*.csv`, `Lesions.csv`, `Labels.csv` | Placed points: ablations, PFA applications, markers and labels. |
 | `*Waveforms*.csv`, `*ECG*.csv` | Continuous signal traces — **opt-in**, see [Waveforms](#waveforms). |
-| `Wave_rov.csv`, `Wave_uni_*.csv`, `Wave_refs*.csv` | DxL signals per point/freeze group, with sample rates and source IDs — **opt-in**. |
+| `Wave_rov.csv`, `Wave_uni_*.csv`, `Wave_bi_*.csv`, `Wave_refs*.csv` | DxL signals per point/freeze group, with sample rates and source IDs — **opt-in**. |
 
 Everything else in the export (patch impedance, system configuration,
-respiration traces, notebook logs) is deliberately not imported.
+respiration traces, notebook logs, and `MapPointLocations.csv`, the location
+samples of each point) is not imported.
 
 !!! note "Filenames are not trustworthy"
 
-    Operators rename maps by hand, so the same map can arrive as
-    `…_RVStimPre-unipolar.xml` and `…_RvStimPre-bipolar.xml`, or with a
-    typo like `-bpolar`. Grouping is therefore case-insensitive and the
+    Operators rename maps by hand, so the two files of one map can differ
+    in capitalisation (`…_PaceSite-unipolar.xml`, `…_Pacesite-bipolar.xml`)
+    or carry a typo like `-bpolar`. Grouping is therefore case-insensitive and the
     polarity suffix is matched tolerantly. If a pair still fails to merge,
     the plan says so rather than silently producing two half-maps.
 
@@ -43,23 +44,50 @@ A DIF file stores one number per vertex in `<Map_data>` and no unit. What
 the numbers are is stated in two places, and pulse-ep uses only these:
 
 1. **The file name**, when it carries a quantity token or a polarity suffix
-   (`…_LAT-bipolar.xml`, `…-unipolar.xml`).
-2. **The comment in front of `<Map_data>`**, when the name says nothing. A
-   bare `Contact_Mapping_Model.xml` from console build 6.0.0.683129 reads
-   `<!-- Data values at each vertex of DxL map P-P Voltage (omni) -->`; that
-   label is stored as `voltage_bipolar` in mV and kept verbatim in the
-   field's `source`, so the omnipolar origin stays visible.
+   (`…_LAT-bipolar.xml`, `…-unipolar.xml`). An operator types it at export.
+2. **The comment in front of `<Map_data>`**, which the console writes:
+   `<!-- Data values at each vertex of DxL map P-P Voltage (bi) -->`.
 
-Labels are matched against a short list in the vendor lexicon
-(`ENSITE_DIF_MAP_LABELS`). A label that is not listed, or a file with
-neither statement, is imported as `ensite_map_data` with kind `unknown`
-and no unit, and the plan carries an issue saying so. The DxL point tables
-are not used for this: one map exports a table per channel on the same
-geometry, so their presence does not say which channel the surface shows.
+Each statement is resolved on its own, the label against a short list in the
+vendor lexicon (`ENSITE_DIF_MAP_LABELS`), and the two are then compared:
+
+| File name says | Label says | Field |
+| -------------- | ---------- | ----- |
+| a quantity | the same quantity | that quantity |
+| a quantity | nothing, or a label not in the list | the name's quantity |
+| nothing (`Contact_Mapping_Model.xml`) | a listed quantity | the label's quantity |
+| nothing | nothing, or a label not in the list | `ensite_map_data`, kind `unknown`, no unit |
+| a quantity | a different quantity | `ensite_map_data`, kind `unknown`, no unit |
+
+In the last two cases the plan carries an issue. When name and label
+contradict each other one of them is wrong and the file does not say which,
+so neither is used: an untyped field gives no thresholded area until someone
+has looked, a mislabelled one gives a number that looks right. The array
+itself is always imported.
+
+The list holds the three labels found in the ten `Contact_Mapping_Model*.xml`
+files of three clinical exports from console build 6.0.0.683129:
+
+| Label | Stored as | Files | Checked against |
+| ----- | --------- | ----- | --------------- |
+| `DxL map P-P Voltage (omni)` | `voltage_bipolar`, mV | 1 | `P-P` of `Map_PP_omni.csv` at 21 of 21 vertices lying on a utilised point |
+| `DxL map P-P Voltage (bi)` | `voltage_bipolar`, mV | 5 | `P-P` of `Map_PP_bi.csv` at 15 of 15 such vertices (one file); the `bi` suffix of the name (four files) |
+| `DxL map P-P Voltage (uni)` | `voltage_unipolar`, mV | 4 | the `uni` suffix of the name; that export has no point table |
+
+The label and what the kind rests on are kept in the field's `source`
+(`ensite/6.0.0.683129 [DIF: DxL map P-P Voltage (omni); kind from DIF label]`),
+so the omnipolar origin stays visible beside the coarser kind. The DxL point
+tables are not used for typing: one map exports a table per channel on the
+same geometry, so their presence does not say which channel the surface shows.
 
 `<Map_status>` is kept as a validity mask. In the export's own words the
 codes are `0=good, 1=scar (lowV_id), 2=unsampled (beyond InterpDist)`;
-only `0` counts as valid.
+only `0` counts as valid. An unsampled vertex still carries a finite
+`Map_data` value — in one clinical export 33,479 of 65,739 vertices. The
+OpenEP export blanks those vertices; `calculate_areas_for_intervals` does not
+look at the mask, so on such a map an unmasked interval area includes them.
+Use the measurement-distance mask, or apply `status_mask` from the raw mesh,
+before reading such an area as tissue.
 
 ## Measurement points
 
@@ -84,6 +112,23 @@ the channel was measured on. A channel this list does not cover — `CV`,
 under the export's own column name with kind `unknown`, so nothing is lost
 while the vocabulary catches up.
 
+Every table row with a position becomes a point. The table also flags each
+point as `utilized` — displayed, not a duplicate of a nearby point, and within
+the projection distances — and the console computes its map from those. pulse-ep
+does not read the flag: the measurement-distance mask asks where the chamber
+was sampled, and a duplicate is a sample. The choice is not always small. On
+one clinical map 2,603 of 6,023 located rows were utilised, and masking at
+5 mm by utilised points only would have kept 9,269 instead of 9,315 of 13,518
+vertices. On another, 676 of 3,282 were utilised, and it would have kept 21,892
+instead of 24,207 of 65,739; some of its unused points lay up to 19.8 mm from
+any used one.
+
+A row for which the system recorded no location has roving electrode, surface
+projection and normal all at exactly `0`. Such a row is not imported as a
+point — read as coordinates it would sit at the origin of the tracking frame
+and count as a measured site there — and the plan states how many there are
+(`24 of 3306 point rows have no recorded position …`).
+
 !!! warning "`adjTime` is not activation time"
 
     The `adjTime (ms)` column records a manual reference-time adjustment.
@@ -100,6 +145,34 @@ DxL point tables without a mesh create a point-only map so its signals can
 be retrieved by point ID. No surface is reconstructed for such an export.
 Missing or undeclared amplitude units remain `unknown`; see the
 [OpenEP guide](openep.md) for optional calibration and signal export.
+
+Each DxL file holds one trace per point, and its name says which:
+
+| File | `signal_type` | Trace |
+| ---- | ------------- | ----- |
+| `Wave_rov` | `egm_bipolar` | the roving trace of the point (omnipolar in an `_omni` map) |
+| `Wave_uni_distal`, `Wave_uni_proximal` | `egm_unipolar_1`, `egm_unipolar_2` | the two unipoles of a bipolar point |
+| `Wave_bi_along`, `Wave_bi_across` | `egm_bipolar_along`, `egm_bipolar_across` | the two bipoles of an omnipolar clique |
+| `Wave_uni_corner`, `Wave_uni_along`, `Wave_uni_across` | `egm_unipolar_corner`, … | its three electrodes |
+| `Wave_refs`, `Wave_refs2` | `egm_reference`, `egm_reference_2` | the reference of a freeze group |
+
+The clique traces are stored under their own names and are not placed in the
+two unipolar slots of an OpenEP file. Any other `Wave_*.csv` is stored as
+`egm_unknown`.
+
+**Rows shorter than declared.** A DxL signal file declares one sample count.
+In a clinical export declaring 2,001 samples, the rows of one freeze group of
+191 held 1,986 — 28 to 36 of 6,024 rows per file, the last 7.5 ms missing.
+Such a row is imported with the samples it has: the stored window has that
+length (`n_samples`), and its metadata records `samples_declared` and
+`samples_missing_at_end`. Nothing is padded. A row with no sample, or with a
+cell that is not a number, is left out. The plan lists the short rows per file
+before the import, and the import logs the counts as warnings.
+
+All signal files are checked before the first window is written, so a file
+that cannot be read stops the signal import without leaving Parquet files
+behind. Map, points and placed points are committed before the signals; an
+import whose signal stage fails has them and no signal rows.
 
 Signal traces are **off by default** — they can be larger than the rest
 of the export combined. Turn them on explicitly and say where to put
@@ -133,17 +206,25 @@ The input may be a folder or a ZIP. Imports are idempotent by the
 export's study GUID: running the same import twice does nothing the
 second time unless `--clear` is given.
 
-A dry run prints the plan:
+A dry run prints the plan — here for the synthetic study in
+`tests/fixtures/synthetic/ensite`:
 
 ```
-study 00000000-0000-4000-8000-000000000001  (vendor=ensite)
-  map Contact_Mapping_Model  verts=65739  fields=['voltage_bipolar']  point-files=8
-  waveforms: 6 files ~3.3 MB (include=False)
+study synthetic  (vendor=ensite)
+  map synthetic map  verts=962  fields=['voltage_bipolar']  point-files=1
+  waveforms: 0 files ~0.0 MB (include=False)
+dry-run: nothing written
 ```
 
 Read it before importing an export from a site you have not seen before:
 the map count, the vertex counts, the number of point files and any
-`issues=[…]` are exactly what the importer will act on.
+`issues=[…]` are exactly what the importer will act on. Issues a map can
+carry:
+
+- `…: Map_data quantity not identified (file name says nothing, no DIF label); stored as 'ensite_map_data' without a unit`
+- `…: file name says voltage_bipolar, DIF label 'DxL map P-P Voltage (uni)' says voltage_unipolar; neither is used — stored as 'ensite_map_data' without a unit`
+- `24 of 3306 point rows have no recorded position (roving and surface coordinates all zero); not imported as points`
+- `Wave_rov.csv: 33 of 6024 rows hold fewer samples than the 2001 declared (33 with 1986); such a row is imported with the samples it has`
 
 ## The import queue
 

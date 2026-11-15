@@ -11,15 +11,18 @@ Verified DIF quirks handled here (see the project notes):
   registration metadata (identity in the samples seen).
 - ``<Map_data>`` is one scalar per vertex. The file names its quantity only in
   an XML comment in front of the element (``Data values at each vertex of DxL
-  map P-P Voltage (omni)``) and states no unit; see :func:`scalar_kind_for`.
+  map P-P Voltage (omni)``) and states no unit; see :func:`dif_typing`.
 - ``<Map_status>`` codes, in the words of a 6.0.0.683129 export's own comment:
   ``0=good, 1=scar (lowV_id), 2=unsampled (beyond InterpDist)``. Only ``0`` is
-  kept as valid in the per-scalar mask.
+  kept as valid in the per-scalar mask. Unsampled vertices still carry a finite
+  ``Map_data`` value (33 479 of 65 739 in one clinical export), so the mask is
+  what separates a mapped vertex from a filled-in one.
 """
 
 from __future__ import annotations
 
 import io
+import logging
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -51,6 +54,8 @@ from pulse_ep.core.scalar_field import (
 )
 from pulse_ep.core.study import Study
 from pulse_ep.core.waveform import UNKNOWN_UNIT, Waveform
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -240,55 +245,156 @@ def parse_map_descriptor(filename: str) -> dict:
     return desc
 
 
-def scalar_kind_for(descriptor: dict, map_label: str | None = None) -> str:
-    """The quantity of a DIF ``Map_data`` array, from the export's own statements.
+#: How the quantity of a ``Map_data`` array was established (:class:`DifTyping`).
+TYPED_BY_NAME_AND_LABEL = "file name and DIF label"
+TYPED_BY_NAME = "file name"
+TYPED_BY_LABEL = "DIF label"
+TYPED_BY_NOTHING = "not identified"
+TYPING_CONFLICT = "file name and DIF label disagree"
 
-    Two statements exist. The file name can carry a quantity token or a
-    polarity suffix (``…_LAT-bipolar``, ``…-unipolar``). The file itself names
-    the array in the comment in front of ``<Map_data>`` (``map_label``). The
-    name is consulted first, as before; a bare ``Contact_Mapping_Model.xml``
-    says nothing, and then a label listed in
-    :data:`~pulse_ep.core.importers.lexicon.ENSITE_DIF_MAP_LABELS` decides.
 
-    The accompanying DxL tables are not used: one map exports a table per
-    channel on the same geometry, so their presence does not say which channel
-    the surface shows. Nor is the numerical range. An array that neither the
-    name nor a known label identifies stays :data:`UNKNOWN`.
-    """
+@dataclass(frozen=True)
+class DifTyping:
+    """The quantity of one DIF ``Map_data`` array, and what it rests on."""
+
+    kind: str
+    basis: str
+    name_kind: str = UNKNOWN
+    label_kind: str = UNKNOWN
+    label: str | None = None
+
+
+def _kind_from_name(descriptor: dict) -> str:
+    """What the file name says: a quantity token, else a polarity suffix."""
     tokens = re.split(r"[_\-\s]+", descriptor.get("raw_name", "").casefold())
     quantities = {ENSITE_DXL_CHANNELS[t] for t in tokens if t in ENSITE_DXL_CHANNELS}
     if quantities:
         return quantities.pop() if len(quantities) == 1 else UNKNOWN
     polarity = descriptor.get("polarity")
-    kind = resolve(ENSITE_POLARITY, polarity) if polarity else UNKNOWN
-    if kind == UNKNOWN and map_label:
-        kind = resolve(ENSITE_DIF_MAP_LABELS, map_label)
-    return kind
+    return resolve(ENSITE_POLARITY, polarity) if polarity else UNKNOWN
 
 
-def _field_source(source: str, map_label: str | None) -> str:
-    """Provenance of a surface field, with the export's label for the array.
+def dif_typing(descriptor: dict, map_label: str | None = None) -> DifTyping:
+    """The quantity of a DIF ``Map_data`` array, from the export's own statements.
+
+    Two statements exist. The file name can carry a quantity token or a
+    polarity suffix (``…_LAT-bipolar``, ``…-unipolar``); an operator types it
+    when exporting. The file itself names the array in the comment in front of
+    ``<Map_data>`` (``map_label``); the console writes that. Each is resolved on
+    its own — the label against
+    :data:`~pulse_ep.core.importers.lexicon.ENSITE_DIF_MAP_LABELS` — and then:
+
+    - both say the same quantity, or only one says anything: that quantity;
+    - neither says anything (a bare ``Contact_Mapping_Model.xml`` without a
+      listed label): :data:`UNKNOWN`;
+    - they name different quantities: :data:`UNKNOWN`. One of the two is wrong
+      and nothing in the file says which, so neither is used. A voltage
+      threshold applied to a mislabelled array would give a number that looks
+      right; an untyped array gives none until somebody has looked.
+
+    A label that is not in the lexicon is not a statement the reader
+    understands, so it cannot contradict the name; it is kept in the field's
+    source.
+
+    The accompanying DxL tables are not used: one map exports a table per
+    channel on the same geometry, so their presence does not say which channel
+    the surface shows. Nor is the numerical range.
+    """
+    name_kind = _kind_from_name(descriptor)
+    map_label = " ".join(map_label.split()) if map_label else None
+    label_kind = resolve(ENSITE_DIF_MAP_LABELS, map_label) if map_label else UNKNOWN
+    if name_kind != UNKNOWN and label_kind != UNKNOWN:
+        if name_kind == label_kind:
+            kind, basis = name_kind, TYPED_BY_NAME_AND_LABEL
+        else:
+            kind, basis = UNKNOWN, TYPING_CONFLICT
+    elif name_kind != UNKNOWN:
+        kind, basis = name_kind, TYPED_BY_NAME
+    elif label_kind != UNKNOWN:
+        kind, basis = label_kind, TYPED_BY_LABEL
+    else:
+        kind, basis = UNKNOWN, TYPED_BY_NOTHING
+    return DifTyping(kind, basis, name_kind, label_kind, map_label)
+
+
+def scalar_kind_for(descriptor: dict, map_label: str | None = None) -> str:
+    """The kind :func:`dif_typing` arrives at, for callers that need only that."""
+    return dif_typing(descriptor, map_label).kind
+
+
+def _field_source(source: str, typing: DifTyping) -> str:
+    """Provenance of a surface field: the export's label and what typed the array.
 
     The kind vocabulary is coarser than the vendor's — an omnipolar
     peak-to-peak voltage is stored as bipolar voltage — so the label is kept
-    verbatim beside it.
+    verbatim beside it, together with the basis of the kind. A client that
+    reads the field over REST sees both.
     """
-    return f"{source} [DIF: {map_label}]" if map_label else source
+    if typing.label and typing.basis == TYPING_CONFLICT:
+        said = (
+            f"DIF: {typing.label}; file name says {typing.name_kind}, "
+            f"label says {typing.label_kind}; untyped"
+        )
+    elif typing.label and typing.label_kind == UNKNOWN:
+        said = f"DIF: {typing.label} (label not in lexicon); kind from {typing.basis}"
+    elif typing.label:
+        said = f"DIF: {typing.label}; kind from {typing.basis}"
+    else:
+        said = f"no DIF label; kind from {typing.basis}"
+    return f"{source} [{said}]"
 
 
-def _typing_issues(name: str, descriptor: dict, map_label: str | None) -> list[str]:
-    """Say so in the plan when a surface array could not be typed.
+_UNTYPED_FIELD = "ensite_map_data"
+
+
+def _field_names(typings: list[DifTyping]) -> list[str]:
+    """One field name per array of a map, in file order, never the same twice.
+
+    A field is named by its kind, or ``ensite_map_data`` when it has none. Two
+    files of one group can arrive at the same name — ``X-bi`` and ``X-bipolar``,
+    or two arrays left untyped — and the second used to replace the first
+    without a word. It is numbered instead (``voltage_bipolar_2``).
+    """
+    names: list[str] = []
+    for typing in typings:
+        base = field_name(typing.kind, _UNTYPED_FIELD)
+        name, n = base, 1
+        while name in names:
+            n += 1
+            name = f"{base}_{n}"
+        names.append(name)
+    return names
+
+
+def _typing_issues(files: list[str], typings: list[DifTyping], names: list[str]) -> list[str]:
+    """What the plan must say about the surface arrays of one map.
 
     A field without a quantity has no unit, and a threshold applied to it means
     nothing; the reviewer of the plan is the last person who can notice.
     """
-    if scalar_kind_for(descriptor, map_label) != UNKNOWN:
-        return []
-    said = f"DIF label {map_label!r} is not in the lexicon" if map_label else "no DIF label"
-    return [
-        f"{Path(name).name}: Map_data quantity not identified (file name says nothing, {said}); "
-        "stored as 'ensite_map_data' without a unit"
-    ]
+    issues: list[str] = []
+    for file, typing, name in zip(files, typings, names, strict=True):
+        short = Path(file).name
+        if typing.basis == TYPING_CONFLICT:
+            issues.append(
+                f"{short}: file name says {typing.name_kind}, DIF label {typing.label!r} says "
+                f"{typing.label_kind}; neither is used — stored as {name!r} without a unit"
+            )
+        elif typing.kind == UNKNOWN:
+            said = (
+                f"DIF label {typing.label!r} is not in the lexicon"
+                if typing.label
+                else "no DIF label"
+            )
+            issues.append(
+                f"{short}: Map_data quantity not identified (file name says nothing, {said}); "
+                f"stored as {name!r} without a unit"
+            )
+        elif name != typing.kind:
+            issues.append(
+                f"{short}: a second array of this map resolves to {typing.kind}; stored as {name!r}"
+            )
+    return issues
 
 
 def dif_to_epmap(volume: DifVolume, descriptor: dict, study_name: str, source: str) -> EPMap:
@@ -301,13 +407,13 @@ def dif_to_epmap(volume: DifVolume, descriptor: dict, study_name: str, source: s
         normals=volume.normals,
     )
     if volume.map_data is not None:
-        kind = scalar_kind_for(descriptor, volume.map_label)
+        typing = dif_typing(descriptor, volume.map_label)
         epmap.register_scalar(
-            field_name(kind, "ensite_map_data"),
+            field_name(typing.kind, _UNTYPED_FIELD),
             volume.map_data,
-            kind=kind,
+            kind=typing.kind,
             status_mask=volume.status_mask,
-            source=_field_source(source, volume.map_label),
+            source=_field_source(source, typing),
         )
     return epmap
 
@@ -315,7 +421,7 @@ def dif_to_epmap(volume: DifVolume, descriptor: dict, study_name: str, source: s
 # --- bipolar / unipolar grouping -------------------------------------------
 
 # ``bi?polar`` / ``uni?polar`` absorb the missing-letter typos seen in real
-# exports (``VT-bpolar``); operators rename maps by hand, so the suffix cannot
+# exports (``…-bpolar``); operators rename maps by hand, so the suffix cannot
 # be assumed well-formed.
 _POLARITY_SUFFIX = re.compile(
     r"[-_ ]?(?:(?P<bi>bi?polar|bipol|bi)|(?P<uni>uni?polar|unipol|uni))$", re.IGNORECASE
@@ -346,8 +452,8 @@ def group_key(filename: str) -> str:
 def group_dif_files(names: list[str]) -> dict[str, list[str]]:
     """Group DIF filenames by :func:`group_key` (bi+uni of one map together).
 
-    Grouping is case-insensitive: the same map is exported as ``RVStimPre-uni``
-    and ``RvStimPre-bi`` often enough that a case-sensitive key splits a pair.
+    Grouping is case-insensitive: the two files of one map differ in the
+    capitalisation of its name often enough that a case-sensitive key splits a pair.
     The dict key keeps the casing of the group's first file, so the map name
     stays the operator's spelling.
     """
@@ -379,15 +485,16 @@ def merge_dif_group(items: list[tuple[str, DifVolume]], study_name: str, source:
             vol.triangles, base.triangles
         ):
             raise GeometryMismatch(f"{name} geometry differs from {base_name}")
-        if vol.map_data is None:
-            continue
-        kind = scalar_kind_for(parse_map_descriptor(name), vol.map_label)
+    with_data = [(name, vol) for name, vol in items if vol.map_data is not None]
+    typings = [dif_typing(parse_map_descriptor(name), vol.map_label) for name, vol in with_data]
+    names = _field_names(typings)
+    for (_, vol), typing, scalar_name in zip(with_data, typings, names, strict=True):
         epmap.register_scalar(
-            field_name(kind, "ensite_map_data"),
+            scalar_name,
             vol.map_data,
-            kind=kind,
+            kind=typing.kind,
             status_mask=vol.status_mask,
-            source=_field_source(source, vol.map_label),
+            source=_field_source(source, typing),
         )
     return epmap
 
@@ -770,26 +877,71 @@ def _reader_for(name: str):
     return parse_ensite_waveforms
 
 
+def _is_dxl_signal(name: str) -> bool:
+    """A row-per-signal DxL export (``Wave_rov.csv``), not a ``t_dws`` table."""
+    return Path(name).name.casefold().startswith("wave_")
+
+
+def _signal_map(study_plan, name: str):
+    """The one map plan whose point tables share a signal file's folder, if any."""
+    candidates = [
+        m
+        for m in study_plan.maps
+        if any(Path(f).parent == Path(name).parent for f in m.points_files)
+    ]
+    return candidates[0] if len(candidates) == 1 else None
+
+
+def check_waveform_files(study_plan, source: ImportSource) -> None:
+    """Raise if any signal file of a plan cannot be read; store nothing.
+
+    The caller writes each window as it is yielded and enters the database rows
+    afterwards. A file that turned out unreadable half-way through therefore
+    left every window written before it on disk with no row pointing at it — on
+    one clinical export 884 files. Reading comes first now: a DxL file is
+    checked up to its header (everything past that is counted per row and
+    cannot stop the file, see :mod:`~pulse_ep.core.importers.ensite_signal`),
+    a ``t_dws`` table or point cloud is parsed once and discarded. What this
+    cannot cover is a failure of the store or the database themselves.
+    """
+    from pulse_ep.core.importers.ensite_signal import check_dxl_signal_file
+
+    for name in study_plan.waveforms.files:
+        with source.open(name) as stream:
+            if _is_dxl_signal(name):
+                check_dxl_signal_file(stream, name)
+            else:
+                _reader_for(name)(stream.read(), name=name)
+
+
 def iter_waveforms(study_plan, source: ImportSource):
     """Yield ``(key stem, waveform, point id, map name)`` for a plan's signals.
 
     EnSite X waveforms are per *segment*, so they belong to neither an acquired
     point nor a single map — both are ``None``, which is the shape the ingest
-    path shares with CARTO, where they are not.
-    """
-    for name in study_plan.waveforms.files:
-        if Path(name).name.casefold().startswith("wave_"):
-            from pulse_ep.core.importers.ensite_signal import iter_dxl_waveforms
+    path shares with CARTO, where they are not. A DxL ``Wave_*`` row belongs to
+    a point of the map whose tables lie beside it.
 
-            candidates = [
-                m.map_name
-                for m in study_plan.maps
-                if any(Path(f).parent == Path(name).parent for f in m.points_files)
-            ]
-            map_name = candidates[0] if len(candidates) == 1 else None
-            for index, wave, point_id in iter_dxl_waveforms(source.open(name).read(), name):
-                wave.meta["map_name"] = map_name
-                yield f"{Path(name).with_suffix('')}_{index}", wave, point_id, map_name
+    Every file is checked before the first window is yielded
+    (:func:`check_waveform_files`). Rows of a DxL file that are shorter than
+    declared, or unreadable, are counted and logged as a warning when the file
+    is done; :meth:`EnsiteImporter.prepare` states the short ones in the plan.
+    """
+    from pulse_ep.core.importers.ensite_signal import DxlSignalReport, iter_dxl_waveforms
+
+    check_waveform_files(study_plan, source)
+    for name in study_plan.waveforms.files:
+        if _is_dxl_signal(name):
+            planned = _signal_map(study_plan, name)
+            map_name = planned.map_name if planned is not None else None
+            report = DxlSignalReport()
+            with source.open(name) as stream:
+                for index, wave, point_id in iter_dxl_waveforms(stream, name, report):
+                    wave.meta["map_name"] = map_name
+                    yield f"{Path(name).with_suffix('')}_{index}", wave, point_id, map_name
+            message = report.message()
+            if message:
+                logger.warning("%s", message)
             continue
         yield (
             Path(name).stem,
@@ -874,9 +1026,8 @@ def dxl_map_name(data: bytes | str) -> str | None:
 
     The DIF file names a map after its file — ``Contact_Mapping_Model`` for
     every one of them — while the point exports carry what the operator called
-    it. The value is ``<model>\t<name>``: an export whose segments read
-    ``VoXel<TAB>VT induction`` names its map ``VoXel<TAB>REMAP - SR``, the same
-    shape with the same model in front. The part after the last tab is the name;
+    it. The value is ``<model>\t<name>``, the shape the segment lines of the
+    same export have, with the same model in front. The part after the last tab is the name;
     the whole string is kept by the caller so nothing is invented away.
 
     ``None`` when the line is absent or holds no name, which leaves the caller
@@ -913,21 +1064,40 @@ def _value_column(header: list[str]) -> str | None:
     return next((h for h in header if h in valid), None)
 
 
-def parse_ensite_map_pp(data: bytes | str, name: str = "") -> list[MeasurementPoint]:
-    """Parse a native structured ``Map_<channel>_*.csv`` (DxL point export).
+_POSITION_COLUMNS = (
+    "roving x",
+    "roving y",
+    "roving z",
+    "surface x",
+    "surface y",
+    "surface z",
+)
 
-    Skips the multi-section preamble via its ``Data starts in row,N`` marker,
-    reads the point table, and maps: ``surface x/y/z`` -> position, the
-    channel's value column (when its ``"<name> valid"`` sibling is set) ->
-    the measurement named by the ``Map type`` (P-P -> voltage, with the
-    polarity from the same header; LAT -> activation_time; CFE mean, Score,
-    …), ``adjTime (ms)`` -> annotation_time, ``force (g)`` -> contact_force,
-    ``roving x/y/z`` (labelled by ``Electrodes``) -> electrodes. Trailing
-    variable "Rov Tick" columns are ignored, so parsing is done by hand.
 
-    ``adjTime (ms)`` is the manual reference-time adjustment, not activation
-    time. A map's activation time is the ``LAT`` channel's own column.
+def _without_position(fields: list[str], col: dict[str, int]) -> bool:
+    """A point-table row for which the system recorded no location.
+
+    The export writes such a row with the roving electrode, its surface
+    projection and the surface normal all exactly ``0``, and flags it as not
+    utilised: the first row of one clinical export (1 of 6 024) and the whole
+    first freeze group of another (24 of 3 306). The row is otherwise complete
+    — it has a valid peak-to-peak value and a signal — so nothing but the
+    zeros tells it apart, and read as coordinates they put the point at the
+    origin of the tracking frame, from where it was snapped to the nearest
+    vertex (46.8 mm away in the first export) and counted as a measured site
+    by the distance mask.
+
+    Both triples must be present and zero. A table without the roving columns
+    cannot show the pattern, and a single triple at the origin is a position.
     """
+    try:
+        return all(float(fields[col[c]]) == 0.0 for c in _POSITION_COLUMNS)
+    except (KeyError, IndexError, ValueError):
+        return False
+
+
+def _dxl_table(data: bytes | str) -> tuple[list[str], dict[str, int], list[str], str]:
+    """``(header, column index, data lines, map type)`` of a DxL point table."""
     text = data.decode("utf-8", "ignore") if isinstance(data, bytes) else data
     lines = text.splitlines()
 
@@ -947,6 +1117,40 @@ def parse_ensite_map_pp(data: bytes | str, name: str = "") -> list[MeasurementPo
 
     header = [h.strip() for h in lines[data_row - 1].split(",")]
     col = {name: i for i, name in enumerate(header)}
+    return header, col, lines[data_row:], map_type
+
+
+def dxl_rows_without_position(data: bytes | str) -> tuple[int, int]:
+    """``(rows, rows without a recorded position)`` of a DxL point table.
+
+    What :func:`parse_ensite_map_pp` will leave out, for the plan to say.
+    """
+    _, col, lines, _ = _dxl_table(data)
+    rows = [line.split(",") for line in lines if line.strip() and line.strip() != "EOF"]
+    return len(rows), sum(_without_position(f, col) for f in rows)
+
+
+def parse_ensite_map_pp(data: bytes | str, name: str = "") -> list[MeasurementPoint]:
+    """Parse a native structured ``Map_<channel>_*.csv`` (DxL point export).
+
+    Skips the multi-section preamble via its ``Data starts in row,N`` marker,
+    reads the point table, and maps: ``surface x/y/z`` -> position, the
+    channel's value column (when its ``"<name> valid"`` sibling is set) ->
+    the measurement named by the ``Map type`` (P-P -> voltage, with the
+    polarity from the same header; LAT -> activation_time; CFE mean, Score,
+    …), ``adjTime (ms)`` -> annotation_time, ``force (g)`` -> contact_force,
+    ``roving x/y/z`` (labelled by ``Electrodes``) -> electrodes. Trailing
+    variable "Rov Tick" columns are ignored, so parsing is done by hand.
+
+    ``adjTime (ms)`` is the manual reference-time adjustment, not activation
+    time. A map's activation time is the ``LAT`` channel's own column.
+
+    Every table row with a position becomes a point, whether or not the system
+    used it for the map (``utilized``: displayed, not a duplicate of a nearby
+    point, within the projection distances). A row without a recorded position
+    is left out (:func:`_without_position`); ``index`` stays the row number.
+    """
+    header, col, data_lines, map_type = _dxl_table(data)
 
     value_col = _value_column(header) or "P-P"
     kind = _dxl_quantity(map_type)
@@ -964,12 +1168,14 @@ def parse_ensite_map_pp(data: bytes | str, name: str = "") -> list[MeasurementPo
             return None
 
     points: list[MeasurementPoint] = []
-    for i, line in enumerate(lines[data_row:]):
+    for i, line in enumerate(data_lines):
         if not line.strip():
             continue
         f = line.split(",")
         sx, sy, sz = num(f, "surface x"), num(f, "surface y"), num(f, "surface z")
         if sx is None or sy is None or sz is None:
+            continue
+        if _without_position(f, col):
             continue
         point = MeasurementPoint(position=np.array([sx, sy, sz], dtype=float), index=i)
 
@@ -1336,6 +1542,50 @@ def _points_files_for(source: ImportSource, map_files: list[str]) -> list[str]:
     )
 
 
+def _position_issues(source: ImportSource, points_files: list[str]) -> list[str]:
+    """Say how many point-table rows have no position and will not be imported.
+
+    One table is enough: an export writes the same rows once per channel.
+    """
+    if not points_files:
+        return []
+    try:
+        rows, without = dxl_rows_without_position(source.open(points_files[0]).read())
+    except (OSError, ValueError):
+        return []  # an unreadable table is reported by the import, not here
+    if not without:
+        return []
+    return [
+        f"{without} of {rows} point rows have no recorded position (roving and surface "
+        "coordinates all zero); not imported as points"
+    ]
+
+
+def _signal_row_issues(source: ImportSource, files: list[str]) -> list[tuple[str, str]]:
+    """``(file, message)`` for each DxL signal file with rows shorter than declared.
+
+    Counted without converting a sample, so the plan can say it before anyone
+    opts in; see :mod:`~pulse_ep.core.importers.ensite_signal`.
+    """
+    from pulse_ep.core.importers.ensite_signal import count_dxl_signal_rows
+
+    found: list[tuple[str, str]] = []
+    for name in files:
+        if not _is_dxl_signal(name):
+            continue
+        try:
+            with source.open(name) as stream:
+                message = count_dxl_signal_rows(stream, name).message()
+        except OSError:
+            continue
+        except ValueError as exc:
+            reason = str(exc).rsplit(": ", 1)[-1]
+            message = f"{Path(name).name}: not readable as a DxL signal file ({reason})"
+        if message:
+            found.append((name, message))
+    return found
+
+
 def _merge_point_sets(point_sets: list[list[MeasurementPoint]]) -> list[MeasurementPoint]:
     """Merge bi/uni/omni Map_PP point sets by point id (shared acquisition points)."""
     merged: dict[str, MeasurementPoint] = {}
@@ -1398,20 +1648,25 @@ class EnsiteImporter:
             counts = {f: _vertex_count(source, f) for f in files}
             distinct = {c for c in counts.values() if c}
             issues = ["vertex counts differ across grouped files"] if len(distinct) > 1 else []
-            scalar_fields = {}
+            # Every file is read for its label, also one whose name already
+            # types it: the two statements can disagree, and the plan is where
+            # that has to be said (see :func:`dif_typing`).
+            typed_files, typings = [], []
             for f in files:
-                descriptor = parse_map_descriptor(f)
-                # Only an untyped name needs the file read for its label.
-                label = None
-                if scalar_kind_for(descriptor) == UNKNOWN:
-                    try:
-                        label = dif_map_label(source.open(f).read())
-                    except OSError:
-                        label = None
-                kind = scalar_kind_for(descriptor, label)
-                scalar_fields[field_name(kind, "ensite_map_data")] = kind
-                issues += _typing_issues(f, descriptor, label)
+                try:
+                    data = source.open(f).read()
+                except OSError:
+                    data = None
+                if data is not None and b"<Map_data" not in data:
+                    continue  # geometry only: commit registers no field for it either
+                label = dif_map_label(data) if data is not None else None
+                typed_files.append(f)
+                typings.append(dif_typing(parse_map_descriptor(f), label))
+            names = _field_names(typings)
+            scalar_fields = {n: t.kind for n, t in zip(names, typings, strict=True)}
+            issues += _typing_issues(typed_files, typings, names)
             points_files = _points_files_for(source, files)
+            issues += _position_issues(source, points_files)
             maps.append(
                 MapPlan(
                     # What the operator called it, when the point exports say —
@@ -1442,7 +1697,10 @@ class EnsiteImporter:
                     files=[],
                     points_files=sorted(files),
                     n_vertices=0,
-                    issues=["Point-only map: no surface geometry; signal/point analysis only."],
+                    issues=[
+                        "Point-only map: no surface geometry; signal/point analysis only.",
+                        *_position_issues(source, sorted(files)),
+                    ],
                 )
             )
 
@@ -1480,6 +1738,9 @@ class EnsiteImporter:
                 "no geometry in this export (no DIF model, no anatomy) — "
                 f"nothing can be imported as a map; found {found}"
             )
+        for name, message in _signal_row_issues(source, wf_files):
+            planned = _signal_map(study, name)
+            (planned.issues if planned is not None else issues).append(message)
         return ImportPlan(studies=[study], issues=issues)
 
     def commit(self, plan: ImportPlan, source: ImportSource) -> list[Study]:

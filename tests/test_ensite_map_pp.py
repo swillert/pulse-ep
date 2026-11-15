@@ -159,7 +159,7 @@ _NAMED = (
     "Field Scaling: off\n"
     "Data starts in row,10\n"
     "\n"
-    "Map name:,VoXel\tREMAP - SR\n"
+    "Map name:,Model\tSecond Map\n"
     "Map type:,PP_bi\n"
     "# mapping pts:,1\n"
     "\n"
@@ -177,13 +177,12 @@ def test_the_map_name_is_read_from_below_the_data_row_marker():
     """
     from pulse_ep.core.importers.ensite import dxl_map_name
 
-    assert dxl_map_name(_NAMED) == "REMAP - SR"
+    assert dxl_map_name(_NAMED) == "Second Map"
 
 
 def test_the_model_prefix_before_the_tab_is_not_part_of_the_name():
     """``Map name:`` is ``<model>\\t<name>``, the same shape the segment lines
-    have — an export whose segments read ``VoXel<TAB>VT induction`` names its
-    map ``VoXel<TAB>REMAP - SR``."""
+    have: the model in front, a tab, and what the operator typed."""
     from pulse_ep.core.importers.ensite import dxl_map_name
 
     assert dxl_map_name("Map name:,Model\tThe Map\nData starts in row,3\n") == "The Map"
@@ -201,5 +200,5 @@ def test_channels_that_disagree_about_the_name_yield_none():
     """A map has one name or none — picking one of two would be a guess."""
     from pulse_ep.core.importers.ensite import dxl_map_name
 
-    other = _NAMED.replace("REMAP - SR", "Something Else")
+    other = _NAMED.replace("Second Map", "Something Else")
     assert dxl_map_name(_NAMED) != dxl_map_name(other)

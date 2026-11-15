@@ -1,0 +1,1141 @@
+{
+ "script": "publication/clinical_ensite/validate_export.py",
+ "export": "clinical EnSite X export A (path, study identifier and names withheld)",
+ "interval_labels_mV": [
+  "0-0.5",
+  "0.5-1.5",
+  ">1.5"
+ ],
+ "interval_bounds_sent": [
+  [
+   0.0,
+   0.5
+  ],
+  [
+   0.5,
+   1.5
+  ],
+  [
+   1.5,
+   1000000000.0
+  ]
+ ],
+ "methods": {
+  "triangle_mean": "legacy",
+  "openep": "OpenEP rule",
+  "piecewise_linear": "contour"
+ },
+ "mask_mm": 5.0,
+ "host": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "cpus": 2,
+  "platform": "linux",
+  "sqlalchemy": "2.0.57"
+ },
+ "inventory": {
+  "files": 51,
+  "console_build_by_csv_preamble": {
+   "6.0.0.683129": 45
+  },
+  "csv_files_by_element_and_file_version": {
+   "AutoMarkDistance / file version 1.0": 1,
+   "AutoMark_Data / file version 7.0": 1,
+   "BECI_Data_Raw / file version 1.0": 1,
+   "Computed_Magnetic_Location / file version 1.1": 1,
+   "Contact_Force_Computed / file version 5.2": 1,
+   "Contact_Force_Filtered / file version 5.2": 1,
+   "Contact_Force_Raw / file version 5.2": 1,
+   "Contact_Index_Data_Computed / file version 1.0": 1,
+   "Duo_AutoMarksSummaryList_VoXel / file version 3.0": 1,
+   "DxL / file version 11": 8,
+   "ECG_Waveforms_Filtered / file version 5.1": 1,
+   "ECG_Waveforms_Raw / file version 5.1": 1,
+   "EP_Catheter_Bipolar_Waveforms_Filtered / file version 5.2": 1,
+   "EP_Catheter_Bipolar_Waveforms_Raw / file version 5.2": 1,
+   "EP_Catheter_Impedance_Data_Filtered / file version 5.4": 1,
+   "EP_Catheter_Impedance_Data_Raw / file version 5.4": 1,
+   "EP_Catheter_Unipolar_Waveforms_Filtered / file version 6.4": 1,
+   "EP_Catheter_Unipolar_Waveforms_Raw / file version 6.4": 1,
+   "Electrode_Locations / file version 5.4": 1,
+   "EnGuide_Configuration / file version 6.0": 1,
+   "Filtered_Magnetic_Location / file version 1.1": 1,
+   "ICE_Contours_ICE_Markers_Locations / file version 1.0": 1,
+   "IC_BECI_Data_Raw / file version 1.0": 1,
+   "Labels / file version 6.2": 1,
+   "Lesions / file version 6.3": 1,
+   "Model_Point_Cloud / file version 5.16": 1,
+   "Notebook_By_Time / file version 5.3": 1,
+   "Notebook_By_Type / file version 5.3": 1,
+   "PFA_BECI_Computed / file version 2.0": 1,
+   "PFA_BECI_Raw / file version 2.0": 1,
+   "Patch_Impedance_Filtered / file version 5.3": 1,
+   "Patch_Impedance_Raw / file version 5.3": 1,
+   "Raw_Magnetic_Location / file version 1.1": 1,
+   "Respiration_Compensated_Magnetic_Location / file version 1.1": 1,
+   "Respiration_Waveform / file version 7.0": 1,
+   "Shadows / file version 5.3": 1,
+   "Tape_Measures / file version 5.3": 1,
+   "Volt_AutoMarksSummaryList / file version 3.0": 1
+  },
+  "dif_format_of_electrical_files": [
+   "SJM_DIF_5.0"
+  ],
+  "electrical_model_files": 1,
+  "distinct_electrical_geometries": 1,
+  "dif_labels": {
+   "DxL map P-P Voltage (bi)": 1
+  },
+  "map_status_comment": [
+   "Map_status for each vertex: 0=good, 1=scar (lowV_id), 2=unsampled (beyond InterpDist)"
+  ],
+  "anatomy_files": 2,
+  "anatomy_volumes": 10,
+  "point_tables": 8,
+  "dxl_signal_files": {},
+  "per_timepoint_signal_files": 16,
+  "name_polarity_vs_label": {
+   "files_with_polarity_in_name": 0,
+   "agree": 0,
+   "disagree": 0,
+   "name_says_nothing": 1
+  }
+ },
+ "reader_in_memory": {
+  "pulse_ep_version": "0.7.0",
+  "reader_sha256": {
+   "ensite.py": "5e2960eba7ee251bb444899ed207efda98a5ceeca2b805c1a10d2176066d1a34",
+   "ensite_signal.py": "6268a5604c011d654e67d9271c7636e47462c8080c5496a50c7d41dd0ac9f57e",
+   "lexicon.py": "2c25f6349a320a60e028d1620b3bc6e82601d6890612b50e26d1d62d6fc777e4"
+  },
+  "area_code_sha256": {
+   "epmap.py": "c3d892c3f1b26a60c301ef0bcebeac62e26fc841001e2935db681f445ec75e67"
+  },
+  "software_version_in_provenance": "6.0.0.683129",
+  "prepare_s": 0.219,
+  "commit_s": 1.435,
+  "plan": {
+   "maps": [
+    {
+     "fields": {
+      "voltage_bipolar": "voltage_bipolar"
+     },
+     "n_vertices": 65739,
+     "point_files": 8,
+     "issues": [
+      "24 of 3306 point rows have no recorded position (roving and surface coordinates all zero); not imported as points"
+     ]
+    }
+   ],
+   "plan_issues": [],
+   "signal_files": 16,
+   "signal_bytes": 18665340,
+   "signals_included_by_default": false,
+   "placed_point_files": 4,
+   "anatomy_files": 2,
+   "anatomy_volumes": 10
+  },
+  "maps_committed": 11,
+  "electrical_maps": 1,
+  "anatomy_maps": 10,
+  "placed_points": {
+   "ablation_pfa": 63,
+   "landmark": 74,
+   "marker": 1
+  }
+ },
+ "database": {
+  "database_url_form": "postgresql://",
+  "runs": [
+   {
+    "init_returncode": 0,
+    "import": {
+     "returncode": 0,
+     "wall_s": 19.677,
+     "peak_rss_mib": 639.6,
+     "cpu_user_s": 12.001,
+     "cpu_sys_s": 0.439,
+     "summary": [
+      "imported <study withheld>: 11 maps, 3282 points"
+     ]
+    },
+    "relation_growth_mib": 23.273
+   },
+   {
+    "init_returncode": 0,
+    "import": {
+     "returncode": 0,
+     "wall_s": 19.763,
+     "peak_rss_mib": 639.7,
+     "cpu_user_s": 12.71,
+     "cpu_sys_s": 0.442,
+     "summary": [
+      "imported <study withheld>: 11 maps, 3282 points"
+     ]
+    },
+    "relation_growth_mib": 23.273
+   },
+   {
+    "init_returncode": 0,
+    "import": {
+     "returncode": 0,
+     "wall_s": 16.777,
+     "peak_rss_mib": 639.9,
+     "cpu_user_s": 10.166,
+     "cpu_sys_s": 0.442,
+     "summary": [
+      "imported <study withheld>: 11 maps, 3282 points"
+     ]
+    },
+    "relation_growth_mib": 23.273
+   },
+   {
+    "init_returncode": 0,
+    "import": {
+     "returncode": 0,
+     "wall_s": 17.525,
+     "peak_rss_mib": 637.6,
+     "cpu_user_s": 10.604,
+     "cpu_sys_s": 0.418,
+     "summary": [
+      "imported <study withheld>: 11 maps, 3282 points"
+     ]
+    },
+    "relation_growth_mib": 23.273
+   },
+   {
+    "init_returncode": 0,
+    "import": {
+     "returncode": 0,
+     "wall_s": 18.798,
+     "peak_rss_mib": 637.7,
+     "cpu_user_s": 11.336,
+     "cpu_sys_s": 0.366,
+     "summary": [
+      "imported <study withheld>: 11 maps, 3282 points"
+     ]
+    },
+    "relation_growth_mib": 23.273
+   }
+  ],
+  "commands": {
+   "init": "pulse-ep-init --non-interactive --database-url <url> --admin-user admin --no-mcp",
+   "dry_run": "pulse-ep-import-ensite --input <export> --dry-run",
+   "import": "pulse-ep-import-ensite --input <export>"
+  },
+  "postgresql": "16.15",
+  "dry_run": {
+   "returncode": 0,
+   "wall_s": 2.987,
+   "peak_rss_mib": 485.9,
+   "cpu_user_s": 2.66,
+   "cpu_sys_s": 0.254,
+   "output": [
+    "study <withheld>  (vendor=ensite)",
+    "  map <name withheld>  verts=65739  fields=['voltage_bipolar']  point-files=8  issues=['24 of 3306 point rows have no recorded position (roving and surface coordinates all zero); not imported as points']",
+    "  waveforms: 16 files ~18.7 MB (include=False)",
+    "dry-run: nothing written"
+   ],
+   "wrote_nothing": true
+  },
+  "import_summary": {
+   "wall_s": {
+    "n": 5,
+    "median": 18.798,
+    "min": 16.777,
+    "max": 19.763
+   },
+   "peak_rss_mib": {
+    "n": 5,
+    "median": 639.6,
+    "min": 637.6,
+    "max": 639.9
+   },
+   "cpu_user_plus_sys_s": {
+    "n": 5,
+    "median": 11.702,
+    "min": 10.608,
+    "max": 13.152
+   },
+   "relation_growth_mib": {
+    "n": 5,
+    "median": 23.273,
+    "min": 23.273,
+    "max": 23.273
+   },
+   "definition": "one new process per run into an empty schema: interpreter start, plan, decode of every DIF, point and placed-point file, database write; signals not imported. Peak resident memory from wait4 of the import process, started by a bare wrapper interpreter. Relation growth: sum of pg_total_relation_size over public tables (heap, indexes, TOAST); WAL and source files excluded"
+  },
+  "row_counts": {
+   "studies": 1,
+   "epmaps": 11,
+   "measurement_points": 3282,
+   "placed_points": 138,
+   "waveforms": 0
+  }
+ },
+ "client_path": {
+  "server": "pulse-ep-server (Flask development server, one process), 127.0.0.1",
+  "client": "Python requests session: login_user, list_studies, list_epmaps_in_study, epmaps/<id>/scalars, get_mesh_data?representation=raw, calculate_areas_for_intervals",
+  "r_client": "not run: Rscript is not installed on this host",
+  "matlab_client": "not run: MATLAB is not installed on this host",
+  "studies_listed": 1,
+  "vendor": [
+   "ensite"
+  ],
+  "maps_listed": 11,
+  "maps_with_a_scalar_field": 1,
+  "area_request_latency_ms": {
+   "settings": 6,
+   "calls_per_setting": 5,
+   "median_of_setting_medians": 851.5,
+   "min_setting_median": 834.3,
+   "max_setting_median": 940.6,
+   "definition": "client-side wall time of one authenticated POST over loopback HTTP after one warm-up per setting; includes database read, mask, calculation and JSON"
+  }
+ },
+ "surfaces": [
+  {
+   "map": 1,
+   "field": "voltage_bipolar",
+   "dif_label": "DxL map P-P Voltage (bi)",
+   "label_polarity": "bipolar",
+   "name_polarity": null,
+   "n_vertices": 65739,
+   "n_triangles": 131474,
+   "finite_values": 65739,
+   "map_status_counts": {
+    "0": 32260,
+    "2": 33479
+   },
+   "status_0_and_finite": 32260,
+   "median_finite_mV": 0.487624,
+   "median_status_0_mV": 0.299578,
+   "min_mV": 0.047,
+   "max_mV": 5.0,
+   "values_not_positive": 0,
+   "surface_cm2": 258.2647909125903,
+   "label_check": {
+    "criterion": "|Map_data - point value| <= 0.001 at vertices <= 0.001 mm from a utilised point",
+    "by_map_type": {
+     "CFEmean_bi": {
+      "utilised_points_with_valid_value": 314,
+      "declared": "the mean interval based on CFE detections on the roving trace (in msec)",
+      "coincident_vertices": 5,
+      "within_0.001": 0,
+      "max_abs_diff": 75.829
+     },
+     "CFEstdDev_bi": {
+      "utilised_points_with_valid_value": 37,
+      "declared": "the standard deviation of the CFE mean intervals on the roving trace",
+      "coincident_vertices": 0
+     },
+     "Fractionation_bi": {
+      "utilised_points_with_valid_value": 676,
+      "declared": "the count of CFE detections (fractionation) on the roving trace",
+      "coincident_vertices": 15,
+      "within_0.001": 0,
+      "max_abs_diff": 1.843
+     },
+     "LAT_bi": {
+      "utilised_points_with_valid_value": 676,
+      "declared": "the LAT of the roving trace (in msec relative to the reference trace refTime)",
+      "coincident_vertices": 15,
+      "within_0.001": 0,
+      "max_abs_diff": 76.008
+     },
+     "PFreq_bi": {
+      "utilised_points_with_valid_value": 676,
+      "declared": "the peak frequency of the roving trace (in Hz)",
+      "coincident_vertices": 15,
+      "within_0.001": 0,
+      "max_abs_diff": 383.951
+     },
+     "PNeg_bi": {
+      "utilised_points_with_valid_value": 676,
+      "declared": "the peak negative voltage of the roving trace (in mV)",
+      "coincident_vertices": 15,
+      "within_0.001": 0,
+      "max_abs_diff": 1.987
+     },
+     "PP_bi": {
+      "utilised_points_with_valid_value": 676,
+      "declared": "the peak-to-peak voltage of the roving trace (in mV)",
+      "coincident_vertices": 15,
+      "within_0.001": 15,
+      "max_abs_diff": 5e-06
+     },
+     "Score_bi": {
+      "utilised_points_with_valid_value": 676,
+      "declared": "Score: the morphology match of the used ECG leads with the first beat collected (in percent)",
+      "coincident_vertices": 15,
+      "within_0.001": 0,
+      "max_abs_diff": 99.951
+     }
+    }
+   },
+   "point_table": {
+    "present": true,
+    "tables": 8,
+    "map_types": [
+     "CFEmean_bi",
+     "CFEstdDev_bi",
+     "Fractionation_bi",
+     "LAT_bi",
+     "PFreq_bi",
+     "PNeg_bi",
+     "PP_bi",
+     "Score_bi"
+    ],
+    "tables_share_positions_and_flags": true,
+    "rows": 3306,
+    "rows_without_position": 24,
+    "utilized": 676,
+    "displayed": 3306,
+    "rows_without_position_that_are_utilized": 0,
+    "freeze_groups": 139,
+    "utilized_declaration": "a flag for whether this point was Utilized in computing the map (i.e. it's Displayed; it's not a duplicate of nearby points; and it's within the Interior and Exterior projection distances).",
+    "projection_and_interpolation_mm": {
+     "Interior Projection Dist (mm)": "10",
+     "Exterior Projection Dist (mm)": "7",
+     "Interpolation Dist (mm)": "10"
+    },
+    "not_utilized_with_position": 2606,
+    "not_utilized_within_1mm_of_a_utilized_point": 2235,
+    "not_utilized_max_distance_to_a_utilized_point_mm": 19.815674
+   },
+   "areas_cm2_numpy": {
+    "as_served": {
+     "unmasked": {
+      "triangle_mean": [
+       129.6132935494199,
+       57.98767451352428,
+       70.66382284964615
+      ],
+      "openep": [
+       129.6132935494199,
+       57.98767451352428,
+       70.66382284964615
+      ],
+      "piecewise_linear": [
+       129.71510811281752,
+       58.599344509403124,
+       69.95033829036993
+      ],
+      "vertices_retained": 65739,
+      "faces_complete": 131474,
+      "faces_partial": 0,
+      "faces_with_mean_on_a_threshold": 0,
+      "area_complete_faces_cm2": 258.2647909125903,
+      "area_partial_faces_cm2": 0.0
+     },
+     "5mm": {
+      "triangle_mean": [
+       71.00508483069433,
+       25.86154268397488,
+       1.949916662296637
+      ],
+      "openep": [
+       66.84657218078388,
+       23.32152495194107,
+       1.676951885694804
+      ],
+      "piecewise_linear": [
+       66.82173074529065,
+       23.35337754685709,
+       1.6699407262717447
+      ],
+      "vertices_retained": 24207,
+      "faces_complete": 46685,
+      "faces_partial": 3435,
+      "faces_with_mean_on_a_threshold": 0,
+      "area_complete_faces_cm2": 91.84504901841977,
+      "area_partial_faces_cm2": 6.97149515854607,
+      "positions": 3282
+     },
+     "5mm_utilized_points_only": {
+      "triangle_mean": [
+       65.47349444636963,
+       21.980534977762318,
+       1.814762997607082
+      ],
+      "openep": [
+       61.363217356905366,
+       19.824454475730818,
+       1.5763473390748175
+      ],
+      "piecewise_linear": [
+       61.33359358971061,
+       19.848485239064306,
+       1.5819403429358099
+      ],
+      "vertices_retained": 21892,
+      "faces_complete": 42178,
+      "faces_partial": 3193,
+      "faces_with_mean_on_a_threshold": 0,
+      "area_complete_faces_cm2": 82.764019171711,
+      "area_partial_faces_cm2": 6.504773250028031,
+      "positions": 676
+     },
+     "5mm_rows_without_position_included": {
+      "triangle_mean": [
+       71.19765541198781,
+       25.86154268397488,
+       2.645471358604741
+      ],
+      "openep": [
+       66.9537095414359,
+       23.32152495194107,
+       2.240877074890679
+      ],
+      "piecewise_linear": [
+       66.93357909268234,
+       23.364269539540306,
+       2.2182629360448054
+      ],
+      "vertices_retained": 24406,
+      "faces_complete": 47031,
+      "faces_partial": 3538,
+      "faces_with_mean_on_a_threshold": 0,
+      "area_complete_faces_cm2": 92.51611156826766,
+      "area_partial_faces_cm2": 7.188557886299776,
+      "positions": 3306
+     }
+    },
+    "status_0_only": {
+     "unmasked": {
+      "triangle_mean": [
+       89.69383535879228,
+       35.6668797297158,
+       4.000605064895915
+      ],
+      "openep": [
+       86.88609275303259,
+       33.986415437339375,
+       3.6564688729224706
+      ],
+      "piecewise_linear": [
+       86.84914999226976,
+       34.033202310241876,
+       3.646624760782775
+      ],
+      "vertices_retained": 32260,
+      "faces_complete": 63325,
+      "faces_partial": 2380,
+      "faces_with_mean_on_a_threshold": 0,
+      "area_complete_faces_cm2": 124.52897706329443,
+      "area_partial_faces_cm2": 4.832343090109582
+     },
+     "5mm": {
+      "triangle_mean": [
+       69.19330557355045,
+       24.42151233053213,
+       1.814762997607082
+      ],
+      "openep": [
+       65.23566110562123,
+       22.03039483511577,
+       1.5763473390748175
+      ],
+      "piecewise_linear": [
+       65.20470576300869,
+       22.055757173867015,
+       1.5819403429358099
+      ],
+      "vertices_retained": 23419,
+      "faces_complete": 45208,
+      "faces_partial": 3240,
+      "faces_with_mean_on_a_threshold": 0,
+      "area_complete_faces_cm2": 88.8424032798118,
+      "area_partial_faces_cm2": 6.587177621877844,
+      "positions": 3282
+     },
+     "5mm_utilized_points_only": {
+      "triangle_mean": [
+       65.47349444636963,
+       21.980534977762318,
+       1.814762997607082
+      ],
+      "openep": [
+       61.363217356905366,
+       19.824454475730818,
+       1.5763473390748175
+      ],
+      "piecewise_linear": [
+       61.33359358971061,
+       19.848485239064306,
+       1.5819403429358099
+      ],
+      "vertices_retained": 21892,
+      "faces_complete": 42178,
+      "faces_partial": 3193,
+      "faces_with_mean_on_a_threshold": 0,
+      "area_complete_faces_cm2": 82.764019171711,
+      "area_partial_faces_cm2": 6.504773250028031,
+      "positions": 676
+     },
+     "5mm_rows_without_position_included": {
+      "triangle_mean": [
+       69.19330557355045,
+       24.42151233053213,
+       1.814762997607082
+      ],
+      "openep": [
+       65.23566110562123,
+       22.03039483511577,
+       1.5763473390748175
+      ],
+      "piecewise_linear": [
+       65.20470576300869,
+       22.055757173867015,
+       1.5819403429358099
+      ],
+      "vertices_retained": 23419,
+      "faces_complete": 45208,
+      "faces_partial": 3240,
+      "faces_with_mean_on_a_threshold": 0,
+      "area_complete_faces_cm2": 88.8424032798118,
+      "area_partial_faces_cm2": 6.587177621877844,
+      "positions": 3306
+     }
+    },
+    "effect_on_as_served_5mm": {
+     "utilized_points_only_minus_all_positions": {
+      "vertices_retained": -2315,
+      "triangle_mean": [
+       -5.531590384324701,
+       -3.8810077062125607,
+       -0.13515366468955503
+      ],
+      "openep": [
+       -5.483354823878514,
+       -3.4970704762102507,
+       -0.10060454661998652
+      ],
+      "piecewise_linear": [
+       -5.488137155580041,
+       -3.504892307792783,
+       -0.08800038333593485
+      ]
+     },
+     "rows_without_position_included_minus_all_positions": {
+      "vertices_retained": 199,
+      "triangle_mean": [
+       0.1925705812934808,
+       0.0,
+       0.6955546963081041
+      ],
+      "openep": [
+       0.10713736065201829,
+       0.0,
+       0.5639251891958752
+      ],
+      "piecewise_linear": [
+       0.11184834739168537,
+       0.0108919926832165,
+       0.5483222097730607
+      ]
+     }
+    },
+    "distance_from_frame_origin_to_nearest_vertex_mm": 369.828156,
+    "rule_differences_as_served": {
+     "unmasked": {
+      "legacy_minus_openep": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "contour_minus_openep": [
+       0.10181456339762462,
+       0.6116699958788416,
+       -0.7134845592762247
+      ]
+     },
+     "5mm": {
+      "legacy_minus_openep": [
+       4.158512649910449,
+       2.54001773203381,
+       0.27296477660183305
+      ],
+      "contour_minus_openep": [
+       -0.02484143549322937,
+       0.031852594916021104,
+       -0.007011159423059299
+      ]
+     }
+    }
+   },
+   "reader": {
+    "kind": "voltage_bipolar",
+    "unit": "mV",
+    "source": "ensite/6.0.0.683129 [DIF: DxL map P-P Voltage (bi); kind from DIF label]",
+    "status_valid": 32260,
+    "points_imported": 3282,
+    "point_measurements": {
+     "annotation_time": {
+      "kind": "annotation_time",
+      "unit": "ms",
+      "n": 3282
+     },
+     "fractionation": {
+      "kind": "fractionation",
+      "unit": "",
+      "n": 3282
+     },
+     "activation_time": {
+      "kind": "activation_time",
+      "unit": "ms",
+      "n": 3282
+     },
+     "peak_frequency": {
+      "kind": "peak_frequency",
+      "unit": "Hz",
+      "n": 3282
+     },
+     "voltage_peak_negative": {
+      "kind": "voltage_peak_negative",
+      "unit": "mV",
+      "n": 3282
+     },
+     "voltage_bipolar": {
+      "kind": "voltage_bipolar",
+      "unit": "mV",
+      "n": 3282
+     },
+     "map_score": {
+      "kind": "map_score",
+      "unit": "",
+      "n": 3282
+     },
+     "cfe_mean": {
+      "kind": "cfe_mean",
+      "unit": "ms",
+      "n": 1393
+     },
+     "cfe_stddev": {
+      "kind": "cfe_stddev",
+      "unit": "ms",
+      "n": 163
+     }
+    },
+    "values_identical_to_file": true
+   },
+   "client": {
+    "kind": "voltage_bipolar",
+    "unit": "mV",
+    "source": "ensite/6.0.0.683129 [DIF: DxL map P-P Voltage (bi); kind from DIF label]",
+    "n_valid_as_listed": 65739,
+    "is_primary_field_of_its_map": true,
+    "points_listed": 3282,
+    "points_in_raw_mesh": 3282,
+    "raw_mesh_load_s": 2.763,
+    "vertices_max_abs_diff_mm": 0.0,
+    "triangles_identical": true,
+    "values_max_abs_diff": 0.0,
+    "status_mask_identical": true,
+    "latency_ms": {
+     "triangle_mean|None": {
+      "n": 5,
+      "median": 940.6,
+      "min": 917.5,
+      "max": 1073.7
+     },
+     "openep|None": {
+      "n": 5,
+      "median": 873.3,
+      "min": 672.6,
+      "max": 1100.1
+     },
+     "piecewise_linear|None": {
+      "n": 5,
+      "median": 834.3,
+      "min": 744.8,
+      "max": 1104.1
+     },
+     "triangle_mean|5.0": {
+      "n": 5,
+      "median": 838.3,
+      "min": 829.7,
+      "max": 1082.7
+     },
+     "openep|5.0": {
+      "n": 5,
+      "median": 864.6,
+      "min": 774.2,
+      "max": 1086.2
+     },
+     "piecewise_linear|5.0": {
+      "n": 5,
+      "median": 835.2,
+      "min": 781.1,
+      "max": 1022.2
+     }
+    },
+    "area_responses_identical_on_repeat": true
+   },
+   "areas_cm2_by_route": {
+    "triangle_mean|None": {
+     "numpy": [
+      129.613294,
+      57.987675,
+      70.663823
+     ],
+     "memory": [
+      129.613294,
+      57.987675,
+      70.663823
+     ],
+     "rest": [
+      129.613294,
+      57.987675,
+      70.663823
+     ],
+     "mask_applied": false
+    },
+    "openep|None": {
+     "numpy": [
+      129.613294,
+      57.987675,
+      70.663823
+     ],
+     "memory": [
+      129.613294,
+      57.987675,
+      70.663823
+     ],
+     "rest": [
+      129.613294,
+      57.987675,
+      70.663823
+     ],
+     "mask_applied": false
+    },
+    "piecewise_linear|None": {
+     "numpy": [
+      129.715108,
+      58.599345,
+      69.950338
+     ],
+     "memory": [
+      129.715108,
+      58.599345,
+      69.950338
+     ],
+     "rest": [
+      129.715108,
+      58.599345,
+      69.950338
+     ],
+     "mask_applied": false
+    },
+    "triangle_mean|5.0": {
+     "numpy": [
+      71.005085,
+      25.861543,
+      1.949917
+     ],
+     "memory": [
+      71.005085,
+      25.861543,
+      1.949917
+     ],
+     "rest": [
+      71.005085,
+      25.861543,
+      1.949917
+     ],
+     "mask_applied": true
+    },
+    "openep|5.0": {
+     "numpy": [
+      66.846572,
+      23.321525,
+      1.676952
+     ],
+     "memory": [
+      66.846572,
+      23.321525,
+      1.676952
+     ],
+     "rest": [
+      66.846572,
+      23.321525,
+      1.676952
+     ],
+     "mask_applied": true
+    },
+    "piecewise_linear|5.0": {
+     "numpy": [
+      66.821731,
+      23.353378,
+      1.669941
+     ],
+     "memory": [
+      66.821731,
+      23.353378,
+      1.669941
+     ],
+     "rest": [
+      66.821731,
+      23.353378,
+      1.669941
+     ],
+     "mask_applied": true
+    }
+   },
+   "area_agreement_max_abs_diff_cm2": {
+    "values_compared": 18,
+    "rest_vs_memory": 0.0,
+    "memory_vs_numpy": 3.836930773104541e-13,
+    "rest_vs_numpy": 3.836930773104541e-13
+   },
+   "surface_cm2_reader": 258.26479091259034,
+   "surface_cm2_abs_diff": 5.684341886080802e-14,
+   "openep": {
+    "export_wall_s": 4.606,
+    "file_mib": 12.42,
+    "X": [
+     65739,
+     3
+    ],
+    "Triangulation": [
+     131474,
+     3
+    ],
+    "X_max_abs_diff_mm": 0.0,
+    "Triangulation_one_based_identical": true,
+    "act_bip": [
+     65739,
+     2
+    ],
+    "column": "surface.act_bip(:,2)",
+    "finite_values": 32260,
+    "finite_values_equal_status_0_count": true,
+    "finite_only_where_status_0": true,
+    "max_abs_diff_to_file_where_finite": 0.0,
+    "egmX_shape": [
+     3282,
+     3
+    ],
+    "electric_voltages_bipolar_finite": 3282
+   }
+  }
+ ],
+ "area_agreement_all_surfaces_max_abs_diff_cm2": {
+  "rest_vs_memory": 0.0,
+  "memory_vs_numpy": 3.836930773104541e-13,
+  "rest_vs_numpy": 3.836930773104541e-13,
+  "values_compared": 18
+ },
+ "signals_opt_in": {
+  "attempted": true,
+  "signal_files_in_export": 16,
+  "completed": true,
+  "run": {
+   "returncode": 0,
+   "wall_s": 27.085,
+   "peak_rss_mib": 921.2,
+   "cpu_user_s": 18.233,
+   "cpu_sys_s": 0.776
+  },
+  "command": "pulse-ep-import-ensite --input <export> --clear --waveforms --store-dir <dir>",
+  "reported_by_the_import": [
+   "  + 16 waveforms -> <dir>"
+  ],
+  "parquet_files": 16,
+  "parquet_mib": 8.17,
+  "waveform_rows": 16,
+  "distinct_files_referenced": 16,
+  "parquet_files_without_a_row": 0,
+  "rows_by_signal_type": {
+   "computed_magnetic_location": {
+    "rows": 1,
+    "rows_by_n_samples": {
+     "16": 1
+    },
+    "rows_with_point_id": 0,
+    "rows_with_map_id": 0,
+    "sample_rate_hz": [
+     100.0,
+     100.0
+    ]
+   },
+   "contact_force_computed": {
+    "rows": 1,
+    "rows_by_n_samples": {
+     "8": 1
+    },
+    "rows_with_point_id": 0,
+    "rows_with_map_id": 0,
+    "sample_rate_hz": [
+     50.0,
+     50.0
+    ]
+   },
+   "contact_force_filtered": {
+    "rows": 1,
+    "rows_by_n_samples": {
+     "8": 1
+    },
+    "rows_with_point_id": 0,
+    "rows_with_map_id": 0,
+    "sample_rate_hz": [
+     50.0,
+     50.0
+    ]
+   },
+   "contact_force_raw": {
+    "rows": 1,
+    "rows_by_n_samples": {
+     "8": 1
+    },
+    "rows_with_point_id": 0,
+    "rows_with_map_id": 0,
+    "sample_rate_hz": [
+     50.0,
+     50.0
+    ]
+   },
+   "contact_index_data_computed": {
+    "rows": 1,
+    "rows_by_n_samples": {
+     "5": 1
+    },
+    "rows_with_point_id": 0,
+    "rows_with_map_id": 0,
+    "sample_rate_hz": [
+     25.0,
+     25.0
+    ]
+   },
+   "ecg": {
+    "rows": 2,
+    "rows_by_n_samples": {
+     "301": 2
+    },
+    "rows_with_point_id": 0,
+    "rows_with_map_id": 0,
+    "sample_rate_hz": [
+     333.0,
+     2000.0
+    ]
+   },
+   "egm_bipolar": {
+    "rows": 2,
+    "rows_by_n_samples": {
+     "301": 2
+    },
+    "rows_with_point_id": 0,
+    "rows_with_map_id": 0,
+    "sample_rate_hz": [
+     2000.0,
+     2000.0
+    ]
+   },
+   "egm_unipolar": {
+    "rows": 2,
+    "rows_by_n_samples": {
+     "301": 2
+    },
+    "rows_with_point_id": 0,
+    "rows_with_map_id": 0,
+    "sample_rate_hz": [
+     2000.0,
+     2000.0
+    ]
+   },
+   "electrode_locations": {
+    "rows": 1,
+    "rows_by_n_samples": {
+     "16": 1
+    },
+    "rows_with_point_id": 0,
+    "rows_with_map_id": 0,
+    "sample_rate_hz": [
+     100.0,
+     100.0
+    ]
+   },
+   "filtered_magnetic_location": {
+    "rows": 1,
+    "rows_by_n_samples": {
+     "16": 1
+    },
+    "rows_with_point_id": 0,
+    "rows_with_map_id": 0,
+    "sample_rate_hz": [
+     100.0,
+     100.0
+    ]
+   },
+   "model_point_cloud": {
+    "rows": 1,
+    "rows_by_n_samples": {
+     "198186": 1
+    },
+    "rows_with_point_id": 0,
+    "rows_with_map_id": 0,
+    "sample_rate_hz": [
+     null,
+     null
+    ]
+   },
+   "raw_magnetic_location": {
+    "rows": 1,
+    "rows_by_n_samples": {
+     "16": 1
+    },
+    "rows_with_point_id": 0,
+    "rows_with_map_id": 0,
+    "sample_rate_hz": [
+     100.0,
+     100.0
+    ]
+   },
+   "respiration_compensated_magnetic_location": {
+    "rows": 1,
+    "rows_by_n_samples": {
+     "16": 1
+    },
+    "rows_with_point_id": 0,
+    "rows_with_map_id": 0,
+    "sample_rate_hz": [
+     100.0,
+     100.0
+    ]
+   }
+  },
+  "units": [
+   "[\"unknown\", \"g\", \"g*s\", \"unknown\", \"deg\", \"deg\", \"g\", \"g\", \"mm\", \"mm\", \"mm\", \"unknown\", \"degC\", \"degC\", \"unknown\", \"degC\", \"g\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"s\", \"unknown\", \"unknown\", \"unknown\", \"g\", \"g*s\", \"unknown\", \"deg\", \"deg\", \"g\", \"g\", \"mm\", \"mm\", \"mm\", \"unknown\", \"degC\", \"degC\", \"unknown\", \"degC\", \"g\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"s\", \"unknown\", \"unknown\", \"unknown\"]",
+   "[\"unknown\", \"g\", \"g*s\", \"unknown\", \"deg\", \"deg\", \"g\", \"g\", \"mm\", \"mm\", \"mm\", \"unknown\", \"degC\", \"degC\", \"unknown\", \"degC\", \"g\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"s\", \"unknown\", \"unknown\", \"unknown\"]",
+   "[\"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\"]",
+   "[\"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\"]",
+   "[\"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\"]",
+   "[\"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"deg\", \"unknown\", \"unknown\"]"
+  ],
+  "rows_after_the_command": {
+   "studies": 1,
+   "epmaps": 11,
+   "measurement_points": 3282,
+   "waveforms": 16
+  },
+  "shortest_stored_window": {
+   "n_samples_in_row": 301,
+   "rows_in_parquet": 301,
+   "samples_declared": null,
+   "samples_missing_at_end": null,
+   "non_finite_samples": 0
+  }
+ },
+ "identifier_scan": {
+  "guid_pattern_matches": 0,
+  "identifier_strings_searched": 84,
+  "identifier_strings_found": 0,
+  "found_only_inside_a_console_element_name": 1,
+  "dates": 0,
+  "epoch_second_values": 0,
+  "clock_times": 0,
+  "paths": 0,
+  "what_was_searched": "GUID pattern; every folder name of the export; every file name the console did not derive from its Export Data Element; study, segment, directory and map-name lines of every preamble; label and lesion texts; volume names; dates; epoch seconds; clock times; file-system paths"
+ }
+}

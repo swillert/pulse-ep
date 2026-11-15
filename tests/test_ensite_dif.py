@@ -94,6 +94,6 @@ def test_dif_to_epmap_registers_voltage_with_mask():
 
 def test_dif_to_epmap_unipolar_kind():
     (vol,) = parse_dif(_dif(_ONE_VOLUME))
-    desc = parse_map_descriptor("Contact_Mapping_Model_ReMap-unipolar.xml")
+    desc = parse_map_descriptor("Contact_Mapping_Model_SecondMap-unipolar.xml")
     epmap = dif_to_epmap(vol, desc, study_name="s", source="ensite")
     assert epmap.get_field("voltage_unipolar").kind == VOLTAGE_UNIPOLAR

@@ -40,7 +40,7 @@ def test_dif_bundle_is_an_anatomy_source(tmp_path):
     channels, fat) — geometry that is not in ``Model_Groups.xml``."""
     (tmp_path / "Model_Groups.xml").write_text(_MG)
     (tmp_path / "dif001.xml").write_text(
-        _MG.replace('name="Right"', 'name="LV WT 3mm (CT)"').replace(
+        _MG.replace('name="Right"', 'name="Wall shell 3 mm"').replace(
             'name="Left"', 'name="Channel"'
         )
     )
@@ -54,7 +54,7 @@ def test_dif_bundle_is_an_anatomy_source(tmp_path):
     chambers = {
         e.attributes["chamber"] for e in study.epmaps if e.attributes.get("kind") == "anatomy"
     }
-    assert chambers == {"Right", "Left", "LV WT 3mm (CT)", "Channel"}
+    assert chambers == {"Right", "Left", "Wall shell 3 mm", "Channel"}
 
 
 def test_dif_bundle_alone_is_recognised(tmp_path):

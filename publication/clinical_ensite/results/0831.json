@@ -1,0 +1,1175 @@
+{
+ "script": "publication/clinical_ensite/validate_export.py",
+ "export": "clinical EnSite X export 0831 (path, study identifier and names withheld)",
+ "interval_labels_mV": [
+  "0-0.5",
+  "0.5-1.5",
+  ">1.5"
+ ],
+ "interval_bounds_sent": [
+  [
+   0.0,
+   0.5
+  ],
+  [
+   0.5,
+   1.5
+  ],
+  [
+   1.5,
+   1000000000.0
+  ]
+ ],
+ "methods": {
+  "triangle_mean": "legacy",
+  "openep": "OpenEP rule",
+  "piecewise_linear": "contour"
+ },
+ "mask_mm": 5.0,
+ "host": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "cpus": 2,
+  "platform": "linux",
+  "sqlalchemy": "2.0.57"
+ },
+ "inventory": {
+  "files": 24,
+  "console_build_by_csv_preamble": {
+   "6.0.0.683129": 22
+  },
+  "csv_files_by_element_and_file_version": {
+   "DxL / file version 11": 20,
+   "Labels / file version 6.2": 1,
+   "Model_Point_Cloud / file version 5.16": 1
+  },
+  "dif_format_of_electrical_files": [
+   "SJM_DIF_5.0"
+  ],
+  "electrical_model_files": 1,
+  "distinct_electrical_geometries": 1,
+  "dif_labels": {
+   "DxL map P-P Voltage (omni)": 1
+  },
+  "map_status_comment": [
+   "Map_status for each vertex: 0=good, 1=scar (lowV_id), 2=unsampled (beyond InterpDist)"
+  ],
+  "anatomy_files": 1,
+  "anatomy_volumes": 1,
+  "point_tables": 11,
+  "dxl_signal_files": {
+   "Wave_bi_across.csv": {
+    "rows": 6024,
+    "sample_rate_hz": 2000.0,
+    "samples_declared": 2001.0,
+    "rows_by_sample_count": {
+     "1986": 28,
+     "2001": 5996
+    },
+    "rows_shorter_than_declared": 28
+   },
+   "Wave_bi_along.csv": {
+    "rows": 6024,
+    "sample_rate_hz": 2000.0,
+    "samples_declared": 2001.0,
+    "rows_by_sample_count": {
+     "1986": 32,
+     "2001": 5992
+    },
+    "rows_shorter_than_declared": 32
+   },
+   "Wave_refs.csv": {
+    "rows": 191,
+    "sample_rate_hz": 2000.0,
+    "samples_declared": 2001.0,
+    "rows_by_sample_count": {
+     "2001": 191
+    },
+    "rows_shorter_than_declared": 0
+   },
+   "Wave_refs2.csv": {
+    "rows": 191,
+    "sample_rate_hz": 2000.0,
+    "samples_declared": 0.0,
+    "rows_by_sample_count": {
+     "0": 191
+    },
+    "rows_shorter_than_declared": 0
+   },
+   "Wave_rov.csv": {
+    "rows": 6024,
+    "sample_rate_hz": 2000.0,
+    "samples_declared": 2001.0,
+    "rows_by_sample_count": {
+     "1986": 33,
+     "2001": 5991
+    },
+    "rows_shorter_than_declared": 33
+   },
+   "Wave_uni_across.csv": {
+    "rows": 6024,
+    "sample_rate_hz": 2000.0,
+    "samples_declared": 2001.0,
+    "rows_by_sample_count": {
+     "1986": 36,
+     "2001": 5988
+    },
+    "rows_shorter_than_declared": 36
+   },
+   "Wave_uni_along.csv": {
+    "rows": 6024,
+    "sample_rate_hz": 2000.0,
+    "samples_declared": 2001.0,
+    "rows_by_sample_count": {
+     "1986": 36,
+     "2001": 5988
+    },
+    "rows_shorter_than_declared": 36
+   },
+   "Wave_uni_corner.csv": {
+    "rows": 6024,
+    "sample_rate_hz": 2000.0,
+    "samples_declared": 2001.0,
+    "rows_by_sample_count": {
+     "1986": 36,
+     "2001": 5988
+    },
+    "rows_shorter_than_declared": 36
+   }
+  },
+  "per_timepoint_signal_files": 1,
+  "name_polarity_vs_label": {
+   "files_with_polarity_in_name": 0,
+   "agree": 0,
+   "disagree": 0,
+   "name_says_nothing": 1
+  }
+ },
+ "reader_in_memory": {
+  "pulse_ep_version": "0.7.0",
+  "reader_sha256": {
+   "ensite.py": "5e2960eba7ee251bb444899ed207efda98a5ceeca2b805c1a10d2176066d1a34",
+   "ensite_signal.py": "6268a5604c011d654e67d9271c7636e47462c8080c5496a50c7d41dd0ac9f57e",
+   "lexicon.py": "2c25f6349a320a60e028d1620b3bc6e82601d6890612b50e26d1d62d6fc777e4"
+  },
+  "area_code_sha256": {
+   "epmap.py": "c3d892c3f1b26a60c301ef0bcebeac62e26fc841001e2935db681f445ec75e67"
+  },
+  "software_version_in_provenance": "6.0.0.683129",
+  "prepare_s": 0.899,
+  "commit_s": 1.569,
+  "plan": {
+   "maps": [
+    {
+     "fields": {
+      "voltage_bipolar": "voltage_bipolar"
+     },
+     "n_vertices": 13518,
+     "point_files": 11,
+     "issues": [
+      "1 of 6024 point rows have no recorded position (roving and surface coordinates all zero); not imported as points",
+      "Wave_bi_across.csv: 28 of 6024 rows hold fewer samples than the 2001 declared (28 with 1986); such a row is imported with the samples it has",
+      "Wave_bi_along.csv: 32 of 6024 rows hold fewer samples than the 2001 declared (32 with 1986); such a row is imported with the samples it has",
+      "Wave_rov.csv: 33 of 6024 rows hold fewer samples than the 2001 declared (33 with 1986); such a row is imported with the samples it has",
+      "Wave_uni_across.csv: 36 of 6024 rows hold fewer samples than the 2001 declared (36 with 1986); such a row is imported with the samples it has",
+      "Wave_uni_along.csv: 36 of 6024 rows hold fewer samples than the 2001 declared (36 with 1986); such a row is imported with the samples it has",
+      "Wave_uni_corner.csv: 36 of 6024 rows hold fewer samples than the 2001 declared (36 with 1986); such a row is imported with the samples it has"
+     ]
+    }
+   ],
+   "plan_issues": [],
+   "signal_files": 9,
+   "signal_bytes": 562138309,
+   "signals_included_by_default": false,
+   "placed_point_files": 1,
+   "anatomy_files": 1,
+   "anatomy_volumes": 1
+  },
+  "maps_committed": 2,
+  "electrical_maps": 1,
+  "anatomy_maps": 1,
+  "placed_points": {
+   "landmark": 68
+  }
+ },
+ "database": {
+  "database_url_form": "postgresql://",
+  "runs": [
+   {
+    "init_returncode": 0,
+    "import": {
+     "returncode": 0,
+     "wall_s": 7.244,
+     "peak_rss_mib": 535.3,
+     "cpu_user_s": 6.032,
+     "cpu_sys_s": 0.416,
+     "summary": [
+      "imported <study withheld>: 2 maps, 6023 points"
+     ]
+    },
+    "relation_growth_mib": 11.648
+   },
+   {
+    "init_returncode": 0,
+    "import": {
+     "returncode": 0,
+     "wall_s": 6.999,
+     "peak_rss_mib": 533.3,
+     "cpu_user_s": 5.802,
+     "cpu_sys_s": 0.348,
+     "summary": [
+      "imported <study withheld>: 2 maps, 6023 points"
+     ]
+    },
+    "relation_growth_mib": 11.648
+   },
+   {
+    "init_returncode": 0,
+    "import": {
+     "returncode": 0,
+     "wall_s": 7.271,
+     "peak_rss_mib": 534.1,
+     "cpu_user_s": 6.091,
+     "cpu_sys_s": 0.39,
+     "summary": [
+      "imported <study withheld>: 2 maps, 6023 points"
+     ]
+    },
+    "relation_growth_mib": 11.648
+   },
+   {
+    "init_returncode": 0,
+    "import": {
+     "returncode": 0,
+     "wall_s": 7.292,
+     "peak_rss_mib": 534.9,
+     "cpu_user_s": 5.976,
+     "cpu_sys_s": 0.406,
+     "summary": [
+      "imported <study withheld>: 2 maps, 6023 points"
+     ]
+    },
+    "relation_growth_mib": 11.648
+   },
+   {
+    "init_returncode": 0,
+    "import": {
+     "returncode": 0,
+     "wall_s": 7.245,
+     "peak_rss_mib": 532.8,
+     "cpu_user_s": 5.811,
+     "cpu_sys_s": 0.404,
+     "summary": [
+      "imported <study withheld>: 2 maps, 6023 points"
+     ]
+    },
+    "relation_growth_mib": 11.648
+   }
+  ],
+  "commands": {
+   "init": "pulse-ep-init --non-interactive --database-url <url> --admin-user admin --no-mcp",
+   "dry_run": "pulse-ep-import-ensite --input <export> --dry-run",
+   "import": "pulse-ep-import-ensite --input <export>"
+  },
+  "postgresql": "16.15",
+  "dry_run": {
+   "returncode": 0,
+   "wall_s": 3.757,
+   "peak_rss_mib": 400.1,
+   "cpu_user_s": 3.345,
+   "cpu_sys_s": 0.305,
+   "output": [
+    "study <withheld>  (vendor=ensite)",
+    "  map <name withheld>  verts=13518  fields=['voltage_bipolar']  point-files=11  issues=['1 of 6024 point rows have no recorded position (roving and surface coordinates all zero); not imported as points', 'Wave_bi_across.csv: 28 of 6024 rows hold fewer samples than the 2001 declared (28 with 1986); such a row is imported with the samples it has', 'Wave_bi_along.csv: 32 of 6024 rows hold fewer samples than the 2001 declared (32 with 1986); such a row is imported with the samples it has', 'Wave_rov.csv: 33 of 6024 rows hold fewer samples than the 2001 declared (33 with 1986); such a row is imported with the samples it has', 'Wave_uni_across.csv: 36 of 6024 rows hold fewer samples than the 2001 declared (36 with 1986); such a row is imported with the samples it has', 'Wave_uni_along.csv: 36 of 6024 rows hold fewer samples than the 2001 declared (36 with 1986); such a row is imported with the samples it has', 'Wave_uni_corner.csv: 36 of 6024 rows hold fewer samples than the 2001 declared (36 with 1986); such a row is imported with the samples it has']",
+    "  waveforms: 9 files ~562.1 MB (include=False)",
+    "dry-run: nothing written"
+   ],
+   "wrote_nothing": true
+  },
+  "import_summary": {
+   "wall_s": {
+    "n": 5,
+    "median": 7.245,
+    "min": 6.999,
+    "max": 7.292
+   },
+   "peak_rss_mib": {
+    "n": 5,
+    "median": 534.1,
+    "min": 532.8,
+    "max": 535.3
+   },
+   "cpu_user_plus_sys_s": {
+    "n": 5,
+    "median": 6.382,
+    "min": 6.15,
+    "max": 6.481
+   },
+   "relation_growth_mib": {
+    "n": 5,
+    "median": 11.648,
+    "min": 11.648,
+    "max": 11.648
+   },
+   "definition": "one new process per run into an empty schema: interpreter start, plan, decode of every DIF, point and placed-point file, database write; signals not imported. Peak resident memory from wait4 of the import process, started by a bare wrapper interpreter. Relation growth: sum of pg_total_relation_size over public tables (heap, indexes, TOAST); WAL and source files excluded"
+  },
+  "row_counts": {
+   "studies": 1,
+   "epmaps": 2,
+   "measurement_points": 6023,
+   "placed_points": 68,
+   "waveforms": 0
+  }
+ },
+ "client_path": {
+  "server": "pulse-ep-server (Flask development server, one process), 127.0.0.1",
+  "client": "Python requests session: login_user, list_studies, list_epmaps_in_study, epmaps/<id>/scalars, get_mesh_data?representation=raw, calculate_areas_for_intervals",
+  "r_client": "not run: Rscript is not installed on this host",
+  "matlab_client": "not run: MATLAB is not installed on this host",
+  "studies_listed": 1,
+  "vendor": [
+   "ensite"
+  ],
+  "maps_listed": 2,
+  "maps_with_a_scalar_field": 1,
+  "area_request_latency_ms": {
+   "settings": 6,
+   "calls_per_setting": 5,
+   "median_of_setting_medians": 502.1,
+   "min_setting_median": 487.3,
+   "max_setting_median": 528.6,
+   "definition": "client-side wall time of one authenticated POST over loopback HTTP after one warm-up per setting; includes database read, mask, calculation and JSON"
+  }
+ },
+ "surfaces": [
+  {
+   "map": 1,
+   "field": "voltage_bipolar",
+   "dif_label": "DxL map P-P Voltage (omni)",
+   "label_polarity": "omnipolar",
+   "name_polarity": null,
+   "n_vertices": 13518,
+   "n_triangles": 27036,
+   "finite_values": 13518,
+   "map_status_counts": {
+    "0": 13518
+   },
+   "status_0_and_finite": 13518,
+   "median_finite_mV": 0.415759,
+   "median_status_0_mV": 0.415759,
+   "min_mV": 0.01,
+   "max_mV": 10.554499,
+   "values_not_positive": 0,
+   "surface_cm2": 243.95695979228412,
+   "label_check": {
+    "criterion": "|Map_data - point value| <= 0.001 at vertices <= 0.001 mm from a utilised point",
+    "by_map_type": {
+     "CFEmean_omni": {
+      "utilised_points_with_valid_value": 307,
+      "declared": "the mean interval based on CFE detections on the roving trace (in msec)",
+      "coincident_vertices": 3,
+      "within_0.001": 0,
+      "max_abs_diff": 45.312
+     },
+     "CFEstdDev_omni": {
+      "utilised_points_with_valid_value": 30,
+      "declared": "the standard deviation of the CFE mean intervals on the roving trace",
+      "coincident_vertices": 0
+     },
+     "CVConfidence_omni": {
+      "utilised_points_with_valid_value": 2603,
+      "declared": "A value in the range [0,1] that measures the confidence of the CV vector  over time where 1 means 100% confidence",
+      "coincident_vertices": 21,
+      "within_0.001": 0,
+      "max_abs_diff": 3.120103
+     },
+     "CVEaConfidence_omni": {
+      "utilised_points_with_valid_value": 2603,
+      "declared": "A value in the range [0,1] that measures the confidence of the CV vector  over time where 1 means 100% confidence",
+      "coincident_vertices": 21,
+      "within_0.001": 0,
+      "max_abs_diff": 3.14885
+     },
+     "CV_omni": {
+      "utilised_points_with_valid_value": 2603,
+      "declared": "Conduction Velocity based on LAT timing (BI) or OIS computation (OMNI)",
+      "coincident_vertices": 21,
+      "within_0.001": 0,
+      "max_abs_diff": 34.3128
+     },
+     "Fractionation_omni": {
+      "utilised_points_with_valid_value": 2603,
+      "declared": "the count of CFE detections (fractionation) on the roving trace",
+      "coincident_vertices": 21,
+      "within_0.001": 0,
+      "max_abs_diff": 2.155
+     },
+     "LAT_omni": {
+      "utilised_points_with_valid_value": 2603,
+      "declared": "the LAT of the roving trace (in msec relative to the reference trace refTime)",
+      "coincident_vertices": 21,
+      "within_0.001": 0,
+      "max_abs_diff": 332.307
+     },
+     "PFreq_omni": {
+      "utilised_points_with_valid_value": 2603,
+      "declared": "the peak frequency of the roving trace (in Hz)",
+      "coincident_vertices": 21,
+      "within_0.001": 0,
+      "max_abs_diff": 542.752
+     },
+     "PNeg_omni": {
+      "utilised_points_with_valid_value": 2603,
+      "declared": "the peak negative voltage of the roving trace (in mV)",
+      "coincident_vertices": 21,
+      "within_0.001": 0,
+      "max_abs_diff": 3.990614
+     },
+     "PP_omni": {
+      "utilised_points_with_valid_value": 2603,
+      "declared": "the peak-to-peak voltage of the roving trace (in mV)",
+      "coincident_vertices": 21,
+      "within_0.001": 21,
+      "max_abs_diff": 0.000495
+     },
+     "Score_omni": {
+      "utilised_points_with_valid_value": 2603,
+      "declared": "Score: the morphology match of the used ECG leads with the first beat collected (in percent)",
+      "coincident_vertices": 21,
+      "within_0.001": 0,
+      "max_abs_diff": 94.952
+     }
+    }
+   },
+   "point_table": {
+    "present": true,
+    "tables": 11,
+    "map_types": [
+     "CFEmean_omni",
+     "CFEstdDev_omni",
+     "CVConfidence_omni",
+     "CVEaConfidence_omni",
+     "CV_omni",
+     "Fractionation_omni",
+     "LAT_omni",
+     "PFreq_omni",
+     "PNeg_omni",
+     "PP_omni",
+     "Score_omni"
+    ],
+    "tables_share_positions_and_flags": true,
+    "rows": 6024,
+    "rows_without_position": 1,
+    "utilized": 2603,
+    "displayed": 6024,
+    "rows_without_position_that_are_utilized": 0,
+    "freeze_groups": 191,
+    "utilized_declaration": "a flag for whether this point was Utilized in computing the map (i.e. it's Displayed; it's not a duplicate of nearby points; and it's within the Interior and Exterior projection distances).",
+    "projection_and_interpolation_mm": {
+     "Interior Projection Dist (mm)": "30",
+     "Exterior Projection Dist (mm)": "10",
+     "Interpolation Dist (mm)": "30"
+    },
+    "not_utilized_with_position": 3420,
+    "not_utilized_within_1mm_of_a_utilized_point": 3210,
+    "not_utilized_max_distance_to_a_utilized_point_mm": 1.68742
+   },
+   "areas_cm2_numpy": {
+    "as_served": {
+     "unmasked": {
+      "triangle_mean": [
+       128.63905257235183,
+       69.68882430178829,
+       45.62908291814401
+      ],
+      "openep": [
+       128.63905257235183,
+       69.68882430178829,
+       45.62908291814401
+      ],
+      "piecewise_linear": [
+       128.92877196959148,
+       69.61800584631641,
+       45.41018197637623
+      ],
+      "vertices_retained": 13518,
+      "faces_complete": 27036,
+      "faces_partial": 0,
+      "faces_with_mean_on_a_threshold": 0,
+      "area_complete_faces_cm2": 243.95695979228412,
+      "area_partial_faces_cm2": 0.0
+     },
+     "5mm": {
+      "triangle_mean": [
+       90.56374118191142,
+       48.53434358580249,
+       38.21571216884675
+      ],
+      "openep": [
+       81.39384052978008,
+       43.549861058395805,
+       35.41137974311911
+      ],
+      "piecewise_linear": [
+       81.65277687356915,
+       43.485621699595576,
+       35.216682758130425
+      ],
+      "vertices_retained": 9315,
+      "faces_complete": 17730,
+      "faces_partial": 1800,
+      "faces_with_mean_on_a_threshold": 0,
+      "area_complete_faces_cm2": 160.35508133129497,
+      "area_partial_faces_cm2": 16.958715605265667,
+      "positions": 6023
+     },
+     "5mm_utilized_points_only": {
+      "triangle_mean": [
+       90.31109059409965,
+       48.31775789969214,
+       37.953336379297696
+      ],
+      "openep": [
+       80.96921423611914,
+       43.25167107353951,
+       35.14418008999154
+      ],
+      "piecewise_linear": [
+       81.22691784846901,
+       43.194902076707365,
+       34.943245474474
+      ],
+      "vertices_retained": 9269,
+      "faces_complete": 17619,
+      "faces_partial": 1834,
+      "faces_with_mean_on_a_threshold": 0,
+      "area_complete_faces_cm2": 159.36506539965023,
+      "area_partial_faces_cm2": 17.21711947343929,
+      "positions": 2603
+     },
+     "5mm_rows_without_position_included": {
+      "triangle_mean": [
+       90.56374118191142,
+       48.53434358580249,
+       38.21571216884675
+      ],
+      "openep": [
+       81.39384052978008,
+       43.549861058395805,
+       35.41137974311911
+      ],
+      "piecewise_linear": [
+       81.65277687356915,
+       43.485621699595576,
+       35.216682758130425
+      ],
+      "vertices_retained": 9315,
+      "faces_complete": 17730,
+      "faces_partial": 1800,
+      "faces_with_mean_on_a_threshold": 0,
+      "area_complete_faces_cm2": 160.35508133129497,
+      "area_partial_faces_cm2": 16.958715605265667,
+      "positions": 6024
+     }
+    },
+    "status_0_only": {
+     "unmasked": {
+      "triangle_mean": [
+       128.63905257235183,
+       69.68882430178829,
+       45.62908291814401
+      ],
+      "openep": [
+       128.63905257235183,
+       69.68882430178829,
+       45.62908291814401
+      ],
+      "piecewise_linear": [
+       128.92877196959148,
+       69.61800584631641,
+       45.41018197637623
+      ],
+      "vertices_retained": 13518,
+      "faces_complete": 27036,
+      "faces_partial": 0,
+      "faces_with_mean_on_a_threshold": 0,
+      "area_complete_faces_cm2": 243.95695979228412,
+      "area_partial_faces_cm2": 0.0
+     },
+     "5mm": {
+      "triangle_mean": [
+       90.56374118191142,
+       48.53434358580249,
+       38.21571216884675
+      ],
+      "openep": [
+       81.39384052978008,
+       43.549861058395805,
+       35.41137974311911
+      ],
+      "piecewise_linear": [
+       81.65277687356915,
+       43.485621699595576,
+       35.216682758130425
+      ],
+      "vertices_retained": 9315,
+      "faces_complete": 17730,
+      "faces_partial": 1800,
+      "faces_with_mean_on_a_threshold": 0,
+      "area_complete_faces_cm2": 160.35508133129497,
+      "area_partial_faces_cm2": 16.958715605265667,
+      "positions": 6023
+     },
+     "5mm_utilized_points_only": {
+      "triangle_mean": [
+       90.31109059409965,
+       48.31775789969214,
+       37.953336379297696
+      ],
+      "openep": [
+       80.96921423611914,
+       43.25167107353951,
+       35.14418008999154
+      ],
+      "piecewise_linear": [
+       81.22691784846901,
+       43.194902076707365,
+       34.943245474474
+      ],
+      "vertices_retained": 9269,
+      "faces_complete": 17619,
+      "faces_partial": 1834,
+      "faces_with_mean_on_a_threshold": 0,
+      "area_complete_faces_cm2": 159.36506539965023,
+      "area_partial_faces_cm2": 17.21711947343929,
+      "positions": 2603
+     },
+     "5mm_rows_without_position_included": {
+      "triangle_mean": [
+       90.56374118191142,
+       48.53434358580249,
+       38.21571216884675
+      ],
+      "openep": [
+       81.39384052978008,
+       43.549861058395805,
+       35.41137974311911
+      ],
+      "piecewise_linear": [
+       81.65277687356915,
+       43.485621699595576,
+       35.216682758130425
+      ],
+      "vertices_retained": 9315,
+      "faces_complete": 17730,
+      "faces_partial": 1800,
+      "faces_with_mean_on_a_threshold": 0,
+      "area_complete_faces_cm2": 160.35508133129497,
+      "area_partial_faces_cm2": 16.958715605265667,
+      "positions": 6024
+     }
+    },
+    "effect_on_as_served_5mm": {
+     "utilized_points_only_minus_all_positions": {
+      "vertices_retained": -46,
+      "triangle_mean": [
+       -0.25265058781177174,
+       -0.21658568611034923,
+       -0.26237578954905416
+      ],
+      "openep": [
+       -0.4246262936609355,
+       -0.2981899848562932,
+       -0.26719965312756955
+      ],
+      "piecewise_linear": [
+       -0.42585902510013796,
+       -0.2907196228882114,
+       -0.2734372836564276
+      ]
+     },
+     "rows_without_position_included_minus_all_positions": {
+      "vertices_retained": 0,
+      "triangle_mean": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "openep": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "piecewise_linear": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "distance_from_frame_origin_to_nearest_vertex_mm": 46.819719,
+    "rule_differences_as_served": {
+     "unmasked": {
+      "legacy_minus_openep": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "contour_minus_openep": [
+       0.2897193972396508,
+       -0.07081845547187982,
+       -0.21890094176777808
+      ]
+     },
+     "5mm": {
+      "legacy_minus_openep": [
+       9.169900652131346,
+       4.9844825274066835,
+       2.8043324257276367
+      ],
+      "contour_minus_openep": [
+       0.25893634378907393,
+       -0.06423935880022924,
+       -0.19469698498868837
+      ]
+     }
+    }
+   },
+   "reader": {
+    "kind": "voltage_bipolar",
+    "unit": "mV",
+    "source": "ensite/6.0.0.683129 [DIF: DxL map P-P Voltage (omni); kind from DIF label]",
+    "status_valid": 13518,
+    "points_imported": 6023,
+    "point_measurements": {
+     "annotation_time": {
+      "kind": "annotation_time",
+      "unit": "ms",
+      "n": 6023
+     },
+     "CV Confidence": {
+      "kind": "unknown",
+      "unit": "",
+      "n": 6023
+     },
+     "CV Ea Confidence": {
+      "kind": "unknown",
+      "unit": "",
+      "n": 6023
+     },
+     "CV": {
+      "kind": "unknown",
+      "unit": "",
+      "n": 6023
+     },
+     "fractionation": {
+      "kind": "fractionation",
+      "unit": "",
+      "n": 6023
+     },
+     "activation_time": {
+      "kind": "activation_time",
+      "unit": "ms",
+      "n": 6023
+     },
+     "peak_frequency": {
+      "kind": "peak_frequency",
+      "unit": "Hz",
+      "n": 6023
+     },
+     "voltage_peak_negative": {
+      "kind": "voltage_peak_negative",
+      "unit": "mV",
+      "n": 6023
+     },
+     "voltage_bipolar": {
+      "kind": "voltage_bipolar",
+      "unit": "mV",
+      "n": 6023
+     },
+     "map_score": {
+      "kind": "map_score",
+      "unit": "",
+      "n": 6023
+     },
+     "cfe_mean": {
+      "kind": "cfe_mean",
+      "unit": "ms",
+      "n": 692
+     },
+     "cfe_stddev": {
+      "kind": "cfe_stddev",
+      "unit": "ms",
+      "n": 102
+     }
+    },
+    "values_identical_to_file": true
+   },
+   "client": {
+    "kind": "voltage_bipolar",
+    "unit": "mV",
+    "source": "ensite/6.0.0.683129 [DIF: DxL map P-P Voltage (omni); kind from DIF label]",
+    "n_valid_as_listed": 13518,
+    "is_primary_field_of_its_map": true,
+    "points_listed": 6023,
+    "points_in_raw_mesh": 6023,
+    "raw_mesh_load_s": 1.793,
+    "vertices_max_abs_diff_mm": 0.0,
+    "triangles_identical": true,
+    "values_max_abs_diff": 0.0,
+    "status_mask_identical": true,
+    "latency_ms": {
+     "triangle_mean|None": {
+      "n": 5,
+      "median": 526.7,
+      "min": 481.7,
+      "max": 590.6
+     },
+     "openep|None": {
+      "n": 5,
+      "median": 528.6,
+      "min": 471.1,
+      "max": 636.6
+     },
+     "piecewise_linear|None": {
+      "n": 5,
+      "median": 502.8,
+      "min": 474.8,
+      "max": 626.3
+     },
+     "triangle_mean|5.0": {
+      "n": 5,
+      "median": 501.4,
+      "min": 487.1,
+      "max": 632.0
+     },
+     "openep|5.0": {
+      "n": 5,
+      "median": 499.6,
+      "min": 490.5,
+      "max": 691.6
+     },
+     "piecewise_linear|5.0": {
+      "n": 5,
+      "median": 487.3,
+      "min": 466.4,
+      "max": 601.7
+     }
+    },
+    "area_responses_identical_on_repeat": true
+   },
+   "areas_cm2_by_route": {
+    "triangle_mean|None": {
+     "numpy": [
+      128.639053,
+      69.688824,
+      45.629083
+     ],
+     "memory": [
+      128.639053,
+      69.688824,
+      45.629083
+     ],
+     "rest": [
+      128.639053,
+      69.688824,
+      45.629083
+     ],
+     "mask_applied": false
+    },
+    "openep|None": {
+     "numpy": [
+      128.639053,
+      69.688824,
+      45.629083
+     ],
+     "memory": [
+      128.639053,
+      69.688824,
+      45.629083
+     ],
+     "rest": [
+      128.639053,
+      69.688824,
+      45.629083
+     ],
+     "mask_applied": false
+    },
+    "piecewise_linear|None": {
+     "numpy": [
+      128.928772,
+      69.618006,
+      45.410182
+     ],
+     "memory": [
+      128.928772,
+      69.618006,
+      45.410182
+     ],
+     "rest": [
+      128.928772,
+      69.618006,
+      45.410182
+     ],
+     "mask_applied": false
+    },
+    "triangle_mean|5.0": {
+     "numpy": [
+      90.563741,
+      48.534344,
+      38.215712
+     ],
+     "memory": [
+      90.563741,
+      48.534344,
+      38.215712
+     ],
+     "rest": [
+      90.563741,
+      48.534344,
+      38.215712
+     ],
+     "mask_applied": true
+    },
+    "openep|5.0": {
+     "numpy": [
+      81.393841,
+      43.549861,
+      35.41138
+     ],
+     "memory": [
+      81.393841,
+      43.549861,
+      35.41138
+     ],
+     "rest": [
+      81.393841,
+      43.549861,
+      35.41138
+     ],
+     "mask_applied": true
+    },
+    "piecewise_linear|5.0": {
+     "numpy": [
+      81.652777,
+      43.485622,
+      35.216683
+     ],
+     "memory": [
+      81.652777,
+      43.485622,
+      35.216683
+     ],
+     "rest": [
+      81.652777,
+      43.485622,
+      35.216683
+     ],
+     "mask_applied": true
+    }
+   },
+   "area_agreement_max_abs_diff_cm2": {
+    "values_compared": 18,
+    "rest_vs_memory": 0.0,
+    "memory_vs_numpy": 2.2737367544323206e-13,
+    "rest_vs_numpy": 2.2737367544323206e-13
+   },
+   "surface_cm2_reader": 243.95695979228415,
+   "surface_cm2_abs_diff": 2.842170943040401e-14,
+   "openep": {
+    "export_wall_s": 5.697,
+    "file_mib": 9.15,
+    "X": [
+     13518,
+     3
+    ],
+    "Triangulation": [
+     27036,
+     3
+    ],
+    "X_max_abs_diff_mm": 0.0,
+    "Triangulation_one_based_identical": true,
+    "act_bip": [
+     13518,
+     2
+    ],
+    "column": "surface.act_bip(:,2)",
+    "finite_values": 13518,
+    "finite_values_equal_status_0_count": true,
+    "finite_only_where_status_0": true,
+    "max_abs_diff_to_file_where_finite": 0.0,
+    "egmX_shape": [
+     6023,
+     3
+    ],
+    "electric_voltages_bipolar_finite": 6023
+   }
+  }
+ ],
+ "area_agreement_all_surfaces_max_abs_diff_cm2": {
+  "rest_vs_memory": 0.0,
+  "memory_vs_numpy": 2.2737367544323206e-13,
+  "rest_vs_numpy": 2.2737367544323206e-13,
+  "values_compared": 18
+ },
+ "signals_opt_in": {
+  "attempted": true,
+  "signal_files_in_export": 9,
+  "completed": true,
+  "run": {
+   "returncode": 0,
+   "wall_s": 53.381,
+   "peak_rss_mib": 778.1,
+   "cpu_user_s": 47.702,
+   "cpu_sys_s": 3.228
+  },
+  "command": "pulse-ep-import-ensite --input <export> --clear --waveforms --store-dir <dir>",
+  "reported_by_the_import": [
+   "Wave_bi_across.csv: 28 of 6024 rows hold fewer samples than the 2001 declared (28 with 1986); such a row is imported with the samples it has",
+   "Wave_bi_along.csv: 32 of 6024 rows hold fewer samples than the 2001 declared (32 with 1986); such a row is imported with the samples it has",
+   "Wave_rov.csv: 33 of 6024 rows hold fewer samples than the 2001 declared (33 with 1986); such a row is imported with the samples it has",
+   "Wave_uni_across.csv: 36 of 6024 rows hold fewer samples than the 2001 declared (36 with 1986); such a row is imported with the samples it has",
+   "Wave_uni_along.csv: 36 of 6024 rows hold fewer samples than the 2001 declared (36 with 1986); such a row is imported with the samples it has",
+   "Wave_uni_corner.csv: 36 of 6024 rows hold fewer samples than the 2001 declared (36 with 1986); such a row is imported with the samples it has",
+   "  + 36336 waveforms -> <dir>"
+  ],
+  "parquet_files": 36336,
+  "parquet_mib": 402.75,
+  "waveform_rows": 36336,
+  "distinct_files_referenced": 36336,
+  "parquet_files_without_a_row": 0,
+  "rows_by_signal_type": {
+   "egm_bipolar": {
+    "rows": 6024,
+    "rows_by_n_samples": {
+     "1986": 33,
+     "2001": 5991
+    },
+    "rows_with_point_id": 6024,
+    "rows_with_map_id": 0,
+    "sample_rate_hz": [
+     2000.0,
+     2000.0
+    ]
+   },
+   "egm_bipolar_across": {
+    "rows": 6024,
+    "rows_by_n_samples": {
+     "1986": 28,
+     "2001": 5996
+    },
+    "rows_with_point_id": 6024,
+    "rows_with_map_id": 0,
+    "sample_rate_hz": [
+     2000.0,
+     2000.0
+    ]
+   },
+   "egm_bipolar_along": {
+    "rows": 6024,
+    "rows_by_n_samples": {
+     "1986": 32,
+     "2001": 5992
+    },
+    "rows_with_point_id": 6024,
+    "rows_with_map_id": 0,
+    "sample_rate_hz": [
+     2000.0,
+     2000.0
+    ]
+   },
+   "egm_reference": {
+    "rows": 191,
+    "rows_by_n_samples": {
+     "2001": 191
+    },
+    "rows_with_point_id": 0,
+    "rows_with_map_id": 0,
+    "sample_rate_hz": [
+     2000.0,
+     2000.0
+    ]
+   },
+   "egm_unipolar_across": {
+    "rows": 6024,
+    "rows_by_n_samples": {
+     "1986": 36,
+     "2001": 5988
+    },
+    "rows_with_point_id": 6024,
+    "rows_with_map_id": 0,
+    "sample_rate_hz": [
+     2000.0,
+     2000.0
+    ]
+   },
+   "egm_unipolar_along": {
+    "rows": 6024,
+    "rows_by_n_samples": {
+     "1986": 36,
+     "2001": 5988
+    },
+    "rows_with_point_id": 6024,
+    "rows_with_map_id": 0,
+    "sample_rate_hz": [
+     2000.0,
+     2000.0
+    ]
+   },
+   "egm_unipolar_corner": {
+    "rows": 6024,
+    "rows_by_n_samples": {
+     "1986": 36,
+     "2001": 5988
+    },
+    "rows_with_point_id": 6024,
+    "rows_with_map_id": 0,
+    "sample_rate_hz": [
+     2000.0,
+     2000.0
+    ]
+   },
+   "model_point_cloud": {
+    "rows": 1,
+    "rows_by_n_samples": {
+     "241274": 1
+    },
+    "rows_with_point_id": 0,
+    "rows_with_map_id": 0,
+    "sample_rate_hz": [
+     null,
+     null
+    ]
+   }
+  },
+  "units": [
+   "[\"unknown\", \"unknown\", \"unknown\", \"mm\", \"mm\", \"mm\", \"unknown\"]",
+   "[\"unknown\"]"
+  ],
+  "rows_after_the_command": {
+   "studies": 1,
+   "epmaps": 2,
+   "measurement_points": 6023,
+   "waveforms": 36336
+  },
+  "shortest_stored_window": {
+   "n_samples_in_row": 1986,
+   "rows_in_parquet": 1986,
+   "samples_declared": 2001,
+   "samples_missing_at_end": 15,
+   "non_finite_samples": 0
+  }
+ },
+ "identifier_scan": {
+  "guid_pattern_matches": 0,
+  "identifier_strings_searched": 68,
+  "identifier_strings_found": 0,
+  "found_only_inside_a_console_element_name": 0,
+  "dates": 0,
+  "epoch_second_values": 0,
+  "clock_times": 0,
+  "paths": 0,
+  "what_was_searched": "GUID pattern; every folder name of the export; every file name the console did not derive from its Export Data Element; study, segment, directory and map-name lines of every preamble; label and lesion texts; volume names; dates; epoch seconds; clock times; file-system paths"
+ }
+}
