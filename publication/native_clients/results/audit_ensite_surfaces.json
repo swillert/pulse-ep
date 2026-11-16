@@ -1,0 +1,23 @@
+{
+  "counts": {
+    "byte_identical_copies": 47,
+    "candidate_files": 149,
+    "electrical_model_files": 94,
+    "empty_geometry_elements": 0,
+    "files_failing": 0,
+    "files_passing": 102,
+    "files_with_zero_surfaces": 0,
+    "map_data_arrays": 94,
+    "map_data_entries": 3135618,
+    "map_status_arrays": 94,
+    "map_status_code_0": 2202409,
+    "map_status_code_2": 933209,
+    "map_status_entries": 3135618,
+    "map_status_entries_valid": 2202409,
+    "surfaces": 126,
+    "triangles": 7833033,
+    "unique_files": 102,
+    "vertices": 3921562
+  },
+  "exceptions": {}
+}

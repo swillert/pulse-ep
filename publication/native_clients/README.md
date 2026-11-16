@@ -22,6 +22,8 @@ with `pulse-ep-init`. MATLAB 26.1.0.3346908 (R2026a) Update 5. R 4.6.1 with httr
 | R client on the same maps | `clinical_r.R` | as above | `results/r_clinical_areas.csv` |
 | Join of the three and timing of the area route | `clients_and_latency.py` | as above | `results/clients_clinical.json` |
 | Native-surface audit of the CARTO reader | `tools/audit_native_surfaces.py carto ...` | 238 loose CARTO mesh files in 21 directories and the 12 mesh members of one study archive | `results/audit_carto_surfaces.json` |
+| Native-surface audit of the EnSite X reader | `tools/audit_native_surfaces.py ensite ...` | one directory tree of unpacked EnSite X exports (DIF files in 24 directories), five ZIP archives inside it and two further export archives | `results/audit_ensite_surfaces.json` |
+| Console build of those DIF files | `ensite_console_builds.py` | the same inputs | `results/ensite_console_builds.json` |
 
 The MATLAB tests run against the packaged toolbox: `build_toolbox` writes the
 `.mltbx`, the script unpacks it and puts the unpacked files on the path. It does

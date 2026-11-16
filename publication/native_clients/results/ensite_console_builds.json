@@ -1,0 +1,9 @@
+{
+  "distinct_xml_files_by_format": {
+    "SJM_DIF_5.0": 102
+  },
+  "distinct_xml_files_by_same_folder_console_build": {
+    "6.0.0.683129": 99,
+    "unknown": 3
+  }
+}
