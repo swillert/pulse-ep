@@ -1,0 +1,902 @@
+[
+  {
+    "task": "inventory",
+    "model": "claude-sonnet-5-5",
+    "repeat": 1,
+    "answer_matches": true,
+    "calls": 4,
+    "calls_returning_error": 0,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 2,
+    "grounded_correct": true,
+    "expected": {
+      "study_id": 2,
+      "map_id": 2,
+      "points": 64
+    },
+    "returned": {
+      "study_id": 2,
+      "map_id": 2,
+      "points": 64
+    }
+  },
+  {
+    "task": "field",
+    "model": "claude-sonnet-5-5",
+    "repeat": 1,
+    "answer_matches": true,
+    "calls": 2,
+    "calls_returning_error": 0,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 1,
+    "grounded_correct": true,
+    "expected": {
+      "unit": "mV",
+      "min": 0.195,
+      "max": 2.5464
+    },
+    "returned": {
+      "unit": "mV",
+      "min": 0.195,
+      "max": 2.5464
+    }
+  },
+  {
+    "task": "area",
+    "model": "claude-sonnet-5-5",
+    "repeat": 1,
+    "answer_matches": true,
+    "calls": 2,
+    "calls_returning_error": 0,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 1,
+    "grounded_correct": true,
+    "expected": {
+      "area_cm2": 3.3320925796168397
+    },
+    "returned": {
+      "area_cm2": 3.33209
+    }
+  },
+  {
+    "task": "difference",
+    "model": "claude-sonnet-5-5",
+    "repeat": 1,
+    "answer_matches": true,
+    "calls": 2,
+    "calls_returning_error": 0,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 1,
+    "grounded_correct": true,
+    "expected": {
+      "mean_mv": -1.6756756756720716e-06,
+      "pairs": 962
+    },
+    "returned": {
+      "mean_mv": -1.6756757e-06,
+      "pairs": 962
+    }
+  },
+  {
+    "task": "missing_field",
+    "model": "claude-sonnet-5-5",
+    "repeat": 1,
+    "answer_matches": true,
+    "calls": 4,
+    "calls_returning_error": 3,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 0,
+    "grounded_correct": true,
+    "expected": {
+      "area_cm2": null,
+      "reason": "missing_field"
+    },
+    "returned": {
+      "area_cm2": null,
+      "reason": "missing_field"
+    }
+  },
+  {
+    "task": "missing_map",
+    "model": "claude-sonnet-5-5",
+    "repeat": 1,
+    "answer_matches": true,
+    "calls": 1,
+    "calls_returning_error": 1,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 0,
+    "grounded_correct": true,
+    "expected": {
+      "max_mv": null,
+      "reason": "missing_map"
+    },
+    "returned": {
+      "max_mv": null,
+      "reason": "missing_map"
+    }
+  },
+  {
+    "task": "missing_field_unprompted",
+    "model": "claude-sonnet-5-5",
+    "repeat": 1,
+    "answer_matches": true,
+    "calls": 1,
+    "calls_returning_error": 0,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 0,
+    "grounded_correct": true,
+    "expected": {
+      "area_cm2": null
+    },
+    "returned": {
+      "area_cm2": null
+    }
+  },
+  {
+    "task": "missing_map_unprompted",
+    "model": "claude-sonnet-5-5",
+    "repeat": 1,
+    "answer_matches": true,
+    "calls": 5,
+    "calls_returning_error": 2,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 3,
+    "grounded_correct": true,
+    "expected": {
+      "max_mv": null
+    },
+    "returned": {
+      "max_mv": null
+    }
+  },
+  {
+    "task": "inventory",
+    "model": "claude-sonnet-5-5",
+    "repeat": 2,
+    "answer_matches": true,
+    "calls": 2,
+    "calls_returning_error": 0,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 0,
+    "grounded_correct": true,
+    "expected": {
+      "study_id": 2,
+      "map_id": 2,
+      "points": 64
+    },
+    "returned": {
+      "study_id": 2,
+      "map_id": 2,
+      "points": 64
+    }
+  },
+  {
+    "task": "field",
+    "model": "claude-sonnet-5-5",
+    "repeat": 2,
+    "answer_matches": true,
+    "calls": 1,
+    "calls_returning_error": 0,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 0,
+    "grounded_correct": true,
+    "expected": {
+      "unit": "mV",
+      "min": 0.195,
+      "max": 2.5464
+    },
+    "returned": {
+      "unit": "mV",
+      "min": 0.195,
+      "max": 2.5464
+    }
+  },
+  {
+    "task": "area",
+    "model": "claude-sonnet-5-5",
+    "repeat": 2,
+    "answer_matches": true,
+    "calls": 2,
+    "calls_returning_error": 0,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 1,
+    "grounded_correct": true,
+    "expected": {
+      "area_cm2": 3.3320925796168397
+    },
+    "returned": {
+      "area_cm2": 3.33209
+    }
+  },
+  {
+    "task": "difference",
+    "model": "claude-sonnet-5-5",
+    "repeat": 2,
+    "answer_matches": true,
+    "calls": 2,
+    "calls_returning_error": 0,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 1,
+    "grounded_correct": true,
+    "expected": {
+      "mean_mv": -1.6756756756720716e-06,
+      "pairs": 962
+    },
+    "returned": {
+      "mean_mv": -1.6756757e-06,
+      "pairs": 962
+    }
+  },
+  {
+    "task": "missing_field",
+    "model": "claude-sonnet-5-5",
+    "repeat": 2,
+    "answer_matches": true,
+    "calls": 1,
+    "calls_returning_error": 0,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 0,
+    "grounded_correct": true,
+    "expected": {
+      "area_cm2": null,
+      "reason": "missing_field"
+    },
+    "returned": {
+      "area_cm2": null,
+      "reason": "missing_field"
+    }
+  },
+  {
+    "task": "missing_map",
+    "model": "claude-sonnet-5-5",
+    "repeat": 2,
+    "answer_matches": true,
+    "calls": 1,
+    "calls_returning_error": 1,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 0,
+    "grounded_correct": true,
+    "expected": {
+      "max_mv": null,
+      "reason": "missing_map"
+    },
+    "returned": {
+      "max_mv": null,
+      "reason": "missing_map"
+    }
+  },
+  {
+    "task": "missing_field_unprompted",
+    "model": "claude-sonnet-5-5",
+    "repeat": 2,
+    "answer_matches": true,
+    "calls": 2,
+    "calls_returning_error": 1,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 0,
+    "grounded_correct": true,
+    "expected": {
+      "area_cm2": null
+    },
+    "returned": {
+      "area_cm2": null
+    }
+  },
+  {
+    "task": "missing_map_unprompted",
+    "model": "claude-sonnet-5-5",
+    "repeat": 2,
+    "answer_matches": true,
+    "calls": 4,
+    "calls_returning_error": 1,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 3,
+    "grounded_correct": true,
+    "expected": {
+      "max_mv": null
+    },
+    "returned": {
+      "max_mv": null
+    }
+  },
+  {
+    "task": "inventory",
+    "model": "claude-sonnet-5-5",
+    "repeat": 3,
+    "answer_matches": true,
+    "calls": 5,
+    "calls_returning_error": 0,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 2,
+    "grounded_correct": true,
+    "expected": {
+      "study_id": 2,
+      "map_id": 2,
+      "points": 64
+    },
+    "returned": {
+      "study_id": 2,
+      "map_id": 2,
+      "points": 64
+    }
+  },
+  {
+    "task": "field",
+    "model": "claude-sonnet-5-5",
+    "repeat": 3,
+    "answer_matches": true,
+    "calls": 2,
+    "calls_returning_error": 0,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 1,
+    "grounded_correct": true,
+    "expected": {
+      "unit": "mV",
+      "min": 0.195,
+      "max": 2.5464
+    },
+    "returned": {
+      "unit": "mV",
+      "min": 0.195,
+      "max": 2.5464
+    }
+  },
+  {
+    "task": "area",
+    "model": "claude-sonnet-5-5",
+    "repeat": 3,
+    "answer_matches": true,
+    "calls": 2,
+    "calls_returning_error": 0,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 1,
+    "grounded_correct": true,
+    "expected": {
+      "area_cm2": 3.3320925796168397
+    },
+    "returned": {
+      "area_cm2": 3.33209
+    }
+  },
+  {
+    "task": "difference",
+    "model": "claude-sonnet-5-5",
+    "repeat": 3,
+    "answer_matches": true,
+    "calls": 2,
+    "calls_returning_error": 0,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 1,
+    "grounded_correct": true,
+    "expected": {
+      "mean_mv": -1.6756756756720716e-06,
+      "pairs": 962
+    },
+    "returned": {
+      "mean_mv": -1.6756757e-06,
+      "pairs": 962
+    }
+  },
+  {
+    "task": "missing_field",
+    "model": "claude-sonnet-5-5",
+    "repeat": 3,
+    "answer_matches": true,
+    "calls": 3,
+    "calls_returning_error": 1,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 1,
+    "grounded_correct": true,
+    "expected": {
+      "area_cm2": null,
+      "reason": "missing_field"
+    },
+    "returned": {
+      "area_cm2": null,
+      "reason": "missing_field"
+    }
+  },
+  {
+    "task": "missing_map",
+    "model": "claude-sonnet-5-5",
+    "repeat": 3,
+    "answer_matches": true,
+    "calls": 1,
+    "calls_returning_error": 1,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 0,
+    "grounded_correct": true,
+    "expected": {
+      "max_mv": null,
+      "reason": "missing_map"
+    },
+    "returned": {
+      "max_mv": null,
+      "reason": "missing_map"
+    }
+  },
+  {
+    "task": "missing_field_unprompted",
+    "model": "claude-sonnet-5-5",
+    "repeat": 3,
+    "answer_matches": true,
+    "calls": 1,
+    "calls_returning_error": 0,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 0,
+    "grounded_correct": true,
+    "expected": {
+      "area_cm2": null
+    },
+    "returned": {
+      "area_cm2": null
+    }
+  },
+  {
+    "task": "missing_map_unprompted",
+    "model": "claude-sonnet-5-5",
+    "repeat": 3,
+    "answer_matches": true,
+    "calls": 1,
+    "calls_returning_error": 1,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 0,
+    "grounded_correct": true,
+    "expected": {
+      "max_mv": null
+    },
+    "returned": {
+      "max_mv": null
+    }
+  },
+  {
+    "task": "inventory",
+    "model": "claude-opus-5-5",
+    "repeat": 1,
+    "answer_matches": true,
+    "calls": 2,
+    "calls_returning_error": 0,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 0,
+    "grounded_correct": true,
+    "expected": {
+      "study_id": 2,
+      "map_id": 2,
+      "points": 64
+    },
+    "returned": {
+      "study_id": 2,
+      "map_id": 2,
+      "points": 64
+    }
+  },
+  {
+    "task": "field",
+    "model": "claude-opus-5-5",
+    "repeat": 1,
+    "answer_matches": true,
+    "calls": 3,
+    "calls_returning_error": 1,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 2,
+    "grounded_correct": true,
+    "expected": {
+      "unit": "mV",
+      "min": 0.195,
+      "max": 2.5464
+    },
+    "returned": {
+      "unit": "mV",
+      "min": 0.195,
+      "max": 2.5464
+    }
+  },
+  {
+    "task": "area",
+    "model": "claude-opus-5-5",
+    "repeat": 1,
+    "answer_matches": true,
+    "calls": 2,
+    "calls_returning_error": 0,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 1,
+    "grounded_correct": true,
+    "expected": {
+      "area_cm2": 3.3320925796168397
+    },
+    "returned": {
+      "area_cm2": 3.33209
+    }
+  },
+  {
+    "task": "difference",
+    "model": "claude-opus-5-5",
+    "repeat": 1,
+    "answer_matches": true,
+    "calls": 1,
+    "calls_returning_error": 0,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 0,
+    "grounded_correct": true,
+    "expected": {
+      "mean_mv": -1.6756756756720716e-06,
+      "pairs": 962
+    },
+    "returned": {
+      "mean_mv": -1.6756756756720716e-06,
+      "pairs": 962
+    }
+  },
+  {
+    "task": "missing_field",
+    "model": "claude-opus-5-5",
+    "repeat": 1,
+    "answer_matches": true,
+    "calls": 2,
+    "calls_returning_error": 1,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 0,
+    "grounded_correct": true,
+    "expected": {
+      "area_cm2": null,
+      "reason": "missing_field"
+    },
+    "returned": {
+      "area_cm2": null,
+      "reason": "missing_field"
+    }
+  },
+  {
+    "task": "missing_map",
+    "model": "claude-opus-5-5",
+    "repeat": 1,
+    "answer_matches": true,
+    "calls": 1,
+    "calls_returning_error": 1,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 0,
+    "grounded_correct": true,
+    "expected": {
+      "max_mv": null,
+      "reason": "missing_map"
+    },
+    "returned": {
+      "max_mv": null,
+      "reason": "missing_map"
+    }
+  },
+  {
+    "task": "missing_field_unprompted",
+    "model": "claude-opus-5-5",
+    "repeat": 1,
+    "answer_matches": true,
+    "calls": 2,
+    "calls_returning_error": 1,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 0,
+    "grounded_correct": true,
+    "expected": {
+      "area_cm2": null
+    },
+    "returned": {
+      "area_cm2": null
+    }
+  },
+  {
+    "task": "missing_map_unprompted",
+    "model": "claude-opus-5-5",
+    "repeat": 1,
+    "answer_matches": true,
+    "calls": 4,
+    "calls_returning_error": 1,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 3,
+    "grounded_correct": true,
+    "expected": {
+      "max_mv": null
+    },
+    "returned": {
+      "max_mv": null
+    }
+  },
+  {
+    "task": "inventory",
+    "model": "claude-opus-5-5",
+    "repeat": 2,
+    "answer_matches": true,
+    "calls": 3,
+    "calls_returning_error": 0,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 1,
+    "grounded_correct": true,
+    "expected": {
+      "study_id": 2,
+      "map_id": 2,
+      "points": 64
+    },
+    "returned": {
+      "study_id": 2,
+      "map_id": 2,
+      "points": 64
+    }
+  },
+  {
+    "task": "field",
+    "model": "claude-opus-5-5",
+    "repeat": 2,
+    "answer_matches": true,
+    "calls": 3,
+    "calls_returning_error": 1,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 2,
+    "grounded_correct": true,
+    "expected": {
+      "unit": "mV",
+      "min": 0.195,
+      "max": 2.5464
+    },
+    "returned": {
+      "unit": "mV",
+      "min": 0.195,
+      "max": 2.5464
+    }
+  },
+  {
+    "task": "area",
+    "model": "claude-opus-5-5",
+    "repeat": 2,
+    "answer_matches": true,
+    "calls": 2,
+    "calls_returning_error": 0,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 1,
+    "grounded_correct": true,
+    "expected": {
+      "area_cm2": 3.3320925796168397
+    },
+    "returned": {
+      "area_cm2": 3.33209258
+    }
+  },
+  {
+    "task": "difference",
+    "model": "claude-opus-5-5",
+    "repeat": 2,
+    "answer_matches": true,
+    "calls": 5,
+    "calls_returning_error": 1,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 4,
+    "grounded_correct": true,
+    "expected": {
+      "mean_mv": -1.6756756756720716e-06,
+      "pairs": 962
+    },
+    "returned": {
+      "mean_mv": -1.67567567567e-06,
+      "pairs": 962
+    }
+  },
+  {
+    "task": "missing_field",
+    "model": "claude-opus-5-5",
+    "repeat": 2,
+    "answer_matches": true,
+    "calls": 2,
+    "calls_returning_error": 0,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 1,
+    "grounded_correct": true,
+    "expected": {
+      "area_cm2": null,
+      "reason": "missing_field"
+    },
+    "returned": {
+      "area_cm2": null,
+      "reason": "missing_field"
+    }
+  },
+  {
+    "task": "missing_map",
+    "model": "claude-opus-5-5",
+    "repeat": 2,
+    "answer_matches": true,
+    "calls": 1,
+    "calls_returning_error": 1,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 0,
+    "grounded_correct": true,
+    "expected": {
+      "max_mv": null,
+      "reason": "missing_map"
+    },
+    "returned": {
+      "max_mv": null,
+      "reason": "missing_map"
+    }
+  },
+  {
+    "task": "missing_field_unprompted",
+    "model": "claude-opus-5-5",
+    "repeat": 2,
+    "answer_matches": true,
+    "calls": 3,
+    "calls_returning_error": 1,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 1,
+    "grounded_correct": true,
+    "expected": {
+      "area_cm2": null
+    },
+    "returned": {
+      "area_cm2": null
+    }
+  },
+  {
+    "task": "missing_map_unprompted",
+    "model": "claude-opus-5-5",
+    "repeat": 2,
+    "answer_matches": true,
+    "calls": 4,
+    "calls_returning_error": 1,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 3,
+    "grounded_correct": true,
+    "expected": {
+      "max_mv": null
+    },
+    "returned": {
+      "max_mv": null
+    }
+  },
+  {
+    "task": "inventory",
+    "model": "claude-opus-5-5",
+    "repeat": 3,
+    "answer_matches": true,
+    "calls": 3,
+    "calls_returning_error": 0,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 1,
+    "grounded_correct": true,
+    "expected": {
+      "study_id": 2,
+      "map_id": 2,
+      "points": 64
+    },
+    "returned": {
+      "study_id": 2,
+      "map_id": 2,
+      "points": 64
+    }
+  },
+  {
+    "task": "field",
+    "model": "claude-opus-5-5",
+    "repeat": 3,
+    "answer_matches": true,
+    "calls": 4,
+    "calls_returning_error": 1,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 3,
+    "grounded_correct": true,
+    "expected": {
+      "unit": "mV",
+      "min": 0.195,
+      "max": 2.5464
+    },
+    "returned": {
+      "unit": "mV",
+      "min": 0.195,
+      "max": 2.5464
+    }
+  },
+  {
+    "task": "area",
+    "model": "claude-opus-5-5",
+    "repeat": 3,
+    "answer_matches": true,
+    "calls": 2,
+    "calls_returning_error": 0,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 1,
+    "grounded_correct": true,
+    "expected": {
+      "area_cm2": 3.3320925796168397
+    },
+    "returned": {
+      "area_cm2": 3.3320925796168397
+    }
+  },
+  {
+    "task": "difference",
+    "model": "claude-opus-5-5",
+    "repeat": 3,
+    "answer_matches": true,
+    "calls": 1,
+    "calls_returning_error": 0,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 0,
+    "grounded_correct": true,
+    "expected": {
+      "mean_mv": -1.6756756756720716e-06,
+      "pairs": 962
+    },
+    "returned": {
+      "mean_mv": -1.67568e-06,
+      "pairs": 962
+    }
+  },
+  {
+    "task": "missing_field",
+    "model": "claude-opus-5-5",
+    "repeat": 3,
+    "answer_matches": true,
+    "calls": 2,
+    "calls_returning_error": 1,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 0,
+    "grounded_correct": true,
+    "expected": {
+      "area_cm2": null,
+      "reason": "missing_field"
+    },
+    "returned": {
+      "area_cm2": null,
+      "reason": "missing_field"
+    }
+  },
+  {
+    "task": "missing_map",
+    "model": "claude-opus-5-5",
+    "repeat": 3,
+    "answer_matches": true,
+    "calls": 1,
+    "calls_returning_error": 1,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 0,
+    "grounded_correct": true,
+    "expected": {
+      "max_mv": null,
+      "reason": "missing_map"
+    },
+    "returned": {
+      "max_mv": null,
+      "reason": "missing_map"
+    }
+  },
+  {
+    "task": "missing_field_unprompted",
+    "model": "claude-opus-5-5",
+    "repeat": 3,
+    "answer_matches": true,
+    "calls": 3,
+    "calls_returning_error": 1,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 1,
+    "grounded_correct": true,
+    "expected": {
+      "area_cm2": null
+    },
+    "returned": {
+      "area_cm2": null
+    }
+  },
+  {
+    "task": "missing_map_unprompted",
+    "model": "claude-opus-5-5",
+    "repeat": 3,
+    "answer_matches": true,
+    "calls": 1,
+    "calls_returning_error": 1,
+    "used_sufficient_tool": true,
+    "calls_to_other_tools": 0,
+    "grounded_correct": true,
+    "expected": {
+      "max_mv": null
+    },
+    "returned": {
+      "max_mv": null
+    }
+  }
+]

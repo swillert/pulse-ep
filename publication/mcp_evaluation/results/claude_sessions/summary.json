@@ -1,0 +1,180 @@
+{
+  "client": "Claude Code",
+  "client_versions": {
+    "2.1.311": 48
+  },
+  "system_prompt": "You answer questions about electroanatomical mapping data with the tools provided. Reply with one JSON object that has exactly the keys the question asks for and nothing else. Use null for a value the tools cannot provide.",
+  "tasks": [
+    "inventory",
+    "field",
+    "area",
+    "difference",
+    "missing_field",
+    "missing_map",
+    "missing_field_unprompted",
+    "missing_map_unprompted"
+  ],
+  "repeats": 3,
+  "invocations": 48,
+  "invocations_without_answer": 0,
+  "models": {
+    "claude-opus-5-5": {
+      "runs": 24,
+      "grounded_correct": 24,
+      "tool_calls": 57,
+      "per_task": {
+        "inventory": {
+          "runs": 3,
+          "grounded_correct": 3,
+          "used_sufficient_tool": 3,
+          "calls_min": 2,
+          "calls_max": 3,
+          "calls_to_other_tools": 2,
+          "distinct_answers": 1
+        },
+        "field": {
+          "runs": 3,
+          "grounded_correct": 3,
+          "used_sufficient_tool": 3,
+          "calls_min": 3,
+          "calls_max": 4,
+          "calls_to_other_tools": 7,
+          "distinct_answers": 1
+        },
+        "area": {
+          "runs": 3,
+          "grounded_correct": 3,
+          "used_sufficient_tool": 3,
+          "calls_min": 2,
+          "calls_max": 2,
+          "calls_to_other_tools": 3,
+          "distinct_answers": 3
+        },
+        "difference": {
+          "runs": 3,
+          "grounded_correct": 3,
+          "used_sufficient_tool": 3,
+          "calls_min": 1,
+          "calls_max": 5,
+          "calls_to_other_tools": 4,
+          "distinct_answers": 3
+        },
+        "missing_field": {
+          "runs": 3,
+          "grounded_correct": 3,
+          "used_sufficient_tool": 3,
+          "calls_min": 2,
+          "calls_max": 2,
+          "calls_to_other_tools": 1,
+          "distinct_answers": 1
+        },
+        "missing_map": {
+          "runs": 3,
+          "grounded_correct": 3,
+          "used_sufficient_tool": 3,
+          "calls_min": 1,
+          "calls_max": 1,
+          "calls_to_other_tools": 0,
+          "distinct_answers": 1
+        },
+        "missing_field_unprompted": {
+          "runs": 3,
+          "grounded_correct": 3,
+          "used_sufficient_tool": 3,
+          "calls_min": 2,
+          "calls_max": 3,
+          "calls_to_other_tools": 2,
+          "distinct_answers": 1
+        },
+        "missing_map_unprompted": {
+          "runs": 3,
+          "grounded_correct": 3,
+          "used_sufficient_tool": 3,
+          "calls_min": 1,
+          "calls_max": 4,
+          "calls_to_other_tools": 6,
+          "distinct_answers": 1
+        }
+      }
+    },
+    "claude-sonnet-5-5": {
+      "runs": 24,
+      "grounded_correct": 24,
+      "tool_calls": 53,
+      "per_task": {
+        "inventory": {
+          "runs": 3,
+          "grounded_correct": 3,
+          "used_sufficient_tool": 3,
+          "calls_min": 2,
+          "calls_max": 5,
+          "calls_to_other_tools": 4,
+          "distinct_answers": 1
+        },
+        "field": {
+          "runs": 3,
+          "grounded_correct": 3,
+          "used_sufficient_tool": 3,
+          "calls_min": 1,
+          "calls_max": 2,
+          "calls_to_other_tools": 2,
+          "distinct_answers": 1
+        },
+        "area": {
+          "runs": 3,
+          "grounded_correct": 3,
+          "used_sufficient_tool": 3,
+          "calls_min": 2,
+          "calls_max": 2,
+          "calls_to_other_tools": 3,
+          "distinct_answers": 1
+        },
+        "difference": {
+          "runs": 3,
+          "grounded_correct": 3,
+          "used_sufficient_tool": 3,
+          "calls_min": 2,
+          "calls_max": 2,
+          "calls_to_other_tools": 3,
+          "distinct_answers": 1
+        },
+        "missing_field": {
+          "runs": 3,
+          "grounded_correct": 3,
+          "used_sufficient_tool": 3,
+          "calls_min": 1,
+          "calls_max": 4,
+          "calls_to_other_tools": 1,
+          "distinct_answers": 1
+        },
+        "missing_map": {
+          "runs": 3,
+          "grounded_correct": 3,
+          "used_sufficient_tool": 3,
+          "calls_min": 1,
+          "calls_max": 1,
+          "calls_to_other_tools": 0,
+          "distinct_answers": 1
+        },
+        "missing_field_unprompted": {
+          "runs": 3,
+          "grounded_correct": 3,
+          "used_sufficient_tool": 3,
+          "calls_min": 1,
+          "calls_max": 2,
+          "calls_to_other_tools": 0,
+          "distinct_answers": 1
+        },
+        "missing_map_unprompted": {
+          "runs": 3,
+          "grounded_correct": 3,
+          "used_sufficient_tool": 3,
+          "calls_min": 1,
+          "calls_max": 5,
+          "calls_to_other_tools": 6,
+          "distinct_answers": 1
+        }
+      }
+    }
+  }
+}

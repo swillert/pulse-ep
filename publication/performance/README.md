@@ -27,49 +27,27 @@ No vendor export and no patient data are involved.
 
 | | |
 | --- | --- |
-| Run | `4e600d66`, 15 November 2026, full mode, `--quiet-wait 300 --verbose` |
-| Duration | 2,329 s (38.8 min): setup 19 s, import 352 s, import command 129 s, REST 1,163 s, concurrency 90 s, collection 382 s, signals 194 s. 300 s of it were spent waiting for other work on the host to stop |
-| Software | git commit `3b6eefd` (unreleased build preceding 0.7.0), installed as a copy into its own virtual environment; SHA-256 over its 77 Python files `f5e934c8...607ca6`; `tools/benchmark_native.py` SHA-256 `fb3f52e5...ccfef0c85` |
-| Host | virtual machine, 2 logical CPUs (Intel Xeon, 2.10 GHz), 7.8 GiB RAM, Ubuntu 24.04.5, Linux 6.18; client, server and database on this one machine |
-| PostgreSQL | 16.15, distribution defaults: `shared_buffers` 128 MB, `fsync` on, `synchronous_commit` on, `full_page_writes` on, `work_mem` 4 MB, `autovacuum` on, `jit` on, block size 8,192, `default_toast_compression` pglz |
-| Libraries | Python 3.13.18, SQLAlchemy 2.0.57, psycopg2-binary 2.9.13, NumPy 2.5.3, SciPy 1.18.1, pyarrow 25.0.1, Flask 3.1.3, gunicorn 23.0.0 |
+| Run | `1e8b0b8f`, started 2026-11-15T23:47:38Z, full mode, `--warm-slow 30` |
+| Duration | 1,755 s (29.2 min): setup 15 s, import 266 s, import command 104 s, REST 1,037 s, concurrency 61 s, collection 149 s, signals 122 s. No time was spent waiting for other work on the host |
+| Software | pulse-ep 0.7.0 at git commit `c7f2aae`, working tree clean; SHA-256 over its 77 Python files `c5c2364f...dbd126`; `tools/benchmark_native.py` SHA-256 `fb3f52e5...ccfef0c85` |
+| Host | AMD EPYC 7343 16-Core Processor, 16 logical CPUs, 15.1 GiB RAM, Ubuntu 26.04.1 LTS (hypervisor flag set); client, server and database on this one machine |
+| PostgreSQL | 16.14 (official Alpine image in a container, port published on the loopback interface), image defaults: `shared_buffers` 128MB, `fsync` on, `synchronous_commit` on, `full_page_writes` on, `work_mem` 4MB, `autovacuum` on, `jit` on, block size 8,192, `default_toast_compression` pglz |
+| Libraries | Python 3.14.4, SQLAlchemy 2.0.57, psycopg2-binary 2.9.13, NumPy 2.5.5, SciPy 1.18.1, pyarrow 25.0.1, Flask 3.1.3, gunicorn 23.0.0 |
 
 All of this is in `results/environment.json`.
 
-**The host was shared.** Other jobs ran on the machine during parts of the run. Every
-measurement carries `host_busy_before_fraction`. Started on a busy host (value above
-0.25): 2 of 40 import runs, 0 of 24 import-command runs, 4 of 72 request series of
-the map-size sweep, 5 of 12 request series of the collection sweep, 3 of 4 of the
-maps-per-study sweep, all 9 signal imports and their 6 request series. Storage
-figures are not affected. Times of the flagged series are upper estimates.
+**The host was otherwise idle.** Every measurement carries
+`host_busy_before_fraction`, the share of all CPUs busy in the half second before it
+started. It stayed below 0.05 in every import run, import-command run, request series
+and signal import of this run; the one-minute load average at the end of each phase was
+between 0.46 and 1.36.
 
-**Run-to-run agreement.** A first run on the same host (`e2697dec`,
-`results/aborted_run_e2697dec.log`) stopped in the concurrency step because of a fault
-in the benchmark's client, since corrected; its log has the decode and write time of
-every import run and the warm median of every request series of the map-size sweep.
-Ratio of its medians to those of the archived run: decode 0.96 to 1.23 (8 cells),
-write 0.93 to 1.21, import command 0.91 to 1.55, warm request medians 0.57 to 1.62
-(72 series). Times from this host are therefore good to about two
-significant figures at best, and single request medians to within a factor of 1.6.
-
-**Reduced relative to the plan** (to stay within about 45 minutes on this host):
-
-* `piecewise_linear` and `openep` over REST at 16,130 vertices only (computation time
-  for all methods at all sizes is in `area_in_memory.csv`);
-* 10 instead of 30 timed requests for the six series whose requests take longer than
-  1.5 s: raw map (both forms) and OpenEP export at 65,026 vertices, both vendors;
-* the import command with three instead of five runs per cell;
-* the signal sweep stops at 256 windows of 16 channels;
-* the collection uses copies of the smallest EnSite study only;
-* the concurrency point at 16,130 vertices only;
-* the `pulse-ep-server` entry point (Flask development server) was not measured;
-  `--server flask` selects it.
-
-Files: `results/*.csv` raw rows, `results/summary.json`, `results/environment.json`,
-`results/run.log`, `results/summary_table.md`, `results/manuscript_numbers.md` and
-`.tex` (every number for the text with its `summary.json` key),
-`results/comparison_with_r1.json` and `.md` (side by side with the first round),
-`figures/*.pdf` and `.png`.
+**One run.** The figures are from a single run on one host. An earlier full run of the
+same benchmark on a shared two-core virtual machine gave the same relation growth in
+all eight vendor and size cells of the import series and times within a factor of
+about two; it is not archived. Times are
+reported with the spread of their repeats and should not be read to more than two
+significant figures.
 
 ## Workload
 

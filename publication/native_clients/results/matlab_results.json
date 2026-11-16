@@ -1,0 +1,39 @@
+{
+  "matlab_release": "26.1.0.3346908 (R2026a) Update 5",
+  "arch": "maca64",
+  "toolbox_file": "pulse_ep_matlab-0.7.0.mltbx",
+  "client_resolves_to_packaged_toolbox": true,
+  "n_tests": 12,
+  "n_passed": 12,
+  "n_failed": 0,
+  "n_incomplete": 0,
+  "names": [
+    "test_client/testLoginAndLogout",
+    "test_client/testStudyAndMapTables",
+    "test_client/testSelectionsAndDirectFunctionParity",
+    "test_client/testEnsiteAndPointOnlyMaps",
+    "test_client/testPointPagingAndFieldDiscovery",
+    "test_client/testWaveformDownload",
+    "test_client/testOpenEPUsesTheExistingConverter",
+    "test_client/testAreaFunctionParity",
+    "test_client/testExpiredAuthenticationIsCleared",
+    "test_client/testCredentialsAreTransient",
+    "test_client/testInvalidSelectionsAndIDs",
+    "test_client/testOpenEpAreaFromStoredFaceMeans"
+  ],
+  "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "duration_s": 2.6696629583333338
+}

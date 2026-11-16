@@ -1,0 +1,636 @@
+{
+  "matlab": "26.1.0.3346908 (R2026a) Update 5",
+  "openep_core_commit": "c80852140349cec77ff7964bcf7945aaf0b737d7",
+  "call": "getLowVoltageArea(userdata,'method','map','type','bip','threshold',[0 0.5])",
+  "maps": [
+    {
+      "map": 1,
+      "study": 2,
+      "vendor": "carto",
+      "vertices": 962,
+      "triangles": 1920,
+      "finite_bipolar": 962,
+      "trirep_total_cm2": 99.760390870365413,
+      "openep_total_cm2": 99.760390870365441,
+      "openep_low_cm2": 2.5683031424393672,
+      "service_openep_low_cm2": 2.5683031424393676,
+      "abs_difference_cm2": 4.4408920985006262E-16,
+      "client_openep_bands_cm2": [
+        2.5683031424393676,
+        7.2501388632820882,
+        89.941948864643933
+      ],
+      "client_legacy_unmasked_bands_cm2": [
+        2.5683031424393676,
+        7.2501388632820882,
+        89.941948864643933
+      ],
+      "client_contour_unmasked_bands_cm2": [
+        2.5177267855423167,
+        7.3167347889132621,
+        89.92592929590981
+      ],
+      "client_legacy_5mm_bands_cm2": [
+        1.281373278468626,
+        3.8761348256655945,
+        46.525543837409593
+      ]
+    },
+    {
+      "map": 2,
+      "study": 3,
+      "vendor": "ensite",
+      "vertices": 962,
+      "triangles": 1920,
+      "finite_bipolar": 962,
+      "trirep_total_cm2": 99.759455821050835,
+      "openep_total_cm2": 99.759455821050778,
+      "openep_low_cm2": 2.5681827809677746,
+      "service_openep_low_cm2": 2.5681827809677746,
+      "abs_difference_cm2": 0,
+      "client_openep_bands_cm2": [
+        2.5681827809677746,
+        7.2500607757603923,
+        89.941212264322672
+      ],
+      "client_legacy_unmasked_bands_cm2": [
+        2.5681827809677746,
+        7.2500607757603923,
+        89.941212264322672
+      ],
+      "client_contour_unmasked_bands_cm2": [
+        2.5175474916625049,
+        7.3166291188691135,
+        89.925279210519221
+      ],
+      "client_legacy_5mm_bands_cm2": [
+        0.8421018281603081,
+        3.4103935232664582,
+        49.696577369557772
+      ]
+    },
+    {
+      "map": 4,
+      "study": 5,
+      "vendor": "ensite",
+      "vertices": 65739,
+      "triangles": 131474,
+      "finite_bipolar": 32260,
+      "trirep_total_cm2": 258.26479091259029,
+      "openep_total_cm2": 258.26479091259034,
+      "openep_low_cm2": 86.886092753032457,
+      "service_openep_low_cm2": 86.886092753032585,
+      "abs_difference_cm2": 1.2789769243681803E-13,
+      "client_openep_bands_cm2": [
+        86.886092753032585,
+        33.986415437339367,
+        3.65646887292247
+      ],
+      "client_legacy_unmasked_bands_cm2": [
+        89.693835358792271,
+        35.666879729715809,
+        4.0006050648959146
+      ],
+      "client_contour_unmasked_bands_cm2": [
+        86.849149992269759,
+        34.033202310241883,
+        3.6466247607827755
+      ],
+      "client_legacy_5mm_bands_cm2": [
+        69.193305573550447,
+        24.421512330532131,
+        1.814762997607082
+      ]
+    },
+    {
+      "map": 17,
+      "study": 6,
+      "vendor": "ensite",
+      "vertices": 70399,
+      "triangles": 140794,
+      "finite_bipolar": 57488,
+      "trirep_total_cm2": 283.98161779880434,
+      "openep_total_cm2": 283.98161779880439,
+      "openep_low_cm2": 95.379090202094588,
+      "service_openep_low_cm2": 95.37909020209446,
+      "abs_difference_cm2": 1.2789769243681803E-13,
+      "client_openep_bands_cm2": [
+        95.37909020209446,
+        86.731466413323972,
+        48.389308224090456
+      ],
+      "client_legacy_unmasked_bands_cm2": [
+        96.83901140792824,
+        88.933583631283071,
+        49.55215078338766
+      ],
+      "client_contour_unmasked_bands_cm2": [
+        95.816636053775269,
+        86.323080969297877,
+        48.360147816435713
+      ],
+      "client_legacy_5mm_bands_cm2": [
+        96.83901140792824,
+        88.933583631283071,
+        49.55215078338766
+      ]
+    },
+    {
+      "map": 18,
+      "study": 6,
+      "vendor": "ensite",
+      "vertices": 70399,
+      "triangles": 140794,
+      "finite_bipolar": 68203,
+      "trirep_total_cm2": 283.98161779880434,
+      "openep_total_cm2": 283.98161779880439,
+      "openep_low_cm2": 149.81651294289378,
+      "service_openep_low_cm2": 149.81651294289347,
+      "abs_difference_cm2": 3.1263880373444408E-13,
+      "client_openep_bands_cm2": [
+        149.81651294289347,
+        97.3698504552575,
+        27.769937876193104
+      ],
+      "client_legacy_unmasked_bands_cm2": [
+        150.56197737691264,
+        97.409357312348916,
+        27.769937876193104
+      ],
+      "client_contour_unmasked_bands_cm2": [
+        150.04585642857876,
+        97.096175753559208,
+        27.814269092206104
+      ],
+      "client_legacy_5mm_bands_cm2": [
+        150.56197737691264,
+        97.409357312348916,
+        27.769937876193104
+      ]
+    },
+    {
+      "map": 15,
+      "study": 6,
+      "vendor": "ensite",
+      "vertices": 70399,
+      "triangles": 140794,
+      "finite_bipolar": 70081,
+      "trirep_total_cm2": 283.98161779880434,
+      "openep_total_cm2": 283.98161779880439,
+      "openep_low_cm2": 102.09868929302357,
+      "service_openep_low_cm2": 102.0986892930237,
+      "abs_difference_cm2": 1.2789769243681803E-13,
+      "client_openep_bands_cm2": [
+        102.0986892930237,
+        106.25223154625849,
+        74.104779002031947
+      ],
+      "client_legacy_unmasked_bands_cm2": [
+        102.60745713841686,
+        106.28457066997733,
+        74.208441053661943
+      ],
+      "client_contour_unmasked_bands_cm2": [
+        102.74432440611514,
+        105.6477660929725,
+        74.063609342226471
+      ],
+      "client_legacy_5mm_bands_cm2": [
+        102.60745713841686,
+        106.28457066997733,
+        74.208441053661943
+      ]
+    },
+    {
+      "map": 16,
+      "study": 6,
+      "vendor": "ensite",
+      "vertices": 70399,
+      "triangles": 140794,
+      "finite_bipolar": 29094,
+      "trirep_total_cm2": 283.98161779880434,
+      "openep_total_cm2": 283.98161779880439,
+      "openep_low_cm2": 55.082209165904644,
+      "service_openep_low_cm2": 55.082209165904466,
+      "abs_difference_cm2": 1.7763568394002505E-13,
+      "client_openep_bands_cm2": [
+        55.082209165904466,
+        53.4103975394304,
+        8.4376135078561632
+      ],
+      "client_legacy_unmasked_bands_cm2": [
+        56.524355078098921,
+        54.568608047190381,
+        8.5967401278689959
+      ],
+      "client_contour_unmasked_bands_cm2": [
+        55.1854019564157,
+        53.306084534344023,
+        8.4387337224312926
+      ],
+      "client_legacy_5mm_bands_cm2": [
+        56.524355078098921,
+        54.568608047190381,
+        8.5967401278689959
+      ]
+    },
+    {
+      "map": 24,
+      "study": 7,
+      "vendor": "carto",
+      "vertices": 10102,
+      "triangles": 20220,
+      "finite_bipolar": 10102,
+      "trirep_total_cm2": 167.47518026346114,
+      "openep_total_cm2": 167.47518026346066,
+      "openep_low_cm2": 0,
+      "service_openep_low_cm2": 0,
+      "abs_difference_cm2": 0,
+      "client_openep_bands_cm2": [
+        0,
+        0,
+        167.47518026346108
+      ],
+      "client_legacy_unmasked_bands_cm2": [
+        0,
+        0,
+        167.47518026346108
+      ],
+      "client_contour_unmasked_bands_cm2": [
+        0,
+        0,
+        167.47518026346108
+      ],
+      "client_legacy_5mm_bands_cm2": [
+        0,
+        0,
+        7.3923373497139373
+      ]
+    },
+    {
+      "map": 19,
+      "study": 7,
+      "vendor": "carto",
+      "vertices": 13545,
+      "triangles": 26891,
+      "finite_bipolar": 13545,
+      "trirep_total_cm2": 215.39203902826168,
+      "openep_total_cm2": 215.39203902826205,
+      "openep_low_cm2": 46.57181895289618,
+      "service_openep_low_cm2": 46.571818952896194,
+      "abs_difference_cm2": 1.4210854715202004E-14,
+      "client_openep_bands_cm2": [
+        46.571818952896194,
+        49.975542856872451,
+        118.82772259081132
+      ],
+      "client_legacy_unmasked_bands_cm2": [
+        46.571818952896194,
+        49.975542856872451,
+        118.84467721849322
+      ],
+      "client_contour_unmasked_bands_cm2": [
+        46.8316343274926,
+        49.792374732231373,
+        118.76802996853792
+      ],
+      "client_legacy_5mm_bands_cm2": [
+        37.573016893965288,
+        46.642646234926872,
+        106.86565921921539
+      ]
+    },
+    {
+      "map": 25,
+      "study": 7,
+      "vendor": "carto",
+      "vertices": 13545,
+      "triangles": 26891,
+      "finite_bipolar": 13545,
+      "trirep_total_cm2": 215.39203902826168,
+      "openep_total_cm2": 215.39203902826205,
+      "openep_low_cm2": 1.9872237238962667,
+      "service_openep_low_cm2": 1.9872237238962669,
+      "abs_difference_cm2": 2.2204460492503131E-16,
+      "client_openep_bands_cm2": [
+        1.9872237238962669,
+        54.578121853087453,
+        158.82669345127815
+      ],
+      "client_legacy_unmasked_bands_cm2": [
+        1.9872237238962669,
+        54.578121853087453,
+        158.82669345127815
+      ],
+      "client_contour_unmasked_bands_cm2": [
+        2.1081671649090303,
+        54.4149186620104,
+        158.86895320134244
+      ],
+      "client_legacy_5mm_bands_cm2": [
+        2.0002479010054066,
+        23.768333915687052,
+        84.126520370319653
+      ]
+    },
+    {
+      "map": 29,
+      "study": 7,
+      "vendor": "carto",
+      "vertices": 13545,
+      "triangles": 26891,
+      "finite_bipolar": 13545,
+      "trirep_total_cm2": 215.39203902826168,
+      "openep_total_cm2": 215.39203902826205,
+      "openep_low_cm2": 3.0080672067826542,
+      "service_openep_low_cm2": 3.0080672067826537,
+      "abs_difference_cm2": 4.4408920985006262E-16,
+      "client_openep_bands_cm2": [
+        3.0080672067826537,
+        5.6578676132908932,
+        206.72610420818833
+      ],
+      "client_legacy_unmasked_bands_cm2": [
+        3.0080672067826537,
+        5.6578676132908932,
+        206.72610420818833
+      ],
+      "client_contour_unmasked_bands_cm2": [
+        3.0521639215731851,
+        5.5699866756816174,
+        206.76988843100708
+      ],
+      "client_legacy_5mm_bands_cm2": [
+        0.37285200799853419,
+        1.6157458051177542,
+        18.882732025481019
+      ]
+    },
+    {
+      "map": 30,
+      "study": 7,
+      "vendor": "carto",
+      "vertices": 13545,
+      "triangles": 26891,
+      "finite_bipolar": 13545,
+      "trirep_total_cm2": 215.39203902826168,
+      "openep_total_cm2": 215.39203902826205,
+      "openep_low_cm2": 0,
+      "service_openep_low_cm2": 0,
+      "abs_difference_cm2": 0,
+      "client_openep_bands_cm2": [
+        0,
+        18.740549241780705,
+        196.65148978648119
+      ],
+      "client_legacy_unmasked_bands_cm2": [
+        0,
+        18.740549241780705,
+        196.65148978648119
+      ],
+      "client_contour_unmasked_bands_cm2": [
+        0,
+        18.771480815281656,
+        196.6205582129802
+      ],
+      "client_legacy_5mm_bands_cm2": [
+        0,
+        1.1248567643607017,
+        11.020701649528064
+      ]
+    },
+    {
+      "map": 21,
+      "study": 7,
+      "vendor": "carto",
+      "vertices": 13483,
+      "triangles": 26773,
+      "finite_bipolar": 13483,
+      "trirep_total_cm2": 215.15763220544846,
+      "openep_total_cm2": 215.15763220544827,
+      "openep_low_cm2": 0,
+      "service_openep_low_cm2": 0,
+      "abs_difference_cm2": 0,
+      "client_openep_bands_cm2": [
+        0,
+        0,
+        215.15763220544838
+      ],
+      "client_legacy_unmasked_bands_cm2": [
+        0,
+        0,
+        215.15763220544838
+      ],
+      "client_contour_unmasked_bands_cm2": [
+        0,
+        0,
+        215.15763220544835
+      ],
+      "client_legacy_5mm_bands_cm2": [
+        0,
+        0,
+        12.476741275788749
+      ]
+    },
+    {
+      "map": 28,
+      "study": 7,
+      "vendor": "carto",
+      "vertices": 13545,
+      "triangles": 26891,
+      "finite_bipolar": 13545,
+      "trirep_total_cm2": 215.39203902826168,
+      "openep_total_cm2": 215.39203902826205,
+      "openep_low_cm2": 19.113279424968226,
+      "service_openep_low_cm2": 19.113279424968233,
+      "abs_difference_cm2": 7.1054273576010019E-15,
+      "client_openep_bands_cm2": [
+        19.113279424968233,
+        131.39311659140142,
+        64.8570653229873
+      ],
+      "client_legacy_unmasked_bands_cm2": [
+        19.113279424968233,
+        131.42169428030635,
+        64.8570653229873
+      ],
+      "client_contour_unmasked_bands_cm2": [
+        19.303753997389805,
+        131.30144738938662,
+        64.786837641485434
+      ],
+      "client_legacy_5mm_bands_cm2": [
+        0.77672199175191237,
+        14.635564120691258,
+        19.153097754935722
+      ]
+    },
+    {
+      "map": 22,
+      "study": 7,
+      "vendor": "carto",
+      "vertices": 10076,
+      "triangles": 20168,
+      "finite_bipolar": 10076,
+      "trirep_total_cm2": 165.99095540340008,
+      "openep_total_cm2": 165.99095540340005,
+      "openep_low_cm2": 13.616595987877401,
+      "service_openep_low_cm2": 13.616595987877407,
+      "abs_difference_cm2": 5.3290705182007514E-15,
+      "client_openep_bands_cm2": [
+        13.616595987877407,
+        75.470089314442561,
+        76.904270101079973
+      ],
+      "client_legacy_unmasked_bands_cm2": [
+        13.616595987877407,
+        75.470089314442561,
+        76.904270101079973
+      ],
+      "client_contour_unmasked_bands_cm2": [
+        13.675454203671642,
+        75.524085929404549,
+        76.791415270323739
+      ],
+      "client_legacy_5mm_bands_cm2": [
+        7.8385005920429345,
+        15.364816594387356,
+        18.310027671681674
+      ]
+    },
+    {
+      "map": 20,
+      "study": 7,
+      "vendor": "carto",
+      "vertices": 13545,
+      "triangles": 26891,
+      "finite_bipolar": 13545,
+      "trirep_total_cm2": 215.39203902826168,
+      "openep_total_cm2": 215.39203902826205,
+      "openep_low_cm2": 0,
+      "service_openep_low_cm2": 0,
+      "abs_difference_cm2": 0,
+      "client_openep_bands_cm2": [
+        0,
+        0,
+        215.39203902826185
+      ],
+      "client_legacy_unmasked_bands_cm2": [
+        0,
+        0,
+        215.39203902826185
+      ],
+      "client_contour_unmasked_bands_cm2": [
+        0,
+        0,
+        215.39203902826188
+      ],
+      "client_legacy_5mm_bands_cm2": [
+        0,
+        0,
+        11.495033471211698
+      ]
+    },
+    {
+      "map": 26,
+      "study": 7,
+      "vendor": "carto",
+      "vertices": 13545,
+      "triangles": 26891,
+      "finite_bipolar": 13545,
+      "trirep_total_cm2": 215.39203902826168,
+      "openep_total_cm2": 215.39203902826205,
+      "openep_low_cm2": 8.7857832186574125,
+      "service_openep_low_cm2": 8.78578321865741,
+      "abs_difference_cm2": 1.7763568394002505E-15,
+      "client_openep_bands_cm2": [
+        8.78578321865741,
+        56.063412212180225,
+        150.54284359742422
+      ],
+      "client_legacy_unmasked_bands_cm2": [
+        8.78578321865741,
+        56.063412212180225,
+        150.54284359742422
+      ],
+      "client_contour_unmasked_bands_cm2": [
+        8.87434023299827,
+        56.0488885431485,
+        150.46881025211511
+      ],
+      "client_legacy_5mm_bands_cm2": [
+        2.3652789336391926,
+        7.4499816947330881,
+        31.67181934890051
+      ]
+    },
+    {
+      "map": 27,
+      "study": 7,
+      "vendor": "carto",
+      "vertices": 13545,
+      "triangles": 26891,
+      "finite_bipolar": 13545,
+      "trirep_total_cm2": 215.39203902826168,
+      "openep_total_cm2": 215.39203902826205,
+      "openep_low_cm2": 0,
+      "service_openep_low_cm2": 0,
+      "abs_difference_cm2": 0,
+      "client_openep_bands_cm2": [
+        0,
+        48.330402317157493,
+        167.06163671110437
+      ],
+      "client_legacy_unmasked_bands_cm2": [
+        0,
+        48.330402317157493,
+        167.06163671110437
+      ],
+      "client_contour_unmasked_bands_cm2": [
+        0,
+        48.359561996717247,
+        167.0324770315446
+      ],
+      "client_legacy_5mm_bands_cm2": [
+        0,
+        2.6107337107521897,
+        9.05979735566611
+      ]
+    },
+    {
+      "map": 23,
+      "study": 7,
+      "vendor": "carto",
+      "vertices": 10129,
+      "triangles": 20274,
+      "finite_bipolar": 10129,
+      "trirep_total_cm2": 167.28434018707026,
+      "openep_total_cm2": 167.28434018707054,
+      "openep_low_cm2": 0,
+      "service_openep_low_cm2": 0,
+      "abs_difference_cm2": 0,
+      "client_openep_bands_cm2": [
+        0,
+        0,
+        167.28434018707063
+      ],
+      "client_legacy_unmasked_bands_cm2": [
+        0,
+        0,
+        167.28434018707063
+      ],
+      "client_contour_unmasked_bands_cm2": [
+        0,
+        0,
+        167.2843401870706
+      ],
+      "client_legacy_5mm_bands_cm2": [
+        0,
+        0,
+        8.0885609100950617
+      ]
+    }
+  ],
+  "max_abs_difference_cm2": 3.1263880373444408E-13,
+  "n_maps": 19
+}
