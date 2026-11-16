@@ -1,0 +1,14 @@
+{
+  "mesh_files": 238,
+  "distinct_mesh_files": 228,
+  "directories_with_mesh_files": 21,
+  "mesh_file_first_line": {
+    "#TriangulatedMeshVersion2.0": 228
+  },
+  "point_file_first_token": {
+    "VERSION_6_0": 242
+  },
+  "signal_file_first_line": {
+    "ECG_Export_4.1": 29910
+  }
+}

@@ -23,6 +23,7 @@ with `pulse-ep-init`. MATLAB 26.1.0.3346908 (R2026a) Update 5. R 4.6.1 with httr
 | Join of the three and timing of the area route | `clients_and_latency.py` | as above | `results/clients_clinical.json` |
 | Import command on the clinical exports: time, memory, storage | `clinical_import.py` | the CARTO 3 study and the two EnSite X exports, three runs each, a new database per run | `results/clinical_import.json` |
 | Native-surface audit of the CARTO reader | `tools/audit_native_surfaces.py carto ...` | 238 loose CARTO mesh files in 21 directories and the 12 mesh members of one study archive | `results/audit_carto_surfaces.json` |
+| Format versions of the audited CARTO files | `carto_format_versions.py` | the 21 directories of loose CARTO exports | `results/carto_format_versions.json` |
 | Native-surface audit of the EnSite X reader | `tools/audit_native_surfaces.py ensite ...` | one directory tree of unpacked EnSite X exports (DIF files in 24 directories), five ZIP archives inside it and two further export archives | `results/audit_ensite_surfaces.json` |
 | Console build of those DIF files | `ensite_console_builds.py` | the same inputs | `results/ensite_console_builds.json` |
 
