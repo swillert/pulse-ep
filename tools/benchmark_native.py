@@ -1935,7 +1935,7 @@ def summarise(rows: dict, environment: dict) -> dict:
             "maps": runs[0]["maps"], "points_total": runs[0]["points_total"],
             "rel_growth_bytes": {"n_databases": len(runs), "distinct_values": growth,
                                  "identical_in_all_databases": len(growth) == 1,
-                                 "median": percentile(growth, 50)},
+                                 "median": percentile(sorted(r["rel_growth_bytes"] for r in runs), 50)},
             "db_growth_bytes": {"distinct_values": sorted({r["db_growth_bytes"] for r in runs})},
         }  # fmt: skip
     writes = rows.get("collection_writes", [])

@@ -1,0 +1,15 @@
+{
+  "what": "bipolar voltage at the vertices within an approximate 10 mm surface distance of a geometrically chosen origin",
+  "distance": "heat method (potpourri3d 1.4.0)",
+  "origin_selection": "lowest-Z quartile, then nearest bounding-box centre in XY; independent of voltage",
+  "map_vertices": 13545,
+  "components": 2,
+  "component_vertices": 13532,
+  "radius_mm": 10.0,
+  "roi_vertices": 238,
+  "roi_vertices_with_voltage": 238,
+  "unit": "mV",
+  "median_voltage": 3.59968,
+  "q25_voltage": 2.8202974999999997,
+  "q75_voltage": 4.6450925
+}

@@ -88,8 +88,10 @@ of this release are collected at the end of the entry.
   maps), `clinical_ensite/` (three clinical EnSite X exports),
   `native_clients/` (MATLAB, R and OpenEP runs, the native-surface audits,
   import of the clinical exports), `mcp_evaluation/` (protocol experiment and
-  sessions with named models) and `linked_analysis/` (a map result joined to a
-  table kept outside pulse-ep). Results from clinical exports are aggregates;
+  sessions with named models), `linked_analysis/` (a map result joined to a
+  table kept outside pulse-ep), `surface_roi/` (voltage in a surface
+  neighbourhood of one vertex) and `usage/` (counts of the group's research
+  database). Results from clinical exports are aggregates;
   the exports are not distributed.
 
 ### Changed

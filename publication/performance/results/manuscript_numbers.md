@@ -809,14 +809,14 @@
 | Coll64MapListMs | 3.5 | ms | `rest/collection/ensite/studies=64/map_list/warm_ms/median` | `\PerfCollSixFourMapListMs` |
 | Coll64AreaMs | 12.8 | ms | `rest/collection/ensite/studies=64/area|triangle_mean|5mm/warm_ms/median` | `\PerfCollSixFourAreaMs` |
 | Coll64WriteMs | 42 | ms | `collection/64/write_ms_per_study_since_previous_size/median` | `\PerfCollSixFourWriteMs` |
-| Coll256GrowthMiB | 18.75 | MiB | `collection/256/rel_growth_bytes/median` | `\PerfCollTwoFiveSixGrowthMiB` |
-| Coll256GrowthBytes | 19,660,800 | bytes | `collection/256/rel_growth_bytes/median` | `\PerfCollTwoFiveSixGrowthBytes` |
+| Coll256GrowthMiB | 18.73 | MiB | `collection/256/rel_growth_bytes/median` | `\PerfCollTwoFiveSixGrowthMiB` |
+| Coll256GrowthBytes | 19,644,416 | bytes | `collection/256/rel_growth_bytes/median` | `\PerfCollTwoFiveSixGrowthBytes` |
 | Coll256StudyListMs | 2.3 | ms | `rest/collection/ensite/studies=256/study_list/warm_ms/median` | `\PerfCollTwoFiveSixStudyListMs` |
 | Coll256StudyListHi | 2.6 | ms | `rest/collection/ensite/studies=256/study_list/warm_ms/p95` | `\PerfCollTwoFiveSixStudyListHi` |
 | Coll256MapListMs | 5.2 | ms | `rest/collection/ensite/studies=256/map_list/warm_ms/median` | `\PerfCollTwoFiveSixMapListMs` |
 | Coll256AreaMs | 12.5 | ms | `rest/collection/ensite/studies=256/area|triangle_mean|5mm/warm_ms/median` | `\PerfCollTwoFiveSixAreaMs` |
 | Coll256WriteMs | 41 | ms | `collection/256/write_ms_per_study_since_previous_size/median` | `\PerfCollTwoFiveSixWriteMs` |
-| CollFitBytesPerStudy | 76,087 | bytes/study | `fits/collection/rel_growth_bytes/b` | `\PerfCollFitBytesPerStudy` |
+| CollFitBytesPerStudy | 76,019 | bytes/study | `fits/collection/rel_growth_bytes/b` | `\PerfCollFitBytesPerStudy` |
 | Maps1ListMs | 2.9 | ms | `rest/maps_per_study/ensite/maps=1/map_list/warm_ms/median` | `\PerfMapsOneListMs` |
 | Maps1WriteMs | 58 | ms | `maps_per_study/1/write_ms` | `\PerfMapsOneWriteMs` |
 | Maps1GrowthMiB | 0.25 | MiB | `maps_per_study/1/rel_growth_bytes` | `\PerfMapsOneGrowthMiB` |
