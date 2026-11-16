@@ -325,11 +325,11 @@ arrays:
 
 - [pulse-ep-decay](https://github.com/swillert/pulse-ep-decay) — geodesic decay
   analysis of pace-mapping score maps (decay width σ in mm, R² and focality
-  flags; the method paper *Geodesic Decay Analysis*, Computer Methods and
-  Programs in Biomedicine). `pip install "pulse-ep-decay[pulse-ep] @ git+https://github.com/swillert/pulse-ep-decay"`,
+  flags). In an environment in which pulse-ep is already installed from
+  source, `pip install "pulse-ep-decay @ git+https://github.com/swillert/pulse-ep-decay"`;
   then `pulse-ep-decay run --out widths.csv` analyses every pace map of the
-  configured database; `pulse-ep-decay seed-synthetic` writes a synthetic test
-  study.
+  configured database, and `pulse-ep-decay seed-synthetic` writes a synthetic
+  test study.
 - [pulse-ep-timeref](https://github.com/swillert/pulse-ep-timeref) — activation-timing
   reference analysis.
 

@@ -728,7 +728,7 @@ not all.
   throughout the README and `docs/` all named the self-hosted GitLab. The
   GitHub mirror is the open-access repository — it is what the SoftwareX
   submission and the Zenodo DOI workflow refer to, and what someone installing
-  the package from PyPI actually has. They resolve there now.
+  the package from the public repository actually has. They resolve there now.
   `docs/release-process.md` keeps its GitLab names, because there GitLab
   genuinely is the origin that mirrors to GitHub; so does `mkdocs.yml`, which
   still publishes to GitLab Pages.
@@ -852,7 +852,7 @@ a reader meets first still described the one before it.
   (`X-Pulse-EP-Client`), which also makes AI access visible in the server log —
   a gate against a forgotten or misconfigured MCP, not against a person with
   valid credentials, for whom the boundary is the account.
-- **An MCP server** (`pulse-ep-mcp`, `pip install "pulse-ep[mcp]"`): read-only
+- **An MCP server** (`pulse-ep-mcp`, extra `[mcp]` of a source installation): read-only
   access to a deployment for an AI client, as a fourth peer beside the REST
   API, the viewer and the toolkit — and a client of the same JWT endpoints,
   not a second route into the database. It answers what SQL on the database
