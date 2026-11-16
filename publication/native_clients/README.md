@@ -21,6 +21,7 @@ with `pulse-ep-init`. MATLAB 26.1.0.3346908 (R2026a) Update 5. R 4.6.1 with httr
 | OpenEP `getLowVoltageArea` against the service | `native_openep.m` | every stored map with a bipolar voltage field | `results/native_openep.json` |
 | R client on the same maps | `clinical_r.R` | as above | `results/r_clinical_areas.csv` |
 | Join of the three and timing of the area route | `clients_and_latency.py` | as above | `results/clients_clinical.json` |
+| Import command on the clinical exports: time, memory, storage | `clinical_import.py` | the CARTO 3 study and the two EnSite X exports, three runs each, a new database per run | `results/clinical_import.json` |
 | Native-surface audit of the CARTO reader | `tools/audit_native_surfaces.py carto ...` | 238 loose CARTO mesh files in 21 directories and the 12 mesh members of one study archive | `results/audit_carto_surfaces.json` |
 | Native-surface audit of the EnSite X reader | `tools/audit_native_surfaces.py ensite ...` | one directory tree of unpacked EnSite X exports (DIF files in 24 directories), five ZIP archives inside it and two further export archives | `results/audit_ensite_surfaces.json` |
 | Console build of those DIF files | `ensite_console_builds.py` | the same inputs | `results/ensite_console_builds.json` |
@@ -38,6 +39,15 @@ study (twelve such maps of 10,076 to 13,545 vertices), imported with
 `pulse-ep-import-ensite` and `pulse-ep-import-carto`. The exports are not
 distributed. The result files contain vendor, vertex and triangle counts, areas
 and timings; they contain no study or map names.
+
+`results/clinical_import.json` lists the exports by position: 1 is the CARTO 3
+study (12 maps, 152,150 vertices in all, 1,934 acquisition points), 2 the EnSite X
+export with the 65,739-vertex map (11 stored surfaces, 358,475 vertices in all,
+3,282 points), 3 the EnSite X export with four maps on one surface of 70,399
+vertices (no point table). Median wall time of the import command over three
+runs was 11.9 s, 8.3 s and 7.1 s, peak resident memory of the process 767, 677
+and 650 MiB, and growth of the PostgreSQL relations 20,725,760, 24,403,968 and
+20,316,160 bytes. Waveforms were not imported in these runs.
 
 `native_openep.m` fetches each map as OpenEP `userdata` through the MATLAB client
 and calls `getArea(userdata)` and

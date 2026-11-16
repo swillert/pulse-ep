@@ -1,0 +1,158 @@
+{
+  "what": "import command as one child process, one new database per run; waveforms not imported",
+  "pulse_ep_version": "0.7.0",
+  "python": "3.14.6",
+  "machine": "arm64",
+  "system": "Darwin 27.2.0",
+  "postgresql": "16.13 (Debian 16.13-1.pgdg13+1)",
+  "exports": [
+    {
+      "export": 1,
+      "vendor": "carto",
+      "maps": 12,
+      "vertices_all_maps": 152150,
+      "rows": {
+        "studies": 1,
+        "epmaps": 12,
+        "measurement_points": 1934
+      },
+      "repeats": 3,
+      "wall_s_median": 11.900863415998174,
+      "wall_s_min": 11.845521583003574,
+      "wall_s_max": 12.137019208006677,
+      "peak_rss_mib_median": 766.671875,
+      "rel_growth_bytes": [
+        20725760
+      ],
+      "db_growth_bytes": [
+        20725760
+      ],
+      "table_growth_bytes_first_run": {
+        "ep_map_points": 2850816,
+        "epmap_attributes": 32768,
+        "epmaps": 14426112,
+        "measurement_points": 3383296,
+        "studies": 32768
+      },
+      "runs": [
+        {
+          "wall_s": 12.137019208006677,
+          "user_cpu_s": 16.218368,
+          "system_cpu_s": 2.687579,
+          "peak_rss_mib": 764.09375
+        },
+        {
+          "wall_s": 11.900863415998174,
+          "user_cpu_s": 16.246737,
+          "system_cpu_s": 2.627117,
+          "peak_rss_mib": 771.4375
+        },
+        {
+          "wall_s": 11.845521583003574,
+          "user_cpu_s": 16.231382,
+          "system_cpu_s": 2.661828,
+          "peak_rss_mib": 766.671875
+        }
+      ]
+    },
+    {
+      "export": 2,
+      "vendor": "ensite",
+      "maps": 11,
+      "vertices_all_maps": 358475,
+      "rows": {
+        "studies": 1,
+        "epmaps": 11,
+        "measurement_points": 3282
+      },
+      "repeats": 3,
+      "wall_s_median": 8.26005804099259,
+      "wall_s_min": 8.173606708995067,
+      "wall_s_max": 8.341590165990056,
+      "peak_rss_mib_median": 677.453125,
+      "rel_growth_bytes": [
+        24403968
+      ],
+      "db_growth_bytes": [
+        24241656,
+        24403968
+      ],
+      "table_growth_bytes_first_run": {
+        "epmap_attributes": 32768,
+        "epmaps": 19456000,
+        "measurement_points": 4792320,
+        "placed_points": 90112,
+        "studies": 32768
+      },
+      "runs": [
+        {
+          "wall_s": 8.26005804099259,
+          "user_cpu_s": 5.292506,
+          "system_cpu_s": 0.217663,
+          "peak_rss_mib": 679.0
+        },
+        {
+          "wall_s": 8.173606708995067,
+          "user_cpu_s": 5.268704,
+          "system_cpu_s": 0.227513,
+          "peak_rss_mib": 677.453125
+        },
+        {
+          "wall_s": 8.341590165990056,
+          "user_cpu_s": 5.309396,
+          "system_cpu_s": 0.224539,
+          "peak_rss_mib": 677.34375
+        }
+      ]
+    },
+    {
+      "export": 3,
+      "vendor": "ensite",
+      "maps": 4,
+      "vertices_all_maps": 281596,
+      "rows": {
+        "studies": 1,
+        "epmaps": 4,
+        "measurement_points": 0
+      },
+      "repeats": 3,
+      "wall_s_median": 7.0989491249929415,
+      "wall_s_min": 7.081403917007265,
+      "wall_s_max": 7.100962083000923,
+      "peak_rss_mib_median": 650.390625,
+      "rel_growth_bytes": [
+        20316160
+      ],
+      "db_growth_bytes": [
+        20153848,
+        20316160
+      ],
+      "table_growth_bytes_first_run": {
+        "epmap_attributes": 32768,
+        "epmaps": 20160512,
+        "placed_points": 90112,
+        "studies": 32768
+      },
+      "runs": [
+        {
+          "wall_s": 7.0989491249929415,
+          "user_cpu_s": 4.590001,
+          "system_cpu_s": 0.228457,
+          "peak_rss_mib": 650.4375
+        },
+        {
+          "wall_s": 7.100962083000923,
+          "user_cpu_s": 4.613706,
+          "system_cpu_s": 0.225818,
+          "peak_rss_mib": 648.09375
+        },
+        {
+          "wall_s": 7.081403917007265,
+          "user_cpu_s": 4.581002,
+          "system_cpu_s": 0.23499199999999998,
+          "peak_rss_mib": 650.390625
+        }
+      ]
+    }
+  ]
+}
