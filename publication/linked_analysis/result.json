@@ -1,0 +1,43 @@
+{
+  "inputs": "Two synthetic vendor encodings of one generated bipolar field; invented visit data.",
+  "pulse_ep_version": "0.7.0",
+  "database": "PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+  "analysis": {
+    "field": "voltage_bipolar",
+    "unit": "mV",
+    "interval": [
+      0,
+      0.5
+    ],
+    "method": "openep",
+    "distance_threshold_mm": null
+  },
+  "cohort": "synthetic-bmi-area",
+  "join_key": "research_visit_code",
+  "observation_unit": "one map",
+  "rows": [
+    {
+      "research_visit_code": "SYN-V001",
+      "vendor": "carto",
+      "map_id": 1,
+      "faces_in_interval": 30,
+      "low_voltage_area_cm2": 2.5683031424393676,
+      "independent_area_cm2": 2.568303142439368,
+      "bmi_kg_m2": 24.6
+    },
+    {
+      "research_visit_code": "SYN-V002",
+      "vendor": "ensite",
+      "map_id": 2,
+      "faces_in_interval": 30,
+      "low_voltage_area_cm2": 2.5681827809677746,
+      "independent_area_cm2": 2.5681827809677737,
+      "bmi_kg_m2": 31.2
+    }
+  ],
+  "area_absolute_tolerance_cm2": 1e-10,
+  "input_sha256": {
+    "research_bmi.csv": "e6bcc6d271e5bcea1ba9bf77db0461cd66794c4c150eeed6e8f1e80f05a837a0",
+    "fixture_enrolment.csv": "cce34468a8ba5af550cd39e13435f7b14db50c8332251c460ec9ed2e2fe1e6f0"
+  }
+}
