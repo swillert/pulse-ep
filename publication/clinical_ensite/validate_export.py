@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Validate one clinical EnSite X export against pulse-ep; write aggregates only.
 
-    python validate_export.py EXPORT --tag A \\
+    python validate_export.py EXPORT --tag 2 \\
         --database-url postgresql://pulse@localhost:5433/pulse_clinical_a \\
-        --workdir /scratch/a --out A.json
+        --workdir /scratch/a --out export2.json
 
 EXPORT is an export folder or a ZIP of one. It is read in place and never
 copied. The database named in --database-url is dropped and recreated
@@ -1622,7 +1622,7 @@ def main(argv=None) -> int:
     )
     ap.add_argument("export", help="export folder or ZIP")
     ap.add_argument(
-        "--tag", required=True, help="neutral name of the export in the output (e.g. A)"
+        "--tag", required=True, help="neutral name of the export in the output (e.g. 2)"
     )
     ap.add_argument("--database-url", default=None)
     ap.add_argument(

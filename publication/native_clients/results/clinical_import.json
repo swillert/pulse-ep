@@ -7,7 +7,7 @@
   "postgresql": "16.13 (Debian 16.13-1.pgdg13+1)",
   "exports": [
     {
-      "export": 1,
+      "input": 1,
       "vendor": "carto",
       "maps": 12,
       "vertices_all_maps": 152150,
@@ -56,7 +56,7 @@
       ]
     },
     {
-      "export": 2,
+      "input": 2,
       "vendor": "ensite",
       "maps": 11,
       "vertices_all_maps": 358475,
@@ -106,7 +106,7 @@
       ]
     },
     {
-      "export": 3,
+      "input": 3,
       "vendor": "ensite",
       "maps": 4,
       "vertices_all_maps": 281596,

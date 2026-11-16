@@ -10,19 +10,19 @@ JSON files of three exports from one site, console build 6.0.0.683129.
 
 | File | Electrical surface arrays | DIF label | Point table | DxL signal files |
 | ---- | ------------------------- | --------- | ----------- | ---------------- |
-| `results/0831.json` | 1 | `P-P Voltage (omni)` | 11 tables, DxL file version 11 | 8 |
-| `results/A.json` | 1 | `P-P Voltage (bi)` | 8 tables, DxL file version 11 | none (16 per-timepoint tables) |
-| `results/B.json` | 8 (four maps, bipolar and unipolar each) | `(bi)` ×4, `(uni)` ×4 | none | none |
+| `results/export1.json` | 1 | `P-P Voltage (omni)` | 11 tables, DxL file version 11 | 8 |
+| `results/export2.json` | 1 | `P-P Voltage (bi)` | 8 tables, DxL file version 11 | none (16 per-timepoint tables) |
+| `results/export3.json` | 8 (four maps, bipolar and unipolar each) | `(bi)` ×4, `(uni)` ×4 | none | none |
 
 ## Running it
 
 ```sh
 createdb pulse_clinical_a          # any empty database you may drop
 python publication/clinical_ensite/validate_export.py /path/to/export.zip \
-    --tag A \
+    --tag 2 \
     --database-url postgresql://pulse@localhost:5433/pulse_clinical_a \
     --workdir /scratch/clinical_a \
-    --out A.json
+    --out export2.json
 ```
 
 The database named in the URL is dropped and recreated five times

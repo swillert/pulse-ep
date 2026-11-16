@@ -1,6 +1,6 @@
 {
  "script": "publication/clinical_ensite/validate_export.py",
- "export": "clinical EnSite X export A (path, study identifier and names withheld)",
+ "export": "clinical EnSite X export 2 (path, study identifier and names withheld)",
  "interval_labels_mV": [
   "0-0.5",
   "0.5-1.5",

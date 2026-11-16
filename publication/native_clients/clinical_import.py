@@ -9,7 +9,8 @@ For every export and repeat the script creates a database, initialises it with
 and drops the database. It records wall time, the child's peak resident memory
 (``ru_maxrss`` from ``wait4``), the growth of ``pg_total_relation_size`` summed
 over the tables of schema ``public``, the growth of ``pg_database_size`` and the
-row counts. Exports are identified in the output by position, vendor and counts.
+row counts. Exports are identified in the output by their position on the command line
+(``input``), vendor and counts.
 No path, name or identifier is written.
 """
 
@@ -120,7 +121,7 @@ def main():
                     raise RuntimeError("repeats of one export stored different row counts")
             results.append(
                 {
-                    "export": position,
+                    "input": position,
                     "vendor": vendor,
                     "maps": first["maps"],
                     "vertices_all_maps": first["vertices_all_maps"],

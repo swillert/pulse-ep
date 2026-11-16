@@ -30,6 +30,9 @@ with `pulse-ep-init`. MATLAB 26.1.0.3346908 (R2026a) Update 5. R 4.6.1 with httr
 The MATLAB tests run against the packaged toolbox: `build_toolbox` writes the
 `.mltbx`, the script unpacks it and puts the unpacked files on the path. It does
 not install the toolbox, so an installation the user already has is left alone.
+The toolbox file that was tested, `pulse_ep_matlab-0.7.0.mltbx`, has SHA-256
+`4dddbb5c43fa32edb25610b08ced6fe7a6c36eb3e3c00753204e13004ccbbbfe`. A toolbox
+file holds build times, so a rebuild from the same source has another checksum.
 `client_resolves_to_packaged_toolbox` in the result file records that
 `pulseep.Client` and `pe_load_map` resolved into the unpacked package.
 
@@ -41,11 +44,12 @@ study (twelve such maps of 10,076 to 13,545 vertices), imported with
 distributed. The result files contain vendor, vertex and triangle counts, areas
 and timings; they contain no study or map names.
 
-`results/clinical_import.json` lists the exports by position: 1 is the CARTO 3
-study (12 maps, 152,150 vertices in all, 1,934 acquisition points), 2 the EnSite X
-export with the 65,739-vertex map (11 stored surfaces, 358,475 vertices in all,
-3,282 points), 3 the EnSite X export with four maps on one surface of 70,399
-vertices (no point table). Median wall time of the import command over three
+`results/clinical_import.json` lists the exports by their position on the command
+line (`input`), which is not the numbering of the EnSite X exports elsewhere: input 1 is the CARTO 3
+study (12 maps, 152,150 vertices in all, 1,934 acquisition points), input 2 the EnSite X
+export with the 65,739-vertex map (clinical EnSite X export 2) (11 stored surfaces, 358,475 vertices in all,
+3,282 points), input 3 the EnSite X export with four maps on one surface of 70,399
+vertices (clinical EnSite X export 3; no point table). Median wall time of the import command over three
 runs was 11.9 s, 8.3 s and 7.1 s, peak resident memory of the process 767, 677
 and 650 MiB, and growth of the PostgreSQL relations 20,725,760, 24,403,968 and
 20,316,160 bytes. Waveforms were not imported in these runs.
@@ -74,3 +78,25 @@ python clients_and_latency.py
 
 `native_openep.m` expects `openep-core` checked out next to the pulse-ep checkout.
 The scripts read and write under `$PULSE_EP_NATIVE_WORK/out`.
+
+## Scope of the two native-surface audits
+
+The CARTO audit read 238 loose mesh files in 21 export directories and the 12
+mesh members of one study archive: 250 files, 22 of them byte-identical copies
+of another, 228 distinct. All distinct mesh files carry the same format line
+(`results/carto_format_versions.json`).
+
+The EnSite X audit read one directory tree of unpacked exports held at the site
+(DIF files in 24 directories), the five ZIP archives inside that tree and the
+archives of two further exports: 149 files, 47 byte-identical copies, 102
+distinct. The two further exports are clinical exports 2 and 3 of
+`publication/clinical_ensite/`. Export 1 of that directory is not part of this
+collection. Run on the three clinical exports alone, the same audit passes
+their 13 distinct DIF files (`results/audit_ensite_three_exports.json`). The tree also holds five
+multipart console backup sets (split compressed archives). The audit did not
+open them and they are outside the counts.
+
+All files of both audits come from one site. An audit shows that the importer
+stores what the export file contains. It does not measure the accuracy of the
+mapping system.
+

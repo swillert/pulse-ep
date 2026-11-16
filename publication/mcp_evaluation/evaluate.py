@@ -151,7 +151,8 @@ async def evaluate(repeats):
             )
     return {
         "versions": {
-            k: version(k) for k in ("numpy", "pyvista", "vtk", "mcp", "Flask", "sqlalchemy")
+            k: version(k)
+            for k in ("pulse-ep", "numpy", "pyvista", "vtk", "mcp", "Flask", "sqlalchemy")
         },
         "python": platform.python_version(),
         "stdio_sessions": repeats,
