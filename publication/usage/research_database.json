@@ -1,0 +1,21 @@
+{
+  "what": "aggregate counts of the research database of the group in Kiel, read-only query (research_database.sql)",
+  "query_date": "2026-11-16",
+  "postgresql": "17.10",
+  "clinical": {
+    "studies": 20,
+    "maps": 152,
+    "distinct_geometries": 63,
+    "map_points": 163693
+  },
+  "synthetic": {
+    "studies": 1,
+    "maps": 8,
+    "distinct_geometries": 2,
+    "map_points": 0
+  },
+  "user_accounts": 2,
+  "database_bytes": 367621811,
+  "relations_bytes": 358899712,
+  "note": "A geometry is counted once per distinct vertex array. The database size includes the synthetic study."
+}
