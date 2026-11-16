@@ -167,7 +167,9 @@ def figure(out, area, registration):
     ax.set_xticks([0.5, 1, 2, 4, 8], ["0.5", "1", "2", "4", "8"])
     ax.minorticks_off()
     ax.legend(frameon=False, fontsize=7, loc="upper left")
-    for spacing, color in zip((1, 2, 4, 8), ("#0072B2", "#009E73", "#D55E00", "#7F4F95"), strict=False):
+    for spacing, color in zip(
+        (1, 2, 4, 8), ("#0072B2", "#009E73", "#D55E00", "#7F4F95"), strict=False
+    ):
         subset = [
             r for r in registration if r["metric"] == "euclidean" and r["spacing_mm"] == spacing
         ]

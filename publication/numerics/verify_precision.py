@@ -27,10 +27,14 @@ def cut(polygon, threshold, lower_edge):
 
 def exact_area(values, lower, upper):
     # The 1 cm by 1 cm right triangle has 0.5 cm² area.
-    polygon = [(x, y, Fraction(v)) for (x, y), v in zip(((0, 0), (1, 0), (0, 1)), values, strict=False)]
+    polygon = [
+        (x, y, Fraction(v)) for (x, y), v in zip(((0, 0), (1, 0), (0, 1)), values, strict=False)
+    ]
     for bound, lower_edge in ((lower, True), (upper, False)):
         polygon = cut(polygon, Fraction(bound), lower_edge)
-    twice_area = sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(polygon, polygon[1:] + polygon[:1], strict=False))
+    twice_area = sum(
+        p[0] * q[1] - q[0] * p[1] for p, q in zip(polygon, polygon[1:] + polygon[:1], strict=False)
+    )
     return abs(Fraction(twice_area, 2))
 
 
