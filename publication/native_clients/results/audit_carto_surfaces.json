@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "all_missing_voltage_columns": 48,
+    "byte_identical_copies": 22,
+    "candidate_files": 250,
+    "files_declaring_zero_colors": 59,
+    "files_failing": 0,
+    "files_passing": 228,
+    "finite_voltage_values": 4409806,
+    "surfaces": 228,
+    "triangles": 6892475,
+    "unique_files": 228,
+    "vertices": 3452014,
+    "voltage_columns": 290
+  },
+  "exceptions": {}
+}
