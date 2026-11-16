@@ -77,10 +77,20 @@ of this release are collected at the end of the entry.
   its output with the table in the guide. The example script takes `--out`
   and finds the fixtures relative to its own location.
 - `docs/guides/synthetic-study-collection.md` with
-  `examples/python/verify_synthetic_collection.py`, `docs/guides/scaling-benchmark.md`
-  with `tools/benchmark_scaling.py` and `tools/benchmark_postgres_storage.py`,
-  `tools/audit_native_surfaces.py`, `examples/python/compare_interval_methods.py`
-  and `publication/mcp_evaluation/`.
+  `examples/python/verify_synthetic_collection.py`,
+  `tools/audit_native_surfaces.py` and
+  `examples/python/compare_interval_methods.py`.
+- `tools/benchmark_native.py` and `docs/guides/scaling-benchmark.md`: import,
+  storage, memory and response time on a PostgreSQL server.
+- Scripts and result files behind the article, under `publication/`:
+  `performance/` (the benchmark run), `numerics/` (analytic area and
+  correspondence experiments, the comparison with OpenEP on two clinical CARTO
+  maps), `clinical_ensite/` (three clinical EnSite X exports),
+  `native_clients/` (MATLAB, R and OpenEP runs, the native-surface audits,
+  import of the clinical exports), `mcp_evaluation/` (protocol experiment and
+  sessions with named models) and `linked_analysis/` (a map result joined to a
+  table kept outside pulse-ep). Results from clinical exports are aggregates;
+  the exports are not distributed.
 
 ### Changed
 
