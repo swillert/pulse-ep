@@ -1,0 +1,8 @@
+{
+  "seed": 20261111,
+  "triangles": 30000,
+  "positive_reference_areas": 27499,
+  "positive_areas_lost": 0,
+  "maximum_abs_error_cm2": 1.1102230246251565e-16,
+  "maximum_relative_error": 3.6429192995513107e-16
+}

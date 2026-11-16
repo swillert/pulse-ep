@@ -1,0 +1,180 @@
+[
+  {
+    "vertices": 13545,
+    "faces": 26891,
+    "points": 941,
+    "surface_area_cm2": 215.39203902826188,
+    "finite_bipolar_vertices": 13545,
+    "mean_voltage_mV": 1.844364603912883,
+    "median_voltage_mV": 1.63541,
+    "rows": [
+      {
+        "radius_mm": null,
+        "finite_vertices": 13545,
+        "triangles_some_missing": 0,
+        "low_voltage_triangle_mean_cm2": 46.571818952896194,
+        "nonnegative_triangle_mean_cm2": 215.39203902826188,
+        "low_voltage_contour_cm2": 46.8316343274926,
+        "nonnegative_contour_cm2": 215.39203902826188,
+        "openep_rule_cm2": 46.57181895289619,
+        "production_openep_cm2": 46.571818952896194,
+        "exactly_0_face_mean_cm2": 0.0,
+        "exactly_0_5_face_mean_cm2": 0.0
+      },
+      {
+        "radius_mm": 2,
+        "finite_vertices": 4440,
+        "triangles_some_missing": 6935,
+        "low_voltage_triangle_mean_cm2": 21.23194244531176,
+        "nonnegative_triangle_mean_cm2": 102.32025375836994,
+        "low_voltage_contour_cm2": 7.565615175919916,
+        "nonnegative_contour_cm2": 37.10337058540243,
+        "openep_rule_cm2": 7.438353978728605,
+        "production_openep_cm2": 7.438353978728605,
+        "exactly_0_face_mean_cm2": 0.0,
+        "exactly_0_5_face_mean_cm2": 0.0
+      },
+      {
+        "radius_mm": 5,
+        "finite_vertices": 11124,
+        "triangles_some_missing": 2798,
+        "low_voltage_triangle_mean_cm2": 37.57301689396529,
+        "nonnegative_triangle_mean_cm2": 191.08132234810756,
+        "low_voltage_contour_cm2": 32.32263968528851,
+        "nonnegative_contour_cm2": 165.27426375626862,
+        "openep_rule_cm2": 32.05348778176737,
+        "production_openep_cm2": 32.05348778176737,
+        "exactly_0_face_mean_cm2": 0.0,
+        "exactly_0_5_face_mean_cm2": 0.0
+      },
+      {
+        "radius_mm": 10,
+        "finite_vertices": 13343,
+        "triangles_some_missing": 190,
+        "low_voltage_triangle_mean_cm2": 45.5312808954761,
+        "nonnegative_triangle_mean_cm2": 214.0833024642023,
+        "low_voltage_contour_cm2": 44.85489384149133,
+        "nonnegative_contour_cm2": 212.75560303637428,
+        "openep_rule_cm2": 44.598197598434105,
+        "production_openep_cm2": 44.598197598434105,
+        "exactly_0_face_mean_cm2": 0.0,
+        "exactly_0_5_face_mean_cm2": 0.0
+      },
+      {
+        "radius_mm": 20,
+        "finite_vertices": 13545,
+        "triangles_some_missing": 0,
+        "low_voltage_triangle_mean_cm2": 46.571818952896194,
+        "nonnegative_triangle_mean_cm2": 215.39203902826188,
+        "low_voltage_contour_cm2": 46.8316343274926,
+        "nonnegative_contour_cm2": 215.39203902826188,
+        "openep_rule_cm2": 46.57181895289619,
+        "production_openep_cm2": 46.571818952896194,
+        "exactly_0_face_mean_cm2": 0.0,
+        "exactly_0_5_face_mean_cm2": 0.0
+      },
+      {
+        "radius_mm": 1000,
+        "finite_vertices": 13545,
+        "triangles_some_missing": 0,
+        "low_voltage_triangle_mean_cm2": 46.571818952896194,
+        "nonnegative_triangle_mean_cm2": 215.39203902826188,
+        "low_voltage_contour_cm2": 46.8316343274926,
+        "nonnegative_contour_cm2": 215.39203902826188,
+        "openep_rule_cm2": 46.57181895289619,
+        "production_openep_cm2": 46.571818952896194,
+        "exactly_0_face_mean_cm2": 0.0,
+        "exactly_0_5_face_mean_cm2": 0.0
+      }
+    ]
+  },
+  {
+    "vertices": 10076,
+    "faces": 20168,
+    "points": 101,
+    "surface_area_cm2": 165.99095540339994,
+    "finite_bipolar_vertices": 10076,
+    "mean_voltage_mV": 1.9057553106391427,
+    "median_voltage_mV": 1.48558,
+    "rows": [
+      {
+        "radius_mm": null,
+        "finite_vertices": 10076,
+        "triangles_some_missing": 0,
+        "low_voltage_triangle_mean_cm2": 13.616595987877407,
+        "nonnegative_triangle_mean_cm2": 165.99095540339997,
+        "low_voltage_contour_cm2": 13.675454203671642,
+        "nonnegative_contour_cm2": 165.99095540339997,
+        "openep_rule_cm2": 13.616595987877405,
+        "production_openep_cm2": 13.616595987877407,
+        "exactly_0_face_mean_cm2": 0.0,
+        "exactly_0_5_face_mean_cm2": 0.0
+      },
+      {
+        "radius_mm": 2,
+        "finite_vertices": 655,
+        "triangles_some_missing": 1126,
+        "low_voltage_triangle_mean_cm2": 3.56094273109329,
+        "nonnegative_triangle_mean_cm2": 14.836710758359262,
+        "low_voltage_contour_cm2": 1.2166766267781681,
+        "nonnegative_contour_cm2": 5.051096254584294,
+        "openep_rule_cm2": 1.2254287536110238,
+        "production_openep_cm2": 1.2254287536110235,
+        "exactly_0_face_mean_cm2": 0.0,
+        "exactly_0_5_face_mean_cm2": 0.0
+      },
+      {
+        "radius_mm": 5,
+        "finite_vertices": 2244,
+        "triangles_some_missing": 1348,
+        "low_voltage_triangle_mean_cm2": 7.8385005920429345,
+        "nonnegative_triangle_mean_cm2": 41.513344858111964,
+        "low_voltage_contour_cm2": 6.074061193538007,
+        "nonnegative_contour_cm2": 29.139504144760288,
+        "openep_rule_cm2": 6.028633081214962,
+        "production_openep_cm2": 6.028633081214962,
+        "exactly_0_face_mean_cm2": 0.0,
+        "exactly_0_5_face_mean_cm2": 0.0
+      },
+      {
+        "radius_mm": 10,
+        "finite_vertices": 5235,
+        "triangles_some_missing": 1432,
+        "low_voltage_triangle_mean_cm2": 13.243634960798632,
+        "nonnegative_triangle_mean_cm2": 93.05448842240038,
+        "low_voltage_contour_cm2": 12.355899807492182,
+        "nonnegative_contour_cm2": 78.60959226598753,
+        "openep_rule_cm2": 12.309075288264138,
+        "production_openep_cm2": 12.309075288264136,
+        "exactly_0_face_mean_cm2": 0.0,
+        "exactly_0_5_face_mean_cm2": 0.0
+      },
+      {
+        "radius_mm": 20,
+        "finite_vertices": 9596,
+        "triangles_some_missing": 399,
+        "low_voltage_triangle_mean_cm2": 13.616595987877407,
+        "nonnegative_triangle_mean_cm2": 161.185106319123,
+        "low_voltage_contour_cm2": 13.675454203671642,
+        "nonnegative_contour_cm2": 157.29051439833512,
+        "openep_rule_cm2": 13.616595987877405,
+        "production_openep_cm2": 13.616595987877407,
+        "exactly_0_face_mean_cm2": 0.0,
+        "exactly_0_5_face_mean_cm2": 0.0
+      },
+      {
+        "radius_mm": 1000,
+        "finite_vertices": 10076,
+        "triangles_some_missing": 0,
+        "low_voltage_triangle_mean_cm2": 13.616595987877407,
+        "nonnegative_triangle_mean_cm2": 165.99095540339997,
+        "low_voltage_contour_cm2": 13.675454203671642,
+        "nonnegative_contour_cm2": 165.99095540339997,
+        "openep_rule_cm2": 13.616595987877405,
+        "production_openep_cm2": 13.616595987877407,
+        "exactly_0_face_mean_cm2": 0.0,
+        "exactly_0_5_face_mean_cm2": 0.0
+      }
+    ]
+  }
+]

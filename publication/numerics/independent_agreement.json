@@ -1,0 +1,6 @@
+{
+  "area_estimates_compared": 320,
+  "maximum_area_difference_cm2": 5.773159728050814e-15,
+  "euclidean_conditions_compared": 20,
+  "maximum_rmse_or_p95_difference_mV": 8.881784197001252e-16
+}

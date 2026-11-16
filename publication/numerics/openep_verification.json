@@ -1,0 +1,287 @@
+{
+  "absolute_tolerance_cm2": 1e-10,
+  "analytical": [
+    {
+      "case": "interior",
+      "radius_mm": null,
+      "analytical_cm2": 0.075,
+      "production_cm2": 0.075
+    },
+    {
+      "case": "negative",
+      "radius_mm": null,
+      "analytical_cm2": 0,
+      "production_cm2": 0.0
+    },
+    {
+      "case": "exact_lower",
+      "radius_mm": null,
+      "analytical_cm2": 0,
+      "production_cm2": 0.0
+    },
+    {
+      "case": "just_inside_lower",
+      "radius_mm": null,
+      "analytical_cm2": 0.075,
+      "production_cm2": 0.075
+    },
+    {
+      "case": "just_inside_upper",
+      "radius_mm": null,
+      "analytical_cm2": 0.075,
+      "production_cm2": 0.075
+    },
+    {
+      "case": "exact_upper",
+      "radius_mm": null,
+      "analytical_cm2": 0,
+      "production_cm2": 0.0
+    },
+    {
+      "case": "mixed_mean_on_upper",
+      "radius_mm": null,
+      "analytical_cm2": 0,
+      "production_cm2": 0.0
+    },
+    {
+      "case": "mixed_mean_inside",
+      "radius_mm": null,
+      "analytical_cm2": 0.075,
+      "production_cm2": 0.075
+    },
+    {
+      "case": "over_upper",
+      "radius_mm": null,
+      "analytical_cm2": 0,
+      "production_cm2": 0.0
+    },
+    {
+      "case": "missing_one",
+      "radius_mm": null,
+      "analytical_cm2": 0,
+      "production_cm2": 0.0
+    },
+    {
+      "case": "missing_two",
+      "radius_mm": null,
+      "analytical_cm2": 0,
+      "production_cm2": 0.0
+    },
+    {
+      "case": "missing_all",
+      "radius_mm": null,
+      "analytical_cm2": 0,
+      "production_cm2": 0.0
+    },
+    {
+      "case": "no_measurements_zero_radius",
+      "radius_mm": 0,
+      "analytical_cm2": 0.075,
+      "production_cm2": 0.075
+    },
+    {
+      "case": "one_projected_vertex_zero_radius",
+      "radius_mm": 0,
+      "analytical_cm2": 0,
+      "production_cm2": 0.0
+    },
+    {
+      "case": "two_vertices_within_radius",
+      "radius_mm": 4.999,
+      "analytical_cm2": 0,
+      "production_cm2": 0.0
+    },
+    {
+      "case": "third_vertex_exactly_at_5_mm",
+      "radius_mm": 5,
+      "analytical_cm2": 0.075,
+      "production_cm2": 0.075
+    },
+    {
+      "case": "all_measured_zero_radius",
+      "radius_mm": 0,
+      "analytical_cm2": 0.075,
+      "production_cm2": 0.075
+    }
+  ],
+  "archived_native_comparisons": [
+    {
+      "case": "synthetic_carto",
+      "vertices": 962,
+      "faces": 1920,
+      "points": 64,
+      "production_cm2": 2.5683031424393676,
+      "archived_native_cm2": 2.568303142439367,
+      "abs_error_cm2": 4.440892098500626e-16
+    },
+    {
+      "case": "synthetic_ensite",
+      "vertices": 962,
+      "faces": 1920,
+      "points": 64,
+      "production_cm2": 2.5681827809677746,
+      "archived_native_cm2": 2.5681827809677746,
+      "abs_error_cm2": 0.0
+    },
+    {
+      "case": "clinical_carto_13545",
+      "vertices": 13545,
+      "faces": 26891,
+      "points": 941,
+      "production_cm2": 46.571818952896194,
+      "archived_native_cm2": 46.57181895289618,
+      "abs_error_cm2": 1.4210854715202004e-14
+    },
+    {
+      "case": "clinical_carto_10076",
+      "vertices": 10076,
+      "faces": 20168,
+      "points": 101,
+      "production_cm2": 13.616595987877407,
+      "archived_native_cm2": 13.616595987877401,
+      "abs_error_cm2": 5.329070518200751e-15
+    }
+  ],
+  "independent_clinical_comparisons": [
+    {
+      "case": "clinical_carto_13545",
+      "radius_mm": null,
+      "finite_vertices": 13545,
+      "partial_faces": 0,
+      "selected_faces": 5946,
+      "production_cm2": 46.571818952896194,
+      "independent_heron_cm2": 46.57181895289619,
+      "abs_error_cm2": 7.105427357601002e-15
+    },
+    {
+      "case": "clinical_carto_13545",
+      "radius_mm": 0,
+      "finite_vertices": 798,
+      "partial_faces": 4078,
+      "selected_faces": 11,
+      "production_cm2": 0.08941657848417582,
+      "independent_heron_cm2": 0.08941657848417582,
+      "abs_error_cm2": 0.0
+    },
+    {
+      "case": "clinical_carto_13545",
+      "radius_mm": 2,
+      "finite_vertices": 4440,
+      "partial_faces": 6935,
+      "selected_faces": 1123,
+      "production_cm2": 7.438353978728605,
+      "independent_heron_cm2": 7.438353978728605,
+      "abs_error_cm2": 0.0
+    },
+    {
+      "case": "clinical_carto_13545",
+      "radius_mm": 5,
+      "finite_vertices": 11124,
+      "partial_faces": 2798,
+      "selected_faces": 4050,
+      "production_cm2": 32.05348778176737,
+      "independent_heron_cm2": 32.05348778176737,
+      "abs_error_cm2": 0.0
+    },
+    {
+      "case": "clinical_carto_13545",
+      "radius_mm": 10,
+      "finite_vertices": 13343,
+      "partial_faces": 190,
+      "selected_faces": 5542,
+      "production_cm2": 44.598197598434105,
+      "independent_heron_cm2": 44.598197598434105,
+      "abs_error_cm2": 0.0
+    },
+    {
+      "case": "clinical_carto_13545",
+      "radius_mm": 20,
+      "finite_vertices": 13545,
+      "partial_faces": 0,
+      "selected_faces": 5946,
+      "production_cm2": 46.571818952896194,
+      "independent_heron_cm2": 46.57181895289619,
+      "abs_error_cm2": 7.105427357601002e-15
+    },
+    {
+      "case": "clinical_carto_13545",
+      "radius_mm": 1000,
+      "finite_vertices": 13545,
+      "partial_faces": 0,
+      "selected_faces": 5946,
+      "production_cm2": 46.571818952896194,
+      "independent_heron_cm2": 46.57181895289619,
+      "abs_error_cm2": 7.105427357601002e-15
+    },
+    {
+      "case": "clinical_carto_10076",
+      "radius_mm": null,
+      "finite_vertices": 10076,
+      "partial_faces": 0,
+      "selected_faces": 1697,
+      "production_cm2": 13.616595987877407,
+      "independent_heron_cm2": 13.616595987877405,
+      "abs_error_cm2": 1.7763568394002505e-15
+    },
+    {
+      "case": "clinical_carto_10076",
+      "radius_mm": 0,
+      "finite_vertices": 99,
+      "partial_faces": 536,
+      "selected_faces": 1,
+      "production_cm2": 0.011983901567851361,
+      "independent_heron_cm2": 0.011983901567851365,
+      "abs_error_cm2": 3.469446951953614e-18
+    },
+    {
+      "case": "clinical_carto_10076",
+      "radius_mm": 2,
+      "finite_vertices": 655,
+      "partial_faces": 1126,
+      "selected_faces": 169,
+      "production_cm2": 1.2254287536110235,
+      "independent_heron_cm2": 1.2254287536110238,
+      "abs_error_cm2": 2.220446049250313e-16
+    },
+    {
+      "case": "clinical_carto_10076",
+      "radius_mm": 5,
+      "finite_vertices": 2244,
+      "partial_faces": 1348,
+      "selected_faces": 791,
+      "production_cm2": 6.028633081214962,
+      "independent_heron_cm2": 6.028633081214962,
+      "abs_error_cm2": 0.0
+    },
+    {
+      "case": "clinical_carto_10076",
+      "radius_mm": 10,
+      "finite_vertices": 5235,
+      "partial_faces": 1432,
+      "selected_faces": 1549,
+      "production_cm2": 12.309075288264136,
+      "independent_heron_cm2": 12.309075288264136,
+      "abs_error_cm2": 0.0
+    },
+    {
+      "case": "clinical_carto_10076",
+      "radius_mm": 20,
+      "finite_vertices": 9596,
+      "partial_faces": 399,
+      "selected_faces": 1697,
+      "production_cm2": 13.616595987877407,
+      "independent_heron_cm2": 13.616595987877405,
+      "abs_error_cm2": 1.7763568394002505e-15
+    },
+    {
+      "case": "clinical_carto_10076",
+      "radius_mm": 1000,
+      "finite_vertices": 10076,
+      "partial_faces": 0,
+      "selected_faces": 1697,
+      "production_cm2": 13.616595987877407,
+      "independent_heron_cm2": 13.616595987877405,
+      "abs_error_cm2": 1.7763568394002505e-15
+    }
+  ]
+}

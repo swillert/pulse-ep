@@ -1,0 +1,58 @@
+{
+  "matlab": "26.1.0.3346908 (R2026a) Update 5",
+  "openep_commit": "c80852140349cec77ff7964bcf7945aaf0b737d7",
+  "source_archive_sha256": "3eac57065eeebefc372ae62989b46ae59ecadea510870e4fb2f017db170b5eaa",
+  "source_member_sha256": {
+    "revision/evidence/openep-rest-050/matlab_results.json": "c46e3ff1e16e3e7706187de4055c4b1710b19bc9b75a6a60807393be7b4de4c7",
+    "revision/evidence/openep-rest-050/config.json": "9aa09d1c1649cf177f848d86f3e25c634a524b7d00305b64952ff7a2a9947bcd",
+    "revision/evidence/openep-rest-050/summary.json": "d8643174a3cf38ba2da830612e5a7c1f1db0e846efe2d360ab98cdae3fece13a"
+  },
+  "upstream_sha256": {
+    "getLowVoltageArea.m": "4e3636983f8d957287089d03790a27f28e329006248d27cdd753819a05433026",
+    "private/trVertToFaceData.m": "a67d19553713db0a403400632601849fa787c6cf9674a61947894ce0165071ab",
+    "private/triarea.m": "c443c1076290a97775a1df48c647273600addd58eeb348f6ff48c73f5c1d1c70",
+    "getArea.m": "b740356a65a163e996678727574f6f1ec53007187ae6fa45d49dc8960c2af567"
+  },
+  "rows": [
+    {
+      "case": "synthetic_carto",
+      "source_row_zero_based": 0,
+      "vertices": 962,
+      "faces": 1920,
+      "points": 64,
+      "total_cm2": 99.76039087036544,
+      "mean_bipolar_mV": 2.2547832640332635,
+      "openep_cm2": 2.568303142439367
+    },
+    {
+      "case": "synthetic_ensite",
+      "source_row_zero_based": 1,
+      "vertices": 962,
+      "faces": 1920,
+      "points": 64,
+      "total_cm2": 99.75945582105078,
+      "mean_bipolar_mV": 2.25478493970894,
+      "openep_cm2": 2.5681827809677746
+    },
+    {
+      "case": "clinical_carto_13545",
+      "source_row_zero_based": 13,
+      "vertices": 13545,
+      "faces": 26891,
+      "points": 941,
+      "total_cm2": 215.39203902826205,
+      "mean_bipolar_mV": 1.8443646039128805,
+      "openep_cm2": 46.57181895289618
+    },
+    {
+      "case": "clinical_carto_10076",
+      "source_row_zero_based": 16,
+      "vertices": 10076,
+      "faces": 20168,
+      "points": 101,
+      "total_cm2": 165.99095540340005,
+      "mean_bipolar_mV": 1.9057553106391447,
+      "openep_cm2": 13.616595987877401
+    }
+  ]
+}
