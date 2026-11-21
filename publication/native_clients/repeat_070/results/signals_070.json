@@ -1,0 +1,245 @@
+{
+  "matlab": "26.1.0.3346908 (R2026a) Update 5",
+  "maps": [
+    {
+      "vertices": 13545,
+      "points": 941,
+      "points_with_bipolar_signal": 941,
+      "samples": 2500,
+      "sample_rate": 1000,
+      "force_points": 1,
+      "accessor_equals_array": true,
+      "tested_points": 3,
+      "nleo_output_seconds": [
+        0.118,
+        0.13,
+        0.149
+      ],
+      "duration_samples": [
+        21,
+        19,
+        8
+      ]
+    },
+    {
+      "vertices": 13545,
+      "points": 25,
+      "points_with_bipolar_signal": 25,
+      "samples": 2500,
+      "sample_rate": 1000,
+      "force_points": 25,
+      "accessor_equals_array": true,
+      "tested_points": 3,
+      "nleo_output_seconds": [
+        0.077,
+        0.072,
+        0.077
+      ],
+      "duration_samples": [
+        84,
+        84,
+        83
+      ]
+    },
+    {
+      "vertices": 13483,
+      "points": 27,
+      "points_with_bipolar_signal": 27,
+      "samples": 2500,
+      "sample_rate": 1000,
+      "force_points": 27,
+      "accessor_equals_array": true,
+      "tested_points": 3,
+      "nleo_output_seconds": [
+        0.091,
+        0.092,
+        0.086
+      ],
+      "duration_samples": [
+        84,
+        82,
+        84
+      ]
+    },
+    {
+      "vertices": 10076,
+      "points": 101,
+      "points_with_bipolar_signal": 101,
+      "samples": 2500,
+      "sample_rate": 1000,
+      "force_points": 0,
+      "accessor_equals_array": true,
+      "tested_points": 3,
+      "nleo_output_seconds": [
+        0.126,
+        0.118,
+        0.117
+      ],
+      "duration_samples": [
+        7,
+        19,
+        20
+      ]
+    },
+    {
+      "vertices": 10129,
+      "points": 66,
+      "points_with_bipolar_signal": 66,
+      "samples": 2500,
+      "sample_rate": 1000,
+      "force_points": 66,
+      "accessor_equals_array": true,
+      "tested_points": 3,
+      "nleo_output_seconds": [
+        0.041,
+        0.039,
+        0.039
+      ],
+      "duration_samples": [
+        81,
+        82,
+        83
+      ]
+    },
+    {
+      "vertices": 10102,
+      "points": 33,
+      "points_with_bipolar_signal": 33,
+      "samples": 2500,
+      "sample_rate": 1000,
+      "force_points": 33,
+      "accessor_equals_array": true,
+      "tested_points": 3,
+      "nleo_output_seconds": [
+        0.002,
+        0.002,
+        0.002
+      ],
+      "duration_samples": [
+        73,
+        74,
+        75
+      ]
+    },
+    {
+      "vertices": 13545,
+      "points": 372,
+      "points_with_bipolar_signal": 372,
+      "samples": 2500,
+      "sample_rate": 1000,
+      "force_points": 0,
+      "accessor_equals_array": true,
+      "tested_points": 3,
+      "nleo_output_seconds": [
+        0.117,
+        0.119,
+        0.148
+      ],
+      "duration_samples": [
+        21,
+        19,
+        29
+      ]
+    },
+    {
+      "vertices": 13545,
+      "points": 120,
+      "points_with_bipolar_signal": 120,
+      "samples": 2500,
+      "sample_rate": 1000,
+      "force_points": 0,
+      "accessor_equals_array": true,
+      "tested_points": 3,
+      "nleo_output_seconds": [
+        0.157,
+        0.156,
+        0.151
+      ],
+      "duration_samples": [
+        19,
+        19,
+        22
+      ]
+    },
+    {
+      "vertices": 13545,
+      "points": 40,
+      "points_with_bipolar_signal": 40,
+      "samples": 2500,
+      "sample_rate": 1000,
+      "force_points": 0,
+      "accessor_equals_array": true,
+      "tested_points": 3,
+      "nleo_output_seconds": [
+        0.115,
+        0.124,
+        0.121
+      ],
+      "duration_samples": [
+        34,
+        19,
+        24
+      ]
+    },
+    {
+      "vertices": 13545,
+      "points": 116,
+      "points_with_bipolar_signal": 116,
+      "samples": 2500,
+      "sample_rate": 1000,
+      "force_points": 0,
+      "accessor_equals_array": true,
+      "tested_points": 3,
+      "nleo_output_seconds": [
+        0.117,
+        0.119,
+        0.117
+      ],
+      "duration_samples": [
+        21,
+        19,
+        25
+      ]
+    },
+    {
+      "vertices": 13545,
+      "points": 58,
+      "points_with_bipolar_signal": 58,
+      "samples": 2500,
+      "sample_rate": 1000,
+      "force_points": 0,
+      "accessor_equals_array": true,
+      "tested_points": 3,
+      "nleo_output_seconds": [
+        0.148,
+        0.149,
+        0.127
+      ],
+      "duration_samples": [
+        29,
+        26,
+        26
+      ]
+    },
+    {
+      "vertices": 13545,
+      "points": 35,
+      "points_with_bipolar_signal": 35,
+      "samples": 2500,
+      "sample_rate": 1000,
+      "force_points": 0,
+      "accessor_equals_array": true,
+      "tested_points": 3,
+      "nleo_output_seconds": [
+        0.174,
+        0.161,
+        0.175
+      ],
+      "duration_samples": [
+        21,
+        23,
+        19
+      ]
+    }
+  ]
+}

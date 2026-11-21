@@ -1,0 +1,25 @@
+{
+  "carto": {
+    "vertices": 962,
+    "triangles": 1920,
+    "payload_vertices": 962,
+    "payload_triangles": 1920,
+    "max_abs_scalar_difference_mv": 0.0,
+    "n_compared": 962
+  },
+  "ensite": {
+    "vertices": 962,
+    "triangles": 1920,
+    "payload_vertices": 962,
+    "payload_triangles": 1920,
+    "max_abs_scalar_difference_mv": 0.0,
+    "n_compared": 962
+  },
+  "paraview": "6.1.1",
+  "pulse_ep": "0.7.0 (7b0bd60)",
+  "pngs": [
+    "paraview_ensite.png",
+    "paraview_carto.png"
+  ],
+  "note": "verify_interoperability.py (written for 0.6.0) stopped after the client stages at its MCP assertion: the example reply of 0.7.0 has no key \"anonymized\"."
+}

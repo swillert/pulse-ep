@@ -1,0 +1,27 @@
+[
+  {
+    "points": 0,
+    "samples": 4,
+    "passed": true
+  },
+  {
+    "points": 1,
+    "samples": 1,
+    "passed": true
+  },
+  {
+    "points": 1,
+    "samples": 4,
+    "passed": true
+  },
+  {
+    "points": 2,
+    "samples": 4,
+    "passed": true
+  },
+  {
+    "points": 3,
+    "samples": 4,
+    "passed": true
+  }
+]

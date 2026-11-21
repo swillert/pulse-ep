@@ -1,0 +1,27 @@
+{
+  "pulse_ep_version": "0.7.0",
+  "map_vertices": 13545,
+  "map_triangles": 26891,
+  "recording_samples": 2500,
+  "recording_channels": 78,
+  "parquet_columns": 79,
+  "export_version": "ECG_Export_4.1",
+  "sample_rate_hz": 1000.0,
+  "displayed_samples": 501,
+  "display_half_window_ms": 250,
+  "channels": {
+    "unipolar": "20A_9",
+    "bipolar": "20A_9-10",
+    "reference": "CS1-CS2"
+  },
+  "gain_mv_per_count": 0.003,
+  "map_annotation_relative_ms": -31.0,
+  "annotation_samples": {
+    "reference": 2000,
+    "map": 1969
+  },
+  "waveform_rows_for_point": 1,
+  "stored_parquet_files": 1,
+  "download_sha256": "2db97fdf981d99a6758e9657072d234f79c90c402cdb4b6b873a6d7702c0096c",
+  "download_matches_store": true
+}

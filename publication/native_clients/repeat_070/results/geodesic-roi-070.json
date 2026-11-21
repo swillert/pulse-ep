@@ -1,0 +1,16 @@
+{
+  "question": "Which stored bipolar vertex values lie within an approximate 10 mm surface neighbourhood?",
+  "method": "pulse-ep-decay heat_distances; approximate heat-method distance",
+  "source_sha256": "67b6e755cf4a4b19f145a40039827798b6e8aa4d458ccd5249c5194c667edc93",
+  "components": 2,
+  "component_vertices": 13532,
+  "origin_raw_vertex_index": 8066,
+  "origin_selection": "lowest-Z quartile, then nearest bbox centre in XY; independent of voltage",
+  "radius_mm": 10,
+  "roi_vertices": 238,
+  "roi_finite_voltages": 238,
+  "median_voltage_mv": 3.59968,
+  "q25_voltage_mv": 2.8202974999999997,
+  "q75_voltage_mv": 4.6450925,
+  "clinical_interpretation": null
+}

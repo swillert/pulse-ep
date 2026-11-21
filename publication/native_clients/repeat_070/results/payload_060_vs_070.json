@@ -1,0 +1,90 @@
+{
+  "versions": {
+    "old": "0.6.0 (tag v0.6.0)",
+    "new": "0.7.0 (commit 7b0bd60)"
+  },
+  "point_source_id_equal": true,
+  "vertices": {
+    "shape": [
+      13545,
+      3
+    ],
+    "identical": true
+  },
+  "faces": {
+    "shape": [
+      26891,
+      3
+    ],
+    "identical": true
+  },
+  "scalar_fields_old": [
+    "activation_time",
+    "contact_force",
+    "voltage_bipolar",
+    "voltage_unipolar"
+  ],
+  "scalar_fields_new": [
+    "activation_time",
+    "contact_force",
+    "voltage_bipolar",
+    "voltage_unipolar"
+  ],
+  "scalar:activation_time": {
+    "n": 13545,
+    "nan_old": 0,
+    "nan_new": 0,
+    "identical": true
+  },
+  "scalar:contact_force": {
+    "n": 13545,
+    "nan_old": 0,
+    "nan_new": 0,
+    "identical": true
+  },
+  "scalar:voltage_bipolar": {
+    "n": 13545,
+    "nan_old": 0,
+    "nan_new": 0,
+    "identical": true
+  },
+  "scalar:voltage_unipolar": {
+    "n": 13545,
+    "nan_old": 0,
+    "nan_new": 0,
+    "identical": true
+  },
+  "points": {
+    "old": 941,
+    "new": 941,
+    "positions_identical": true
+  },
+  "top_level_keys_old": [
+    "index_base",
+    "map",
+    "mesh_data",
+    "placed_points",
+    "point_data",
+    "processing",
+    "representation",
+    "scalar_name",
+    "schema_version",
+    "study",
+    "units",
+    "waveforms"
+  ],
+  "top_level_keys_new": [
+    "index_base",
+    "map",
+    "mesh_data",
+    "placed_points",
+    "point_data",
+    "processing",
+    "representation",
+    "scalar_name",
+    "schema_version",
+    "study",
+    "units",
+    "waveforms"
+  ]
+}

@@ -1,0 +1,5 @@
+  triRep            13545 vertices, 26891 triangles
+surface area from triRep: 215.39 cm2
+OpenEP surface area: 215.392039 cm2
+OpenEP mean bipolar voltage: 1.844365 mV
+OpenEP area with 0 < bipolar voltage < 0.5 mV: 46.571819 cm2
