@@ -94,6 +94,10 @@ def test_a_fresh_process_does_not_report_its_parent_s_peak(tmp_path):
 
 
 @pytest.mark.skipif(
+    not sys.platform.startswith("linux"),
+    reason="the benchmark records host load from /proc/stat and memory from /proc/self/status",
+)
+@pytest.mark.skipif(
     not os.getenv("PULSE_EP_TEST_DATABASE_URL"), reason="PULSE_EP_TEST_DATABASE_URL is not set"
 )
 def test_quick_mode_runs_against_postgresql(tmp_path):

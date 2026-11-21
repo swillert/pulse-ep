@@ -18,7 +18,7 @@ import pytest
 REPO = Path(__file__).resolve().parents[1]
 
 #: Tracked files that are deliberately not shipped.
-NOT_SHIPPED = {".gitignore", ".gitlab-ci.yml"}
+NOT_SHIPPED = {".gitignore", ".gitlab-ci.yml", ".github/workflows/tests.yml"}
 
 #: Added by setuptools without a MANIFEST.in line.
 ADDED_BY_SETUPTOOLS = {"pyproject.toml", "README.md", "LICENSE", "MANIFEST.in"}
