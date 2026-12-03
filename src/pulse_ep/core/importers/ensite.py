@@ -28,7 +28,7 @@ import io
 import logging
 import re
 from dataclasses import dataclass, field
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 import numpy as np
 import pandas as pd
@@ -962,7 +962,8 @@ def iter_waveforms(study_plan, source: ImportSource):
             with source.open(name) as stream:
                 for index, wave, point_id in iter_dxl_waveforms(stream, name, report):
                     wave.meta["map_name"] = map_name
-                    yield f"{Path(name).with_suffix('')}_{index}", wave, point_id, map_name
+                    # A store key, not a local path: forward slashes on every platform.
+                    yield f"{PurePosixPath(name).with_suffix('')}_{index}", wave, point_id, map_name
             message = report.message()
             if message:
                 logger.warning("%s", message)

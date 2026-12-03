@@ -38,7 +38,7 @@ from __future__ import annotations
 import csv
 import io
 from dataclasses import dataclass, field
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 import numpy as np
 
@@ -293,7 +293,7 @@ def iter_dxl_waveforms(data, name: str, report: DxlSignalReport | None = None):
             "freeze_group": cell("Freeze Grp #"),
             "start_time": start,
             "time_unit": "s",
-            "source_folder": str(Path(name).parent),
+            "source_folder": str(PurePosixPath(name).parent),
             "source_file": str(name),
         }
         if len(samples) < declared:
