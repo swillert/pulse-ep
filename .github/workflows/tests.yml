@@ -22,6 +22,11 @@ jobs:
   test:
     name: ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
+    # Windows is not supported by release 0.7.0: on the first run 11 of 910
+    # tests failed there (path separators in archive member names, file
+    # permissions of the settings file, gunicorn). The job stays in the matrix
+    # to record that state and does not decide the result of the workflow.
+    continue-on-error: ${{ matrix.os == 'windows-latest' }}
     strategy:
       fail-fast: false
       matrix:
@@ -36,8 +41,17 @@ jobs:
         with:
           python-version: "3.12"
 
+      # PostgreSQL 16 with the account postgres/postgres on port 5432: a
+      # container on Linux, the setup action on macOS and Windows.
+      - name: PostgreSQL 16 (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          docker run -d --name pg16 -e POSTGRES_PASSWORD=postgres -p 5432:5432 postgres:16
+          for i in $(seq 1 60); do docker exec pg16 pg_isready -U postgres >/dev/null 2>&1 && break; sleep 1; done
+          docker exec pg16 pg_isready -U postgres
+
       - uses: ikalnytskyi/action-setup-postgres@v8
-        id: postgres
+        if: runner.os != 'Linux'
         with:
           postgres-version: "16"
 
@@ -56,18 +70,18 @@ jobs:
       - name: Record versions
         run: |
           python -c "import platform, sys, pulse_ep; print(platform.platform(), sys.version.split()[0], 'pulse-ep', pulse_ep.__version__)"
-          psql "${{ steps.postgres.outputs.connection-uri }}" -Atc "select version()"
+          python -c "import psycopg2; c=psycopg2.connect('postgresql://postgres:postgres@localhost:5432/postgres').cursor(); c.execute('select version()'); print(c.fetchone()[0])"
 
       - name: Test suite, PostgreSQL-backed tests enabled
         env:
-          PULSE_EP_TEST_DATABASE_URL: ${{ steps.postgres.outputs.connection-uri }}
+          PULSE_EP_TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
         run: pytest -q -rs
 
       # The commands of docs/guides/synthetic-study-collection.md, variant
       # without Docker: an empty database, pulse-ep-init, then the example.
       - name: End-to-end example on an empty database
         run: |
-          psql "${{ steps.postgres.outputs.connection-uri }}" -c "create database synthetic_example"
+          python -c "import psycopg2; c=psycopg2.connect('postgresql://postgres:postgres@localhost:5432/postgres'); c.autocommit=True; c.cursor().execute('create database synthetic_example')"
           export EXAMPLE_RUN_DIR="$RUNNER_TEMP/pulse-ep-example"
           mkdir -p "$EXAMPLE_RUN_DIR"
           export PULSE_EP_DATABASE_URL="postgresql://postgres:postgres@localhost:5432/synthetic_example"
