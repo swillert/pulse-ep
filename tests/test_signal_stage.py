@@ -262,7 +262,9 @@ def test_a_failed_ingest_does_not_remove_a_window_that_was_there_before(export_d
     failing = _FailingStore(tmp_path / "store")
     with pytest.raises(OSError):
         ingest_waveforms(plan, source, failing, study_id=1)
-    assert {str(p.relative_to(tmp_path / "store")) for p in _files(tmp_path / "store")} == before
+    # Store uris use forward slashes on every platform.
+    stored = {p.relative_to(tmp_path / "store").as_posix() for p in _files(tmp_path / "store")}
+    assert stored == before
 
 
 def test_created_lists_the_new_windows_for_the_caller(export_dir, tmp_path):

@@ -103,7 +103,7 @@ def test_absolute_member_names_resolve_inside_the_extraction_root(tmp_path):
     (payload / "Study.xml").write_text("<Study name='S'/>")
     archive = tmp_path / "Export.zip"
     with py7zr.SevenZipFile(archive, "w") as z:
-        z.writeall(payload, arcname="")
+        z.write(payload / "Study.xml", arcname="Study.xml")
 
     source = source_for(archive)
     root = source.materialize().resolve()
@@ -121,7 +121,7 @@ def test_a_traversing_member_name_is_refused(tmp_path):
     (payload / "Study.xml").write_text("<Study/>")
     archive = tmp_path / "Export.zip"
     with py7zr.SevenZipFile(archive, "w") as z:
-        z.writeall(payload, arcname="")
+        z.write(payload / "Study.xml", arcname="Study.xml")
     source = source_for(archive)
     # '..' segments are dropped rather than followed, so nothing escapes.
     assert source._member_path("../../etc/passwd").is_relative_to(source.materialize().resolve())

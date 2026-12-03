@@ -47,8 +47,15 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           docker run -d --name pg16 -e POSTGRES_PASSWORD=postgres -p 5432:5432 postgres:16
-          for i in $(seq 1 60); do docker exec pg16 pg_isready -U postgres >/dev/null 2>&1 && break; sleep 1; done
-          docker exec pg16 pg_isready -U postgres
+          # The image starts a temporary server for its initialisation and then
+          # restarts; wait for two answers in a row over TCP.
+          ok=0
+          for i in $(seq 1 90); do
+            if docker exec pg16 pg_isready -h 127.0.0.1 -U postgres >/dev/null 2>&1; then ok=$((ok+1)); else ok=0; fi
+            [ "$ok" -ge 2 ] && break
+            sleep 2
+          done
+          docker exec pg16 pg_isready -h 127.0.0.1 -U postgres
 
       - uses: ikalnytskyi/action-setup-postgres@v8
         if: runner.os != 'Linux'
