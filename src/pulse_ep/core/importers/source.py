@@ -76,7 +76,9 @@ class DirSource:
 
     def list(self, pattern: str | None = None) -> list[str]:
         names = [
-            str(p.relative_to(self.root))
+            # Member names use forward slashes on every platform, as archive
+            # members do; the importers split and match on "/".
+            p.relative_to(self.root).as_posix()
             for p in self.root.rglob("*")
             if p.is_file() and _visible(p.name)
         ]

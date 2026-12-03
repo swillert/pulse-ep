@@ -79,6 +79,7 @@ def test_env_example_ships_no_key_and_registration_off():
     assert values["PULSE_EP_MCP_ENABLED"] == "0"
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="gunicorn does not run on Windows")
 def test_two_gunicorn_workers_without_a_key_refuse_to_start(tmp_path):
     """The real runner, the Docker image's worker count, no key: exit, with the reason."""
     pytest.importorskip("gunicorn")

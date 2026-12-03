@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import stat
+import sys
 
 import pytest
 
@@ -23,6 +24,7 @@ def _values():
     }
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="Windows has no POSIX file modes")
 def test_a_fresh_env_file_is_written_and_kept_private(tmp_path):
     """It holds the JWT secret, so it is not world-readable."""
     path = tmp_path / ".env"
@@ -71,7 +73,8 @@ def test_nothing_is_asked_when_nobody_is_there_to_answer():
 def test_the_mcp_block_is_ready_to_paste():
     block = json.loads(mcp_client_config("http://host:5000", "mcp", "s3cret"))
     server = block["mcpServers"]["pulse-ep"]
-    assert server["command"].endswith("pulse-ep-mcp")
+    # The console script is pulse-ep-mcp.exe on Windows.
+    assert server["command"].lower().removesuffix(".exe").endswith("pulse-ep-mcp")
     assert server["env"]["PULSE_EP_MCP_BASE_URL"] == "http://host:5000"
     assert server["env"]["PULSE_EP_MCP_USERNAME"] == "mcp"
     assert server["env"]["PULSE_EP_MCP_PASSWORD"] == "s3cret"

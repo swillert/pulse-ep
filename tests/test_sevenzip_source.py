@@ -23,7 +23,9 @@ def sevenzip_archive(tmp_path):
     (src / "sub" / "1-LA.mesh").write_text("#TriangulatedMeshVersion2.0")
     archive = tmp_path / "Export_misnamed.zip"
     with py7zr.SevenZipFile(archive, "w") as z:
-        z.writeall(src, arcname="")
+        # Written file by file: py7zr rejects writeall() of a directory on Windows.
+        z.write(src / "Study.xml", arcname="Study.xml")
+        z.write(src / "sub" / "1-LA.mesh", arcname="sub/1-LA.mesh")
     return archive
 
 
