@@ -29,7 +29,7 @@ No vendor export and no patient data are involved.
 | --- | --- |
 | Run | `1e8b0b8f`, started 2026-11-15T23:47:38Z, full mode, `--warm-slow 30` |
 | Duration | 1,755 s (29.2 min): setup 15 s, import 266 s, import command 104 s, REST 1,037 s, concurrency 61 s, collection 149 s, signals 122 s. No time was spent waiting for other work on the host |
-| Software | pulse-ep 0.7.0 at git commit `c7f2aae`, working tree clean; SHA-256 over its 77 Python files `c5c2364f...dbd126`; `tools/benchmark_native.py` SHA-256 `fb3f52e5...ccfef0c85` |
+| Software | pulse-ep 0.7.0 at git commit `d2af2ab`, working tree clean; SHA-256 over its 77 Python files `c5c2364f...dbd126`; `tools/benchmark_native.py` SHA-256 `fb3f52e5...ccfef0c85` |
 | Host | AMD EPYC 7343 16-Core Processor, 16 logical CPUs, 15.1 GiB RAM, Ubuntu 26.04.1 LTS (hypervisor flag set); client, server and database on this one machine |
 | PostgreSQL | 16.14 (official Alpine image in a container, port published on the loopback interface), image defaults: `shared_buffers` 128MB, `fsync` on, `synchronous_commit` on, `full_page_writes` on, `work_mem` 4MB, `autovacuum` on, `jit` on, block size 8,192, `default_toast_compression` pglz |
 | Libraries | Python 3.14.4, SQLAlchemy 2.0.57, psycopg2-binary 2.9.13, NumPy 2.5.5, SciPy 1.18.1, pyarrow 25.0.1, Flask 3.1.3, gunicorn 23.0.0 |

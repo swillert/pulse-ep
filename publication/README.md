@@ -52,3 +52,11 @@ reproducibly, for both formats.
 It does **not** establish that the field meanings are clinically correct — that
 needs real exports, which are not part of this repository. See
 `tests/fixtures/synthetic/README.md`.
+
+## Commit identifiers in the result files
+
+The result files and READMEs under `publication/` name the commit at which a
+run was made. The commit messages of the release branch were edited before
+publication, which changed the identifiers; the files were updated to the
+identifiers of the published history. The source tree of each named commit is
+the one that was measured.

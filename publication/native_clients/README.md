@@ -6,7 +6,7 @@ R and, for the clinical part, exports that cannot be distributed.
 
 ## What was run
 
-Host: Apple M4, macOS 27.2.1. pulse-ep 0.7.0 at commit `c7f2aae`, Python 3.14.6,
+Host: Apple M4, macOS 27.2.1. pulse-ep 0.7.0 at commit `d2af2ab`, Python 3.14.6,
 SQLAlchemy 2.0.57. PostgreSQL 16.13 in a Docker container on the same host. The
 service was `pulse-ep-server` (one process) on the loopback interface, initialised
 with `pulse-ep-init`. MATLAB 26.1.0.3346908 (R2026a) Update 5. R 4.6.1 with httr2

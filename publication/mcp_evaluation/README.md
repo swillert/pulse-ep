@@ -33,7 +33,7 @@ python publication/mcp_evaluation/run_claude_sessions.py --claude /path/to/claud
 ```
 
 The archived run (`results/claude_sessions/`) used Claude Code 2.1.311 and pulse-ep
-0.7.0 at commit `c7f2aae`: 8 tasks, 3 repeats, 48 invocations, none without an
+0.7.0 at commit `d2af2ab`: 8 tasks, 3 repeats, 48 invocations, none without an
 answer.
 
 | Model reported by the client | Answers matching direct REST, with a tool call | Tool calls |

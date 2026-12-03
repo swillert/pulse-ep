@@ -1,7 +1,7 @@
 {
   "versions": {
     "old": "0.6.0 (tag v0.6.0)",
-    "new": "0.7.0 (commit 7b0bd60)"
+    "new": "0.7.0 (commit 9846127)"
   },
   "point_source_id_equal": true,
   "vertices": {

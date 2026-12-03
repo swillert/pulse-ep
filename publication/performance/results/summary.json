@@ -3,7 +3,7 @@
     "run_id": "1e8b0b8f",
     "mode": "full",
     "duration_s": 1754.6,
-    "git_commit": "c7f2aaec742eb390d8b3dcc260009dc10a7a9ade",
+    "git_commit": "d2af2abe83fd4c79f0befc117b11fab54096489d",
     "postgresql": "16.14",
     "units": "ms, s, bytes and MiB (2^20 bytes) as named in each key",
     "statistics": "median with min-max for fresh-process replicates (n given); median with 5th-95th percentile (linear interpolation) for warm request series"

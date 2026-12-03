@@ -3,7 +3,7 @@
 The first submission of the SoftwareX article showed one clinical CARTO 3 map in
 five interfaces, a surface-region query, point-linked electrograms and a set of
 OpenEP checks, all made with releases up to 0.6.0. They were run again on
-21 November 2026 with release 0.7.0 at commit `7b0bd60` (Apple M4, macOS 27.2.1,
+21 November 2026 with release 0.7.0 at commit `9846127` (Apple M4, macOS 27.2.1,
 Python 3.14.6, PostgreSQL 16.13 in a container, MATLAB R2026a Update 5, R 4.6.1,
 ParaView 6.1.1, `openep-core` at commit `c808521`). The clinical export is not
 distributed; the result files hold counts and aggregate values and no study,
@@ -42,6 +42,6 @@ administrators create colormaps over REST, so the presets are seeded with
 instead of 125 units.
 
 The suite on this host: 910 tests, 908 passed, 1 skipped and 1 failed at commit
-`7b0bd60` (`tests/test_benchmark_native.py`: the quick benchmark run reads host
+`9846127` (`tests/test_benchmark_native.py`: the quick benchmark run reads host
 load from `/proc/stat`, which macOS does not have). From the next commit that
 test is skipped off Linux.

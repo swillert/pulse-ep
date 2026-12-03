@@ -60,7 +60,7 @@
   },
   "source": {
     "checkout": "<work>/pulse-ep",
-    "git_commit": "c7f2aaec742eb390d8b3dcc260009dc10a7a9ade",
+    "git_commit": "d2af2abe83fd4c79f0befc117b11fab54096489d",
     "git_branch": "rc070",
     "git_status_src": "",
     "benchmark_sha256": "fb3f52e5b67fbd5bede4aa3c289f4109aa3ee87be860c91ce61e483ccfef0c85",
