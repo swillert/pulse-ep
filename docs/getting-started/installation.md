@@ -26,6 +26,9 @@ Without `--branch`, the clone is the development state of `main`.
 
 These activation commands are for a POSIX shell. On Windows, activate the
 virtual environment with `.venv\Scripts\Activate.ps1` in PowerShell.
+On Windows the service runs with the development server (`pulse-ep-server`)
+only, because gunicorn does not run there, and the settings file does not get
+an owner-only file mode; see *Known limits* in the changelog.
 An editable installation picks up changes in the checkout immediately.
 For a fixed installation, omit `-e` and install from the chosen release checkout.
 

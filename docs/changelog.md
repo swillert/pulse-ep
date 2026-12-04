@@ -216,6 +216,14 @@ of this release are collected at the end of the entry.
 
 ### Fixed
 
+- **Windows: member names of a directory export.** A directory listed its
+  files with backslashes, while archives and the importers use forward
+  slashes. An EnSite X export imported from a directory on Windows then
+  missed its point and waveform files. Directory sources now name members
+  with forward slashes on every platform.
+- **Windows: store keys of EnSite X signal windows.** The key of a signal
+  window, and with it the uri kept in the database, held a backslash between
+  folder and file name. Keys now use forward slashes on every platform.
 - A failure in the signal stage of an import no longer leaves Parquet files
   without a database row. `ingest_waveforms` removes the windows it created
   when the reader or the store raises; the command-line importers and the
@@ -314,6 +322,12 @@ of this release are collected at the end of the entry.
 
 ### Known limits
 
+- **Windows.** The test suite and the end-to-end example run on a Windows
+  runner of GitHub (`.github/workflows/tests.yml`). gunicorn does not run on
+  Windows, so only the development server (`pulse-ep-server`) is available
+  there, and the settings file written by `pulse-ep-init` does not get the
+  owner-only file mode it gets on POSIX systems. The MATLAB, R and ParaView
+  clients were not run on Windows for this release.
 - **Pace-match scores in the legacy array.** The first column of `act_bip`
   (Python attribute, database column, raw REST export, the file written by
   the MCP tool `fetch_map`) is the exported CARTO `LAT` column. On a pace map

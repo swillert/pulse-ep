@@ -22,11 +22,6 @@ jobs:
   test:
     name: ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
-    # Windows is not supported by release 0.7.0: on the first run 11 of 910
-    # tests failed there (path separators in archive member names, file
-    # permissions of the settings file, gunicorn). The job stays in the matrix
-    # to record that state and does not decide the result of the workflow.
-    continue-on-error: ${{ matrix.os == 'windows-latest' }}
     strategy:
       fail-fast: false
       matrix:
