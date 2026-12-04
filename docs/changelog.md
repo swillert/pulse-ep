@@ -6,7 +6,7 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-## [0.7.0] — unreleased
+## [0.7.0] — 2026-12-04
 
 The release that accompanies the revised SoftwareX manuscript. No table or
 column changes: `pulse-ep-migrate` on a 0.6.0 database applies nothing, and
