@@ -27,9 +27,9 @@ authors:
     affiliation: "Department of Internal Medicine III, Cardiology and Internal Intensive Care Medicine, University Hospital Schleswig-Holstein, Campus Kiel, Kiel University, Germany"
 version: 0.7.0
 date-released: "2026-12-04"
-# The top-level doi of this version is added when Zenodo has archived the
-# release (docs/release-process.md). The DOI of an earlier release is not
-# carried forward.
+# Version DOI of release 0.7.0, added after Zenodo archived the release; the
+# archive of 0.7.0 itself therefore does not carry it.
+doi: "10.5281/zenodo.24846287"
 license: MIT
 repository-code: "https://github.com/swillert/pulse-ep"
 identifiers:
