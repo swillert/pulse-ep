@@ -172,6 +172,21 @@ mirror_to_github:
     - git remote add github "https://${GITHUB_USER}:${GITHUB_TOKEN}@github.com/${GITHUB_USER}/pulse-ep.git"
     - git fetch origin --tags
     - |
+      # GitHub refuses a push that changes .github/workflows unless the token
+      # carries the `workflow` scope. A classic token reports its scopes in a
+      # response header; a token that reports none is not checked here. The
+      # token itself is never printed.
+      scopes=$(wget -q -S -O /dev/null --header "Authorization: token ${GITHUB_TOKEN}" https://api.github.com/user 2>&1 | grep -i 'x-oauth-scopes:' | cut -d: -f2- | tr -d ' \r' || true)
+      if [ -n "$scopes" ]; then
+        echo "GitHub token scopes: $scopes"
+        case ",$scopes," in
+          *,workflow,*) ;;
+          *) echo "The GitHub token lacks the 'workflow' scope: a push that changes .github/workflows will be refused. Renew GITHUB_TOKEN with the scopes repo and workflow."; exit 1 ;;
+        esac
+      else
+        echo "GitHub token reports no scopes header; the workflow scope is not checked."
+      fi
+    - |
       if [ -n "$CI_COMMIT_BRANCH" ]; then
         # Push what origin/main points at *now*, not this pipeline's HEAD, and
         # never with --force. Jobs are not ordered: with one runner an older

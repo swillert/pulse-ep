@@ -6,6 +6,7 @@
 # server, so that the PostgreSQL-backed tests and the documented end-to-end
 # example (docs/guides/synthetic-study-collection.md) run on machines that do
 # not belong to the authors. Only the public synthetic fixtures are used.
+# All three jobs decide the result of the workflow.
 name: tests
 
 on:
