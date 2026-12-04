@@ -181,7 +181,7 @@ mirror_to_github:
         echo "GitHub token scopes: $scopes"
         case ",$scopes," in
           *,workflow,*) ;;
-          *) echo "The GitHub token lacks the 'workflow' scope: a push that changes .github/workflows will be refused. Renew GITHUB_TOKEN with the scopes repo and workflow."; exit 1 ;;
+          *) echo "WARNING: the GitHub token lacks the 'workflow' scope. A push that changes .github/workflows will be refused; other pushes go through. Renew GITHUB_TOKEN with the scopes repo and workflow." ;;
         esac
       else
         echo "GitHub token reports no scopes header; the workflow scope is not checked."
