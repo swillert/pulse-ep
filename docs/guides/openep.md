@@ -92,6 +92,13 @@ Native MATLAB checks used R2026a and unmodified `openep-core` revision
 `c80852140349cec77ff7964bcf7945aaf0b737d7` (`develop`). They establish the
 following coverage, not compatibility with every OpenEP function or release.
 
+For release 0.7.0, the area functions (`getArea`, `getLowVoltageArea`), mean
+voltage and rendering, signal access, activation detection, electrogram
+duration and ablation coverage on synthetic controls were run again
+(`publication/native_clients/`, `publication/native_clients/repeat_070/`).
+The other rows record checks made with earlier releases; they were not
+repeated for release 0.7.0.
+
 | Workflow | Coverage |
 | --- | --- |
 | Mesh geometry, surface area, anatomy display | Verified with CARTO and EnSite X imports, including geometry-only maps |
