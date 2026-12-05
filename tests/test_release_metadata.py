@@ -21,6 +21,7 @@ VERSION = pulse_ep.__version__
 
 #: Version DOIs of earlier releases (docs/release-process.md, changelog).
 EARLIER_VERSION_DOIS = {
+    "10.5281/zenodo.24846287",  # 0.7.0
     "10.5281/zenodo.22675729",  # 0.6.0
     "10.5281/zenodo.22435908",  # 0.2.0
     "10.5281/zenodo.20263543",  # 0.1.0-softwarex

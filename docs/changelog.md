@@ -6,6 +6,46 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.7.1] — unreleased
+
+Corrections found by installing release 0.7.0 from its archive on a Windows 11
+workstation under an ordinary account, and two small ones from the review of
+the revised manuscript. No table or column changes; nothing changes in what an
+import stores or in what an area, a comparison or an export returns. The
+results in `publication/` were produced again with this release.
+
+### Fixed
+
+- A message that contains a character the output encoding lacks no longer ends
+  a command. Redirected output on Windows is encoded with the ANSI code page
+  (cp1252 on a Western European system), which has no arrow, check mark or
+  Greek letter; `publication/make_figures.py` stopped with
+  `UnicodeEncodeError` there, and the report export of the server and several
+  command-line tools print such characters. They are now written as escape
+  sequences when the encoding cannot represent them. UTF-8 output and the
+  Windows console are unchanged.
+- `pulse-ep-create-user --password-stdin` removes a CR LF line ending, not only
+  LF. A password piped from PowerShell into `docker compose exec` was stored
+  with a trailing carriage return, so that the password as typed was refused.
+- The summary of `tools/benchmark_native.py` takes the storage growth of the
+  import command as the median over runs, as it does for the other growth
+  figures; it took the median over the distinct values.
+
+### Changed
+
+- The test of the ZIP reader that needs a symbolic link is skipped where the
+  account may not create one (Windows without developer mode or administrator
+  rights).
+- `PyYAML` is part of the `dev` extra; the release-metadata tests no longer
+  depend on a package that the documented installation did not include.
+- Installation guide: what to do where PowerShell refuses `Activate.ps1`.
+
+### Known limits
+
+Those of 0.7.0, with one addition to the Windows item: the suite, the
+documented example, the MATLAB toolbox tests, the R client and the Docker image
+were run on one Windows 11 workstation; ParaView was not.
+
 ## [0.7.0] — 2026-12-04
 
 The release that accompanies the revised SoftwareX manuscript. No table or
