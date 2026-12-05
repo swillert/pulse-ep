@@ -200,8 +200,47 @@ def pid_memory(pid: int) -> dict | None:
         return None
 
 
+def _windows_children(pid: int) -> list[int]:
+    """Direct children of a process on Windows, from a process snapshot."""
+    import ctypes
+    from ctypes import wintypes
+
+    class Entry(ctypes.Structure):
+        _fields_ = [
+            ("dwSize", wintypes.DWORD), ("cntUsage", wintypes.DWORD),
+            ("th32ProcessID", wintypes.DWORD), ("th32DefaultHeapID", ctypes.c_size_t),
+            ("th32ModuleID", wintypes.DWORD), ("cntThreads", wintypes.DWORD),
+            ("th32ParentProcessID", wintypes.DWORD), ("pcPriClassBase", ctypes.c_long),
+            ("dwFlags", wintypes.DWORD), ("szExeFile", ctypes.c_char * 260),
+        ]  # fmt: skip
+
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel32.CreateToolhelp32Snapshot.restype = wintypes.HANDLE
+    kernel32.CreateToolhelp32Snapshot.argtypes = [wintypes.DWORD, wintypes.DWORD]
+    kernel32.Process32First.argtypes = [wintypes.HANDLE, ctypes.POINTER(Entry)]
+    kernel32.Process32Next.argtypes = [wintypes.HANDLE, ctypes.POINTER(Entry)]
+    kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+    snapshot = kernel32.CreateToolhelp32Snapshot(0x2, 0)  # TH32CS_SNAPPROCESS
+    entry = Entry()
+    entry.dwSize = ctypes.sizeof(Entry)
+    found = []
+    more = kernel32.Process32First(snapshot, ctypes.byref(entry))
+    while more:
+        if entry.th32ParentProcessID == pid:
+            found.append(int(entry.th32ProcessID))
+        more = kernel32.Process32Next(snapshot, ctypes.byref(entry))
+    kernel32.CloseHandle(snapshot)
+    return found
+
+
 def child_pids(pid: int) -> list[int]:
-    """Direct children of a process: /proc on Linux, ``pgrep -P`` on macOS, none on Windows."""
+    """Direct children of a process: /proc on Linux, ``pgrep -P`` on macOS, a snapshot on Windows.
+
+    On Windows the interpreter of a virtual environment is a launcher that starts
+    the real interpreter as its child, so the server itself appears here.
+    """
+    if sys.platform == "win32":
+        return _windows_children(pid)
     if sys.platform == "darwin":
         listed = subprocess.run(["pgrep", "-P", str(pid)], capture_output=True, text=True).stdout
         return [int(value) for value in listed.split()]
@@ -263,8 +302,9 @@ def measured_child(command, log) -> tuple[int, float, dict]:
     """Run a child to its end: (exit code, wall seconds, its own resource use).
 
     POSIX: ``wait4`` gives the child's ``ru_maxrss`` and CPU times. Windows: the
-    peak working set and the process times are read from the process handle
-    after the child has ended.
+    peak working set and the process times are read from the process handles
+    after the child has ended (the larger peak and the summed times of a
+    virtual environment's launcher and the interpreter it starts).
     """
     start = time.perf_counter()
     child = subprocess.Popen(command, stdout=log, stderr=log)
@@ -284,24 +324,42 @@ def measured_child(command, log) -> tuple[int, float, dict]:
             (f"field{i}", ctypes.c_size_t) for i in range(8)
         ]
 
-    code = child.wait()
-    wall = time.perf_counter() - start
     kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
-    handle = wintypes.HANDLE(int(child._handle))
-    counters = Counters()
-    counters.cb = ctypes.sizeof(Counters)
+    kernel32.OpenProcess.restype = wintypes.HANDLE
+    kernel32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+    kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
     kernel32.K32GetProcessMemoryInfo.argtypes = [
         wintypes.HANDLE, ctypes.POINTER(Counters), wintypes.DWORD,
     ]  # fmt: skip
-    kernel32.K32GetProcessMemoryInfo(handle, ctypes.byref(counters), counters.cb)
-    times = [wintypes.FILETIME() for _ in range(4)]  # creation, exit, kernel, user
     kernel32.GetProcessTimes.argtypes = [wintypes.HANDLE] + [ctypes.POINTER(wintypes.FILETIME)] * 4
-    kernel32.GetProcessTimes(handle, *[ctypes.byref(t) for t in times])
-    seconds = [((t.dwHighDateTime << 32) | t.dwLowDateTime) / 1e7 for t in times]
-    return code, wall, {
-        "user_cpu_s": seconds[3], "system_cpu_s": seconds[2],
-        "peak_rss_mib": counters.field0 / 2**20,  # PeakWorkingSetSize
-    }  # fmt: skip
+    # The interpreter of a virtual environment is a launcher: the program runs in
+    # a child of it. That child is opened while it runs, so that its own peak and
+    # processor time can be read after it has ended.
+    opened: list = []
+    in_venv = sys.prefix != sys.base_prefix and command[0] == sys.executable
+    while in_venv and not opened and child.poll() is None and time.perf_counter() - start < 5:
+        for pid in _windows_children(child.pid):
+            # SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_VM_READ
+            handle = kernel32.OpenProcess(0x00100000 | 0x1010, False, pid)
+            if handle:
+                opened.append(handle)
+        if not opened:
+            time.sleep(0.002)
+    code = child.wait()
+    wall = time.perf_counter() - start
+    peak, user, system = 0.0, 0.0, 0.0
+    for handle in [wintypes.HANDLE(int(child._handle)), *opened]:
+        counters = Counters()
+        counters.cb = ctypes.sizeof(Counters)
+        kernel32.K32GetProcessMemoryInfo(handle, ctypes.byref(counters), counters.cb)
+        peak = max(peak, counters.field0 / 2**20)  # PeakWorkingSetSize
+        times = [wintypes.FILETIME() for _ in range(4)]  # creation, exit, kernel, user
+        kernel32.GetProcessTimes(handle, *[ctypes.byref(t) for t in times])
+        seconds = [((t.dwHighDateTime << 32) | t.dwLowDateTime) / 1e7 for t in times]
+        user, system = user + seconds[3], system + seconds[2]
+    for handle in opened:
+        kernel32.CloseHandle(handle)
+    return code, wall, {"user_cpu_s": user, "system_cpu_s": system, "peak_rss_mib": peak}
 
 
 def _rounded(value: float | None) -> float | None:

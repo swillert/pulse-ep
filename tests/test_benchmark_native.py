@@ -95,6 +95,21 @@ def test_a_fresh_process_does_not_report_its_parent_s_peak(tmp_path):
         assert probe["ru_maxrss_mib"] >= probe["hwm_mib"]
 
 
+def test_a_child_s_own_peak_is_measured(tmp_path, bench):
+    """The peak of a child that touches 200 MiB is reported, also behind a venv launcher."""
+    script = tmp_path / "touch.py"
+    script.write_text(
+        "block = bytearray(200 * 1024 * 1024)\n"
+        "for i in range(0, len(block), 4096):\n"
+        "    block[i] = 1\n"
+    )
+    with open(tmp_path / "log", "ab") as log:
+        code, wall, usage = bench.measured_child([sys.executable, str(script)], log)
+    assert code == 0 and wall > 0
+    assert 200 < usage["peak_rss_mib"] < 400, usage
+    assert usage["user_cpu_s"] + usage["system_cpu_s"] > 0
+
+
 @pytest.mark.skipif(
     not os.getenv("PULSE_EP_TEST_DATABASE_URL"), reason="PULSE_EP_TEST_DATABASE_URL is not set"
 )
