@@ -17,7 +17,7 @@ python publication/linked_analysis/link_visit_table.py \
        --database-url postgresql://user@localhost/pulse_linked --out result.json
 ```
 
-`result.json` is the output with pulse-ep 0.7.1 on PostgreSQL 16:
+`result.json` is the output with pulse-ep 0.7.2 on PostgreSQL 16:
 
 | Visit | Vendor | BMI (kg/m²) | Faces in interval | Area (cm²) |
 | --- | --- | ---: | ---: | ---: |

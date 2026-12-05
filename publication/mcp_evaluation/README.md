@@ -33,21 +33,21 @@ python publication/mcp_evaluation/run_claude_sessions.py --claude /path/to/claud
 ```
 
 The archived run (`results/claude_sessions/`) used Claude Code 2.1.332 and pulse-ep
-0.7.1 at commit `4625396`: 8 tasks, 3 repeats, 48 invocations, none without an
-answer. An earlier run with pulse-ep 0.7.0 and Claude Code 2.1.311 gave the same
-verdicts with 57 and 53 tool calls.
+0.7.2 at commit `460692e`: 8 tasks, 3 repeats, 48 invocations, none without an
+answer. Earlier runs gave the same verdicts: pulse-ep 0.7.1 with Claude Code 2.1.332
+with 54 and 34 tool calls, pulse-ep 0.7.0 with Claude Code 2.1.311 with 57 and 53.
 
 | Model reported by the client | Answers matching direct REST, with a tool call | Tool calls |
 | --- | --- | --- |
-| `claude-opus-5-5` | 24 of 24 | 54 |
-| `claude-sonnet-5-5` | 24 of 24 | 34 |
+| `claude-opus-5-5` | 24 of 24 | 44 |
+| `claude-sonnet-5-5` | 24 of 24 | 33 |
 
 `sessions.jsonl` holds every tool call with its arguments and reply and the final
 answer; `scores.json` the per-invocation verdicts; `summary.json` the counts per task,
 including how many calls went to tools outside the set that can supply the answer.
-In 5 of the 88 calls a model asked for a tool that was not offered (`Bash`); the client
-refused these. 18 further calls returned an error from pulse-ep, all in three of the
-four tasks about an absent field or map.
+In 3 of the 77 calls a model asked for a tool that was not offered (`Bash`); the client
+refused these. 19 further calls returned an error from pulse-ep, all in the four tasks
+about an absent field or map.
 
 The sessions do not measure a hosted assistant's behaviour in general. They cover two
 models, eight written tasks on two synthetic maps and three repeats; the client and
