@@ -34,6 +34,13 @@ in what an area, a comparison or an export returns.
   waitress where gunicorn does not run (`--server`). On Linux the measurement
   is unchanged.
 
+### Fixed
+
+- `tools/benchmark_native.py` passes the generated password of its read-only
+  account to `pulse-ep-create-user` as one argument. A generated password that
+  began with a hyphen was read as an option, and the run stopped before any
+  measurement. No measurement was affected.
+
 ### Changed
 
 - Tests: the two benchmark tests and the scaling test run on every platform;
