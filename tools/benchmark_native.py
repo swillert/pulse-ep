@@ -1637,7 +1637,7 @@ def orchestrate(args) -> int:
         versions = run.worker("initdb", dburl=run.url(template))
         user = subprocess.run(
             [sys.executable, "-m", "pulse_ep.cli.create_user", "--username", "benchmark-reader",
-             "--password", run.password, "--role", "readonly"],
+             f"--password={run.password}", "--role", "readonly"],
             capture_output=True, text=True,
             env={**run.env, "PULSE_EP_DATABASE_URL": run.url(template)},
         )  # fmt: skip

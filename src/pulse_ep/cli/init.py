@@ -128,18 +128,27 @@ def is_private(path: Path) -> bool:
 def make_private(path: Path) -> str:
     """Restrict a file to its owner and say how: mode 600, or a single access-control entry.
 
-    Windows has no file modes. There inheritance from the folder is removed and
-    the current account is the only one granted access (``icacls``).
+    Windows has no file modes. There inheritance from the folder is removed,
+    the current account is granted access and every other entry is removed
+    (``icacls``).
     """
     if os.name != "nt":
         path.chmod(0o600)
         return "mode 600"
-    subprocess.run(
-        ["icacls", str(path), "/inheritance:r", "/grant:r", f"{_windows_account()}:F"],
-        capture_output=True,
-        text=True,
-        check=True,
-    )
+    account = _windows_account()
+
+    def icacls(*arguments: str) -> None:
+        subprocess.run(
+            ["icacls", str(path), *arguments], capture_output=True, text=True, check=True
+        )
+
+    icacls("/inheritance:r", "/grant:r", f"{account}:F")
+    # Entries set on the file itself (a folder made by ``tempfile`` hands some
+    # down as explicit ones) are not inherited ones and have to be removed by name.
+    for entry in acl_entries(path):
+        principal = entry.split(":(", 1)[0]
+        if principal.lower() != account.lower():
+            icacls("/remove", principal)
     return "access for the current account only"
 
 
