@@ -1,7 +1,7 @@
 {
   "inputs": "Two synthetic vendor encodings of one generated bipolar field; invented visit data.",
-  "pulse_ep_version": "0.7.0",
-  "database": "PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+  "pulse_ep_version": "0.7.1",
+  "database": "PostgreSQL 16.14",
   "analysis": {
     "field": "voltage_bipolar",
     "unit": "mV",

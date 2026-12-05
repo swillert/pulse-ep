@@ -27,26 +27,20 @@ No vendor export and no patient data are involved.
 
 | | |
 | --- | --- |
-| Run | `1e8b0b8f`, started 2026-11-15T23:47:38Z, full mode, `--warm-slow 30` |
-| Duration | 1,755 s (29.2 min): setup 15 s, import 266 s, import command 104 s, REST 1,037 s, concurrency 61 s, collection 149 s, signals 122 s. No time was spent waiting for other work on the host |
-| Software | pulse-ep 0.7.0 at git commit `d2af2ab`, working tree clean; SHA-256 over its 77 Python files `c5c2364f...dbd126`; `tools/benchmark_native.py` SHA-256 `fb3f52e5...ccfef0c85` |
+| Run | `e7c0cbd0`, started 2026-12-05T12:36:39Z, full mode, `--warm-slow 30` |
+| Duration | 1,741 s (29.0 min): setup 16 s, import 267 s, import command 105 s, REST 1,027 s, concurrency 58 s, collection 146 s, signals 122 s. No time was spent waiting for other work on the host |
+| Software | pulse-ep 0.7.1 at git commit `4625396`, working tree clean; SHA-256 over its 78 Python files `2d4152ad...643eb2`; `tools/benchmark_native.py` SHA-256 `abfdb1aa...23dba3f5d` |
 | Host | AMD EPYC 7343 16-Core Processor, 16 logical CPUs, 15.1 GiB RAM, Ubuntu 26.04.1 LTS (hypervisor flag set); client, server and database on this one machine |
 | PostgreSQL | 16.14 (official Alpine image in a container, port published on the loopback interface), image defaults: `shared_buffers` 128MB, `fsync` on, `synchronous_commit` on, `full_page_writes` on, `work_mem` 4MB, `autovacuum` on, `jit` on, block size 8,192, `default_toast_compression` pglz |
 | Libraries | Python 3.14.4, SQLAlchemy 2.0.57, psycopg2-binary 2.9.13, NumPy 2.5.5, SciPy 1.18.1, pyarrow 25.0.1, Flask 3.1.3, gunicorn 23.0.0 |
 
 All of this is in `results/environment.json`.
 
-After the run one line of the summary step of the tool was corrected: the median
-growth of the collection series is taken over the three databases, where it had been
-taken over their distinct values. `summary.json` and the tables derived from it were
-rebuilt from the CSV files (`tools/benchmark_native.py --summarise results`). The
-measurements are those of the run; the checksum above is that of the tool as it ran.
-
 **The host was otherwise idle.** Every measurement carries
 `host_busy_before_fraction`, the share of all CPUs busy in the half second before it
 started. It stayed below 0.05 in every import run, import-command run, request series
 and signal import of this run; the one-minute load average at the end of each phase was
-between 0.46 and 1.36.
+between 0.31 and 1.50.
 
 **One run.** The figures are from a single run on one host, a virtual machine. Times
 are reported with the spread of their repeats and should not be read to more than two

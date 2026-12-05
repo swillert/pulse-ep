@@ -71,7 +71,7 @@ ensite,16130,1,ep_map_points,0,0,0,0,0
 ensite,16130,1,epmap_attributes,32768,8192,24576,0,1
 ensite,16130,1,epmaps,614400,8192,24576,581632,1
 ensite,16130,1,import_jobs,0,0,0,0,0
-ensite,16130,1,measurement_points,745472,606208,106496,32768,1024
+ensite,16130,1,measurement_points,737280,606208,106496,24576,1024
 ensite,16130,1,placed_points,0,0,0,0,0
 ensite,16130,1,reports,0,0,0,0,0
 ensite,16130,1,studies,32768,8192,24576,0,1
