@@ -34,7 +34,7 @@ directory on the module path.
 The synthetic maps have 962, 3,970, 16,130 and 65,026 vertices per vendor; acquisition
 points grow with the vertices. Every column of every output file is defined in
 [`publication/performance/README.md`](https://github.com/swillert/pulse-ep/blob/main/publication/performance/README.md),
-which also describes the run archived with release 0.7.1 (host, PostgreSQL settings,
+which also describes the run archived with release 0.7.2 (host, PostgreSQL settings,
 library versions) and its limits: one run on one host, client, server and database on
 the same machine.
 

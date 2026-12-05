@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Notebook and web viewer panels of Figure 2 with release 0.7.1.
+# Notebook and web viewer panels of Figure 2 with release 0.7.2.
 W=${PULSE_EP_REPEAT_WORK:?scratch directory holding the checkout as pulse-ep/ and its venv/}
 S=${PULSE_EP_FIRST_SUBMISSION_SCRIPTS:?revision/scripts of the supplementary archive of the first submission}
 cd $W/screens

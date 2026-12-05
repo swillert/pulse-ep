@@ -157,7 +157,7 @@
   }
  },
  "reader_in_memory": {
-  "pulse_ep_version": "0.7.1",
+  "pulse_ep_version": "0.7.2",
   "reader_sha256": {
    "ensite.py": "dc59212f09b175e01b551daaea2df7c6fe921455a53df316501dd5b0d1f1eda9",
    "ensite_signal.py": "86160e866f6adc65bba9f9c224fde1444760a65b5a211e2f7712fd0a3d34ae9c",
@@ -169,8 +169,8 @@
    "surface_area.py": "d112cbc62f5046cb3a930ce41961df370a4d46b11767d739147dd515ffdf0efe"
   },
   "software_version_in_provenance": "6.0.0.683129",
-  "prepare_s": 0.266,
-  "commit_s": 0.618,
+  "prepare_s": 0.263,
+  "commit_s": 0.603,
   "plan": {
    "maps": [
     {
@@ -212,9 +212,9 @@
     "init_returncode": 0,
     "import": {
      "returncode": 0,
-     "wall_s": 3.701,
-     "peak_rss_mib": 502.9,
-     "cpu_user_s": 3.019,
+     "wall_s": 3.614,
+     "peak_rss_mib": 503.1,
+     "cpu_user_s": 2.935,
      "cpu_sys_s": 0.218,
      "summary": [
       "imported <study withheld>: 2 maps, 6023 points"
@@ -226,10 +226,10 @@
     "init_returncode": 0,
     "import": {
      "returncode": 0,
-     "wall_s": 3.701,
+     "wall_s": 3.577,
      "peak_rss_mib": 502.9,
-     "cpu_user_s": 3.01,
-     "cpu_sys_s": 0.224,
+     "cpu_user_s": 2.909,
+     "cpu_sys_s": 0.211,
      "summary": [
       "imported <study withheld>: 2 maps, 6023 points"
      ]
@@ -240,10 +240,10 @@
     "init_returncode": 0,
     "import": {
      "returncode": 0,
-     "wall_s": 3.69,
-     "peak_rss_mib": 502.8,
-     "cpu_user_s": 3.009,
-     "cpu_sys_s": 0.214,
+     "wall_s": 3.597,
+     "peak_rss_mib": 502.0,
+     "cpu_user_s": 2.926,
+     "cpu_sys_s": 0.205,
      "summary": [
       "imported <study withheld>: 2 maps, 6023 points"
      ]
@@ -254,24 +254,24 @@
     "init_returncode": 0,
     "import": {
      "returncode": 0,
-     "wall_s": 3.757,
+     "wall_s": 3.608,
+     "peak_rss_mib": 502.0,
+     "cpu_user_s": 2.935,
+     "cpu_sys_s": 0.205,
+     "summary": [
+      "imported <study withheld>: 2 maps, 6023 points"
+     ]
+    },
+    "relation_growth_mib": 11.648
+   },
+   {
+    "init_returncode": 0,
+    "import": {
+     "returncode": 0,
+     "wall_s": 3.595,
      "peak_rss_mib": 502.9,
-     "cpu_user_s": 3.037,
-     "cpu_sys_s": 0.232,
-     "summary": [
-      "imported <study withheld>: 2 maps, 6023 points"
-     ]
-    },
-    "relation_growth_mib": 11.648
-   },
-   {
-    "init_returncode": 0,
-    "import": {
-     "returncode": 0,
-     "wall_s": 3.68,
-     "peak_rss_mib": 503.2,
-     "cpu_user_s": 3.001,
-     "cpu_sys_s": 0.216,
+     "cpu_user_s": 2.93,
+     "cpu_sys_s": 0.207,
      "summary": [
       "imported <study withheld>: 2 maps, 6023 points"
      ]
@@ -287,10 +287,10 @@
   "postgresql": "16.13",
   "dry_run": {
    "returncode": 0,
-   "wall_s": 1.891,
-   "peak_rss_mib": 352.6,
-   "cpu_user_s": 1.684,
-   "cpu_sys_s": 0.197,
+   "wall_s": 1.81,
+   "peak_rss_mib": 352.7,
+   "cpu_user_s": 1.623,
+   "cpu_sys_s": 0.181,
    "output": [
     "study <withheld>  (vendor=ensite)",
     "  map <name withheld>  verts=13518  fields=['voltage_bipolar']  point-files=11  issues=['1 of 6024 point rows have no recorded position (roving and surface coordinates all zero); not imported as points', 'Wave_bi_across.csv: 28 of 6024 rows hold fewer samples than the 2001 declared (28 with 1986); such a row is imported with the samples it has', 'Wave_bi_along.csv: 32 of 6024 rows hold fewer samples than the 2001 declared (32 with 1986); such a row is imported with the samples it has', 'Wave_rov.csv: 33 of 6024 rows hold fewer samples than the 2001 declared (33 with 1986); such a row is imported with the samples it has', 'Wave_uni_across.csv: 36 of 6024 rows hold fewer samples than the 2001 declared (36 with 1986); such a row is imported with the samples it has', 'Wave_uni_along.csv: 36 of 6024 rows hold fewer samples than the 2001 declared (36 with 1986); such a row is imported with the samples it has', 'Wave_uni_corner.csv: 36 of 6024 rows hold fewer samples than the 2001 declared (36 with 1986); such a row is imported with the samples it has']",
@@ -302,21 +302,21 @@
   "import_summary": {
    "wall_s": {
     "n": 5,
-    "median": 3.701,
-    "min": 3.68,
-    "max": 3.757
+    "median": 3.597,
+    "min": 3.577,
+    "max": 3.614
    },
    "peak_rss_mib": {
     "n": 5,
     "median": 502.9,
-    "min": 502.8,
-    "max": 503.2
+    "min": 502.0,
+    "max": 503.1
    },
    "cpu_user_plus_sys_s": {
     "n": 5,
-    "median": 3.234,
-    "min": 3.217,
-    "max": 3.269
+    "median": 3.137,
+    "min": 3.12,
+    "max": 3.153
    },
    "relation_growth_mib": {
     "n": 5,
@@ -348,9 +348,9 @@
   "area_request_latency_ms": {
    "settings": 6,
    "calls_per_setting": 5,
-   "median_of_setting_medians": 291.5,
-   "min_setting_median": 278.9,
-   "max_setting_median": 301.4,
+   "median_of_setting_medians": 280.4,
+   "min_setting_median": 271.1,
+   "max_setting_median": 291.9,
    "definition": "client-side wall time of one authenticated POST over loopback HTTP after one warm-up per setting; includes database read, mask, calculation and JSON"
   }
  },
@@ -829,7 +829,7 @@
     "is_primary_field_of_its_map": true,
     "points_listed": 6023,
     "points_in_raw_mesh": 6023,
-    "raw_mesh_load_s": 0.96,
+    "raw_mesh_load_s": 0.927,
     "vertices_max_abs_diff_mm": 0.0,
     "triangles_identical": true,
     "values_max_abs_diff": 0.0,
@@ -837,39 +837,39 @@
     "latency_ms": {
      "triangle_mean|None": {
       "n": 5,
-      "median": 278.9,
-      "min": 270.5,
-      "max": 363.8
+      "median": 271.1,
+      "min": 256.0,
+      "max": 331.6
      },
      "openep|None": {
       "n": 5,
-      "median": 295.2,
-      "min": 279.0,
-      "max": 367.5
+      "median": 281.2,
+      "min": 257.7,
+      "max": 352.0
      },
      "piecewise_linear|None": {
       "n": 5,
-      "median": 284.1,
-      "min": 268.9,
-      "max": 353.1
+      "median": 279.6,
+      "min": 259.3,
+      "max": 349.8
      },
      "triangle_mean|5.0": {
       "n": 5,
-      "median": 299.6,
-      "min": 277.8,
-      "max": 377.6
+      "median": 291.9,
+      "min": 272.7,
+      "max": 363.8
      },
      "openep|5.0": {
       "n": 5,
-      "median": 301.4,
-      "min": 278.3,
-      "max": 378.2
+      "median": 288.2,
+      "min": 272.6,
+      "max": 355.2
      },
      "piecewise_linear|5.0": {
       "n": 5,
-      "median": 287.9,
-      "min": 283.4,
-      "max": 373.0
+      "median": 279.3,
+      "min": 272.7,
+      "max": 359.0
      }
     },
     "area_responses_identical_on_repeat": true
@@ -993,7 +993,7 @@
    "surface_cm2_reader": 243.95695979228415,
    "surface_cm2_abs_diff": 2.842170943040401e-14,
    "openep": {
-    "export_wall_s": 3.685,
+    "export_wall_s": 3.678,
     "file_mib": 9.15,
     "X": [
      13518,
@@ -1065,10 +1065,10 @@
   "completed": true,
   "run": {
    "returncode": 0,
-   "wall_s": 22.9,
-   "peak_rss_mib": 834.3,
-   "cpu_user_s": 15.788,
-   "cpu_sys_s": 5.711
+   "wall_s": 23.096,
+   "peak_rss_mib": 836.3,
+   "cpu_user_s": 15.55,
+   "cpu_sys_s": 6.01
   },
   "command": "pulse-ep-import-ensite --input <export> --clear --waveforms --store-dir <dir>",
   "reported_by_the_import": [

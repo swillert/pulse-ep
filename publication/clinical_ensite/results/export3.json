@@ -80,7 +80,7 @@
   }
  },
  "reader_in_memory": {
-  "pulse_ep_version": "0.7.1",
+  "pulse_ep_version": "0.7.2",
   "reader_sha256": {
    "ensite.py": "dc59212f09b175e01b551daaea2df7c6fe921455a53df316501dd5b0d1f1eda9",
    "ensite_signal.py": "86160e866f6adc65bba9f9c224fde1444760a65b5a211e2f7712fd0a3d34ae9c",
@@ -93,7 +93,7 @@
   },
   "software_version_in_provenance": "6.0.0.683129",
   "prepare_s": 0.026,
-  "commit_s": 0.449,
+  "commit_s": 0.448,
   "plan": {
    "maps": [
     {
@@ -156,37 +156,9 @@
     "init_returncode": 0,
     "import": {
      "returncode": 0,
-     "wall_s": 6.941,
-     "peak_rss_mib": 637.3,
-     "cpu_user_s": 4.468,
-     "cpu_sys_s": 0.247,
-     "summary": [
-      "imported <study withheld>: 4 maps, 0 points"
-     ]
-    },
-    "relation_growth_mib": 19.375
-   },
-   {
-    "init_returncode": 0,
-    "import": {
-     "returncode": 0,
-     "wall_s": 6.95,
-     "peak_rss_mib": 637.4,
-     "cpu_user_s": 4.451,
-     "cpu_sys_s": 0.241,
-     "summary": [
-      "imported <study withheld>: 4 maps, 0 points"
-     ]
-    },
-    "relation_growth_mib": 19.375
-   },
-   {
-    "init_returncode": 0,
-    "import": {
-     "returncode": 0,
-     "wall_s": 6.961,
-     "peak_rss_mib": 639.4,
-     "cpu_user_s": 4.466,
+     "wall_s": 6.828,
+     "peak_rss_mib": 637.7,
+     "cpu_user_s": 4.363,
      "cpu_sys_s": 0.237,
      "summary": [
       "imported <study withheld>: 4 maps, 0 points"
@@ -198,10 +170,10 @@
     "init_returncode": 0,
     "import": {
      "returncode": 0,
-     "wall_s": 6.935,
-     "peak_rss_mib": 638.0,
-     "cpu_user_s": 4.447,
-     "cpu_sys_s": 0.244,
+     "wall_s": 6.831,
+     "peak_rss_mib": 640.5,
+     "cpu_user_s": 4.355,
+     "cpu_sys_s": 0.236,
      "summary": [
       "imported <study withheld>: 4 maps, 0 points"
      ]
@@ -212,10 +184,38 @@
     "init_returncode": 0,
     "import": {
      "returncode": 0,
-     "wall_s": 6.968,
-     "peak_rss_mib": 637.7,
-     "cpu_user_s": 4.468,
-     "cpu_sys_s": 0.241,
+     "wall_s": 7.381,
+     "peak_rss_mib": 637.2,
+     "cpu_user_s": 4.494,
+     "cpu_sys_s": 0.261,
+     "summary": [
+      "imported <study withheld>: 4 maps, 0 points"
+     ]
+    },
+    "relation_growth_mib": 19.375
+   },
+   {
+    "init_returncode": 0,
+    "import": {
+     "returncode": 0,
+     "wall_s": 7.113,
+     "peak_rss_mib": 636.3,
+     "cpu_user_s": 4.54,
+     "cpu_sys_s": 0.281,
+     "summary": [
+      "imported <study withheld>: 4 maps, 0 points"
+     ]
+    },
+    "relation_growth_mib": 19.375
+   },
+   {
+    "init_returncode": 0,
+    "import": {
+     "returncode": 0,
+     "wall_s": 7.151,
+     "peak_rss_mib": 636.5,
+     "cpu_user_s": 4.502,
+     "cpu_sys_s": 0.257,
      "summary": [
       "imported <study withheld>: 4 maps, 0 points"
      ]
@@ -231,10 +231,10 @@
   "postgresql": "16.13",
   "dry_run": {
    "returncode": 0,
-   "wall_s": 1.602,
-   "peak_rss_mib": 377.7,
-   "cpu_user_s": 1.43,
-   "cpu_sys_s": 0.165,
+   "wall_s": 1.575,
+   "peak_rss_mib": 377.8,
+   "cpu_user_s": 1.41,
+   "cpu_sys_s": 0.157,
    "output": [
     "study <withheld>  (vendor=ensite)",
     "  map <name withheld>  verts=70399  fields=['voltage_unipolar', 'voltage_bipolar']  point-files=0",
@@ -249,21 +249,21 @@
   "import_summary": {
    "wall_s": {
     "n": 5,
-    "median": 6.95,
-    "min": 6.935,
-    "max": 6.968
+    "median": 7.113,
+    "min": 6.828,
+    "max": 7.381
    },
    "peak_rss_mib": {
     "n": 5,
-    "median": 637.7,
-    "min": 637.3,
-    "max": 639.4
+    "median": 637.2,
+    "min": 636.3,
+    "max": 640.5
    },
    "cpu_user_plus_sys_s": {
     "n": 5,
-    "median": 4.703,
-    "min": 4.691,
-    "max": 4.715
+    "median": 4.755,
+    "min": 4.591,
+    "max": 4.821
    },
    "relation_growth_mib": {
     "n": 5,
@@ -295,9 +295,9 @@
   "area_request_latency_ms": {
    "settings": 24,
    "calls_per_setting": 5,
-   "median_of_setting_medians": 363.3,
-   "min_setting_median": 358.5,
-   "max_setting_median": 372.9,
+   "median_of_setting_medians": 364.4,
+   "min_setting_median": 355.5,
+   "max_setting_median": 371.9,
    "definition": "client-side wall time of one authenticated POST over loopback HTTP after one warm-up per setting; includes database read, mask, calculation and JSON"
   }
  },
@@ -441,7 +441,7 @@
     "is_primary_field_of_its_map": true,
     "points_listed": 0,
     "points_in_raw_mesh": 0,
-    "raw_mesh_load_s": 1.29,
+    "raw_mesh_load_s": 1.346,
     "vertices_max_abs_diff_mm": 0.0,
     "triangles_identical": true,
     "values_max_abs_diff": 0.0,
@@ -449,39 +449,39 @@
     "latency_ms": {
      "triangle_mean|None": {
       "n": 5,
-      "median": 363.7,
-      "min": 359.6,
-      "max": 371.7
+      "median": 367.3,
+      "min": 362.0,
+      "max": 384.0
      },
      "openep|None": {
       "n": 5,
-      "median": 363.2,
-      "min": 354.0,
-      "max": 410.1
+      "median": 366.8,
+      "min": 357.1,
+      "max": 410.5
      },
      "piecewise_linear|None": {
       "n": 5,
-      "median": 368.0,
-      "min": 358.5,
-      "max": 371.7
+      "median": 371.5,
+      "min": 361.6,
+      "max": 376.9
      },
      "triangle_mean|5.0": {
       "n": 5,
-      "median": 360.1,
-      "min": 353.5,
-      "max": 425.5
+      "median": 362.2,
+      "min": 356.0,
+      "max": 428.4
      },
      "openep|5.0": {
       "n": 5,
-      "median": 363.7,
-      "min": 358.4,
-      "max": 366.4
+      "median": 361.7,
+      "min": 359.2,
+      "max": 417.4
      },
      "piecewise_linear|5.0": {
       "n": 5,
-      "median": 368.9,
-      "min": 357.8,
-      "max": 371.5
+      "median": 368.6,
+      "min": 364.7,
+      "max": 381.5
      }
     },
     "area_responses_identical_on_repeat": true
@@ -578,7 +578,7 @@
    "surface_cm2_reader": 283.9816177988044,
    "surface_cm2_abs_diff": 0.0,
    "openep": {
-    "export_wall_s": 2.027,
+    "export_wall_s": 2.034,
     "file_mib": 10.41,
     "X": [
      70399,
@@ -678,14 +678,14 @@
     "is_primary_field_of_its_map": false,
     "points_listed": 0,
     "points_in_raw_mesh": 0,
-    "raw_mesh_load_s": 1.29,
+    "raw_mesh_load_s": 1.346,
     "vertices_max_abs_diff_mm": 0.0,
     "triangles_identical": true,
     "values_max_abs_diff": 0.0,
     "status_mask_identical": true
    },
    "openep": {
-    "export_wall_s": 2.027,
+    "export_wall_s": 2.034,
     "file_mib": 10.41,
     "X": [
      70399,
@@ -851,7 +851,7 @@
     "is_primary_field_of_its_map": true,
     "points_listed": 0,
     "points_in_raw_mesh": 0,
-    "raw_mesh_load_s": 1.365,
+    "raw_mesh_load_s": 1.32,
     "vertices_max_abs_diff_mm": 0.0,
     "triangles_identical": true,
     "values_max_abs_diff": 0.0,
@@ -859,39 +859,39 @@
     "latency_ms": {
      "triangle_mean|None": {
       "n": 5,
-      "median": 361.5,
-      "min": 355.6,
-      "max": 367.8
+      "median": 362.5,
+      "min": 359.2,
+      "max": 368.6
      },
      "openep|None": {
       "n": 5,
-      "median": 358.5,
-      "min": 357.4,
-      "max": 360.8
+      "median": 365.7,
+      "min": 359.3,
+      "max": 399.5
      },
      "piecewise_linear|None": {
       "n": 5,
-      "median": 362.2,
-      "min": 355.6,
-      "max": 363.5
+      "median": 362.3,
+      "min": 354.6,
+      "max": 368.2
      },
      "triangle_mean|5.0": {
       "n": 5,
-      "median": 361.4,
-      "min": 351.9,
-      "max": 362.0
+      "median": 355.5,
+      "min": 351.5,
+      "max": 363.7
      },
      "openep|5.0": {
       "n": 5,
-      "median": 363.3,
-      "min": 354.9,
-      "max": 409.3
+      "median": 361.0,
+      "min": 358.3,
+      "max": 418.3
      },
      "piecewise_linear|5.0": {
       "n": 5,
-      "median": 362.1,
-      "min": 354.5,
-      "max": 364.3
+      "median": 362.2,
+      "min": 357.9,
+      "max": 366.5
      }
     },
     "area_responses_identical_on_repeat": true
@@ -988,7 +988,7 @@
    "surface_cm2_reader": 283.9816177988044,
    "surface_cm2_abs_diff": 0.0,
    "openep": {
-    "export_wall_s": 2.024,
+    "export_wall_s": 2.027,
     "file_mib": 10.41,
     "X": [
      70399,
@@ -1088,14 +1088,14 @@
     "is_primary_field_of_its_map": false,
     "points_listed": 0,
     "points_in_raw_mesh": 0,
-    "raw_mesh_load_s": 1.365,
+    "raw_mesh_load_s": 1.32,
     "vertices_max_abs_diff_mm": 0.0,
     "triangles_identical": true,
     "values_max_abs_diff": 0.0,
     "status_mask_identical": true
    },
    "openep": {
-    "export_wall_s": 2.024,
+    "export_wall_s": 2.027,
     "file_mib": 10.41,
     "X": [
      70399,
@@ -1261,7 +1261,7 @@
     "is_primary_field_of_its_map": true,
     "points_listed": 0,
     "points_in_raw_mesh": 0,
-    "raw_mesh_load_s": 1.283,
+    "raw_mesh_load_s": 1.233,
     "vertices_max_abs_diff_mm": 0.0,
     "triangles_identical": true,
     "values_max_abs_diff": 0.0,
@@ -1269,39 +1269,39 @@
     "latency_ms": {
      "triangle_mean|None": {
       "n": 5,
-      "median": 362.6,
-      "min": 356.1,
-      "max": 435.1
+      "median": 366.1,
+      "min": 363.8,
+      "max": 440.1
      },
      "openep|None": {
       "n": 5,
-      "median": 360.4,
-      "min": 353.1,
-      "max": 366.1
+      "median": 362.7,
+      "min": 357.3,
+      "max": 365.1
      },
      "piecewise_linear|None": {
       "n": 5,
-      "median": 367.1,
-      "min": 362.3,
-      "max": 437.5
+      "median": 371.5,
+      "min": 365.3,
+      "max": 427.6
      },
      "triangle_mean|5.0": {
       "n": 5,
-      "median": 364.6,
-      "min": 360.7,
-      "max": 369.0
+      "median": 364.2,
+      "min": 342.2,
+      "max": 368.5
      },
      "openep|5.0": {
       "n": 5,
-      "median": 359.7,
-      "min": 350.8,
-      "max": 364.2
+      "median": 359.2,
+      "min": 351.4,
+      "max": 365.0
      },
      "piecewise_linear|5.0": {
       "n": 5,
-      "median": 372.9,
-      "min": 365.9,
-      "max": 431.3
+      "median": 371.9,
+      "min": 365.8,
+      "max": 449.2
      }
     },
     "area_responses_identical_on_repeat": true
@@ -1398,7 +1398,7 @@
    "surface_cm2_reader": 283.9816177988044,
    "surface_cm2_abs_diff": 0.0,
    "openep": {
-    "export_wall_s": 2.01,
+    "export_wall_s": 2.059,
     "file_mib": 10.41,
     "X": [
      70399,
@@ -1498,14 +1498,14 @@
     "is_primary_field_of_its_map": false,
     "points_listed": 0,
     "points_in_raw_mesh": 0,
-    "raw_mesh_load_s": 1.283,
+    "raw_mesh_load_s": 1.233,
     "vertices_max_abs_diff_mm": 0.0,
     "triangles_identical": true,
     "values_max_abs_diff": 0.0,
     "status_mask_identical": true
    },
    "openep": {
-    "export_wall_s": 2.01,
+    "export_wall_s": 2.059,
     "file_mib": 10.41,
     "X": [
      70399,
@@ -1671,7 +1671,7 @@
     "is_primary_field_of_its_map": true,
     "points_listed": 0,
     "points_in_raw_mesh": 0,
-    "raw_mesh_load_s": 1.294,
+    "raw_mesh_load_s": 1.287,
     "vertices_max_abs_diff_mm": 0.0,
     "triangles_identical": true,
     "values_max_abs_diff": 0.0,
@@ -1679,39 +1679,39 @@
     "latency_ms": {
      "triangle_mean|None": {
       "n": 5,
-      "median": 363.8,
-      "min": 360.6,
-      "max": 367.6
+      "median": 366.3,
+      "min": 358.3,
+      "max": 368.2
      },
      "openep|None": {
       "n": 5,
-      "median": 363.2,
-      "min": 359.1,
-      "max": 366.5
+      "median": 360.3,
+      "min": 345.7,
+      "max": 367.3
      },
      "piecewise_linear|None": {
       "n": 5,
-      "median": 365.8,
-      "min": 344.1,
-      "max": 374.5
+      "median": 366.7,
+      "min": 364.7,
+      "max": 443.1
      },
      "triangle_mean|5.0": {
       "n": 5,
-      "median": 366.3,
-      "min": 356.2,
-      "max": 412.4
+      "median": 364.6,
+      "min": 353.9,
+      "max": 409.7
      },
      "openep|5.0": {
       "n": 5,
-      "median": 359.2,
-      "min": 350.4,
-      "max": 366.8
+      "median": 358.0,
+      "min": 353.9,
+      "max": 362.7
      },
      "piecewise_linear|5.0": {
       "n": 5,
-      "median": 366.4,
-      "min": 355.6,
-      "max": 436.2
+      "median": 365.2,
+      "min": 351.7,
+      "max": 425.7
      }
     },
     "area_responses_identical_on_repeat": true
@@ -1808,7 +1808,7 @@
    "surface_cm2_reader": 283.9816177988044,
    "surface_cm2_abs_diff": 0.0,
    "openep": {
-    "export_wall_s": 2.024,
+    "export_wall_s": 2.019,
     "file_mib": 10.41,
     "X": [
      70399,
@@ -1908,14 +1908,14 @@
     "is_primary_field_of_its_map": false,
     "points_listed": 0,
     "points_in_raw_mesh": 0,
-    "raw_mesh_load_s": 1.294,
+    "raw_mesh_load_s": 1.287,
     "vertices_max_abs_diff_mm": 0.0,
     "triangles_identical": true,
     "values_max_abs_diff": 0.0,
     "status_mask_identical": true
    },
    "openep": {
-    "export_wall_s": 2.024,
+    "export_wall_s": 2.019,
     "file_mib": 10.41,
     "X": [
      70399,

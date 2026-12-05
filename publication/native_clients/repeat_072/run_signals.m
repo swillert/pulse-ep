@@ -1,4 +1,4 @@
-% Table 3, row "Point timing and signals", with release 0.7.1: every map of the clinical
+% Table 3, row "Point timing and signals", with release 0.7.2: every map of the clinical
 % CARTO study, imported with its point-linked recordings through pulse-ep-import-carto.
 root=getenv('OPENEP_TEST_ROOT'); repo=getenv('OPENEP_TEST_REPO');
 addpath(genpath(fullfile(root,'openep-core'))); addpath(fullfile(repo,'examples','matlab'));
@@ -25,6 +25,6 @@ for id=ids
   end
   rows{end+1}=row; close all; %#ok<SAGROW>
 end
-fid=fopen(fullfile(root,'signals_071.json'),'w'); fprintf(fid,'%s',jsonencode(struct('matlab',version,'maps',{rows}),'PrettyPrint',true)); fclose(fid);
+fid=fopen(fullfile(root,'signals_072.json'),'w'); fprintf(fid,'%s',jsonencode(struct('matlab',version,'maps',{rows}),'PrettyPrint',true)); fclose(fid);
 run(fullfile(root,'check_edges.m'));
 disp('ALL DONE');

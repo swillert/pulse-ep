@@ -6,7 +6,7 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-## [0.7.2] — unreleased
+## [0.7.2] — 2026-12-05
 
 No test of the suite is skipped on Windows any more. What made tests skip
 there was missing in the software, in the tools or in the test set-up, and is
@@ -30,9 +30,10 @@ in what an area, a comparison or an export returns.
   and macOS: resident memory and its peak from `GetProcessMemoryInfo` on
   Windows and from `proc_pidinfo` and `ru_maxrss` on macOS; processor time of
   the host from `GetSystemTimes` and `host_statistics`; the import command is
-  measured through the process handle on Windows; the request series use
-  waitress where gunicorn does not run (`--server`). On Linux the measurement
-  is unchanged.
+  measured through the process handle on Windows, in the interpreter that the
+  launcher of a virtual environment starts; the request series use waitress
+  where gunicorn does not run (`--server`). On Linux the measurement is
+  unchanged.
 
 ### Fixed
 
@@ -51,6 +52,10 @@ in what an area, a comparison or an export returns.
   job of `.github/workflows/tests.yml` installs an off-screen renderer, so
   the figure tests render there.
 - `waitress` is part of the `dev` extra.
+- `publication/native_clients/repeat_072/` replaces `repeat_071/`; the results
+  under `publication/` were produced again with this release.
+  `publication/windows_workstation/` describes the run of this release on the
+  Windows workstation.
 
 ### Known limits
 

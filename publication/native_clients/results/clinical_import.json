@@ -1,6 +1,6 @@
 {
   "what": "import command as one child process, one new database per run; waveforms not imported",
-  "pulse_ep_version": "0.7.1",
+  "pulse_ep_version": "0.7.2",
   "python": "3.14.6",
   "machine": "arm64",
   "system": "Darwin 27.2.0",
@@ -17,19 +17,17 @@
         "measurement_points": 1934
       },
       "repeats": 3,
-      "wall_s_median": 12.185717167001712,
-      "wall_s_min": 12.147774917000788,
-      "wall_s_max": 12.649671292001585,
-      "peak_rss_mib_median": 774.46875,
+      "wall_s_median": 11.954375500001333,
+      "wall_s_min": 11.904343666999921,
+      "wall_s_max": 12.335810333999689,
+      "peak_rss_mib_median": 784.5,
       "rel_growth_bytes": [
         20725760,
-        20733952,
-        20750336
+        20733952
       ],
       "db_growth_bytes": [
         20725760,
-        20792824,
-        20833784
+        20784632
       ],
       "table_growth_bytes_first_run": {
         "ep_map_points": 2850816,
@@ -40,22 +38,22 @@
       },
       "runs": [
         {
-          "wall_s": 12.649671292001585,
-          "user_cpu_s": 15.954748,
-          "system_cpu_s": 2.691337,
-          "peak_rss_mib": 754.28125
+          "wall_s": 12.335810333999689,
+          "user_cpu_s": 15.840864999999999,
+          "system_cpu_s": 2.604455,
+          "peak_rss_mib": 794.03125
         },
         {
-          "wall_s": 12.185717167001712,
-          "user_cpu_s": 16.018039,
-          "system_cpu_s": 2.558378,
-          "peak_rss_mib": 774.46875
+          "wall_s": 11.904343666999921,
+          "user_cpu_s": 15.974052,
+          "system_cpu_s": 2.537958,
+          "peak_rss_mib": 782.46875
         },
         {
-          "wall_s": 12.147774917000788,
-          "user_cpu_s": 16.047135,
-          "system_cpu_s": 2.637104,
-          "peak_rss_mib": 774.765625
+          "wall_s": 11.954375500001333,
+          "user_cpu_s": 15.986334,
+          "system_cpu_s": 2.601699,
+          "peak_rss_mib": 784.5
         }
       ]
     },
@@ -70,10 +68,10 @@
         "measurement_points": 3282
       },
       "repeats": 3,
-      "wall_s_median": 8.341032541997265,
-      "wall_s_min": 8.299017499997717,
-      "wall_s_max": 8.352317292003136,
-      "peak_rss_mib_median": 677.78125,
+      "wall_s_median": 8.2262689579984,
+      "wall_s_min": 8.147676208998746,
+      "wall_s_max": 8.31535837499905,
+      "peak_rss_mib_median": 677.640625,
       "rel_growth_bytes": [
         24403968
       ],
@@ -90,22 +88,22 @@
       },
       "runs": [
         {
-          "wall_s": 8.341032541997265,
-          "user_cpu_s": 5.336165,
-          "system_cpu_s": 0.23454999999999998,
-          "peak_rss_mib": 677.75
+          "wall_s": 8.31535837499905,
+          "user_cpu_s": 5.301197,
+          "system_cpu_s": 0.195544,
+          "peak_rss_mib": 677.6875
         },
         {
-          "wall_s": 8.352317292003136,
-          "user_cpu_s": 5.380816,
-          "system_cpu_s": 0.231124,
-          "peak_rss_mib": 678.25
+          "wall_s": 8.2262689579984,
+          "user_cpu_s": 5.267872,
+          "system_cpu_s": 0.201261,
+          "peak_rss_mib": 677.640625
         },
         {
-          "wall_s": 8.299017499997717,
-          "user_cpu_s": 5.331304,
-          "system_cpu_s": 0.217198,
-          "peak_rss_mib": 677.78125
+          "wall_s": 8.147676208998746,
+          "user_cpu_s": 5.268115,
+          "system_cpu_s": 0.197427,
+          "peak_rss_mib": 677.640625
         }
       ]
     },
@@ -120,15 +118,14 @@
         "measurement_points": 0
       },
       "repeats": 3,
-      "wall_s_median": 7.046860124999512,
-      "wall_s_min": 7.028054499998689,
-      "wall_s_max": 7.071250707998843,
-      "peak_rss_mib_median": 650.015625,
+      "wall_s_median": 6.999535874998401,
+      "wall_s_min": 6.976691500000015,
+      "wall_s_max": 7.013619500001369,
+      "peak_rss_mib_median": 651.390625,
       "rel_growth_bytes": [
         20316160
       ],
       "db_growth_bytes": [
-        20153848,
         20316160
       ],
       "table_growth_bytes_first_run": {
@@ -139,22 +136,22 @@
       },
       "runs": [
         {
-          "wall_s": 7.028054499998689,
-          "user_cpu_s": 4.552936,
-          "system_cpu_s": 0.225132,
-          "peak_rss_mib": 650.015625
+          "wall_s": 6.976691500000015,
+          "user_cpu_s": 4.507455,
+          "system_cpu_s": 0.209678,
+          "peak_rss_mib": 651.390625
         },
         {
-          "wall_s": 7.071250707998843,
-          "user_cpu_s": 4.578199,
-          "system_cpu_s": 0.225565,
-          "peak_rss_mib": 649.578125
+          "wall_s": 7.013619500001369,
+          "user_cpu_s": 4.554851,
+          "system_cpu_s": 0.20796599999999998,
+          "peak_rss_mib": 651.75
         },
         {
-          "wall_s": 7.046860124999512,
-          "user_cpu_s": 4.578589,
-          "system_cpu_s": 0.234459,
-          "peak_rss_mib": 650.796875
+          "wall_s": 6.999535874998401,
+          "user_cpu_s": 4.542244,
+          "system_cpu_s": 0.214781,
+          "peak_rss_mib": 649.734375
         }
       ]
     }

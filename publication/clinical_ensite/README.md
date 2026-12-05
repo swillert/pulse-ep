@@ -121,7 +121,7 @@ version 11. None of the ten status arrays contains code 1; that a scar vertex
 counts as valid is tested on synthetic files only (`tests/test_validity_rule.py`). The thresholds 0.5 and 1.5 mV are applied to exercise the
 calculation; on an omnipolar field in particular they are not a tissue
 classification. Timings are from the host named in each file and include
-interpreter start. The archived files were written with pulse-ep 0.7.1 (source
-tree of commit `4625396`) on macOS (Apple M4), each export unpacked into a
+interpreter start. The archived files were written with pulse-ep 0.7.2 (source
+tree of commit `6a5b18a`) on macOS (Apple M4), each export unpacked into a
 folder; peak resident memory is `ru_maxrss` of the import process, which macOS
 reports in bytes and Linux in KiB.

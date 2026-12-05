@@ -6,7 +6,7 @@ R and, for the clinical part, exports that cannot be distributed.
 
 ## What was run
 
-Host: Apple M4, macOS 27.2.1. pulse-ep 0.7.1 (source tree of commit `4625396`), Python 3.14.6,
+Host: Apple M4, macOS 27.2.1. pulse-ep 0.7.2 (source tree of commit `6a5b18a`), Python 3.14.6,
 SQLAlchemy 2.0.59. Run on 5 December 2026. PostgreSQL 16.13 in a Docker container on the same host. The
 service was `pulse-ep-server` (one process) on the loopback interface, initialised
 with `pulse-ep-init`. MATLAB 26.1.0.3346908 (R2026a) Update 5. R 4.6.1 with httr2
@@ -30,8 +30,8 @@ with `pulse-ep-init`. MATLAB 26.1.0.3346908 (R2026a) Update 5. R 4.6.1 with httr
 The MATLAB tests run against the packaged toolbox: `build_toolbox` writes the
 `.mltbx`, the script unpacks it and puts the unpacked files on the path. It does
 not install the toolbox, so an installation the user already has is left alone.
-The toolbox file that was tested, `pulse_ep_matlab-0.7.1.mltbx`, has SHA-256
-`0cad0407575d472232074d43ccbcc4d60731c10a79a00610a38fa27ee41cc89c`. A toolbox
+The toolbox file that was tested, `pulse_ep_matlab-0.7.2.mltbx`, has SHA-256
+`bf0fa7276f96a00737b4152a2e6353eff6b5e94ee3c8089d41d251e4d96b3ccc`. A toolbox
 file holds build times, so a rebuild from the same source has another checksum.
 `client_resolves_to_packaged_toolbox` in the result file records that
 `pulseep.Client` and `pe_load_map` resolved into the unpacked package.
@@ -51,9 +51,9 @@ study (12 maps, 152,150 vertices in all, 1,934 acquisition points), input 2 the 
 export with the 65,739-vertex map (clinical EnSite X export 2) (11 stored surfaces, 358,475 vertices in all,
 3,282 points), input 3 the EnSite X export with four maps on one surface of 70,399
 vertices (clinical EnSite X export 3; no point table). Median wall time of the import command over three
-runs was 12.2 s, 8.3 s and 7.0 s, peak resident memory of the process 774, 678
-and 650 MiB, and growth of the PostgreSQL relations 20,733,952 (20,725,760 to
-20,750,336 over the three runs), 24,403,968 and 20,316,160 bytes. The CARTO 3
+runs was 12.0 s, 8.2 s and 7.0 s, peak resident memory of the process 784, 678
+and 651 MiB, and growth of the PostgreSQL relations 20,725,760 to 20,733,952
+(over the three runs), 24,403,968 and 20,316,160 bytes. The CARTO 3
 study was read from its 7-Zip archive, the EnSite X exports from ZIP archives. Waveforms were not imported in these runs.
 
 `native_openep.m` fetches each map as OpenEP `userdata` through the MATLAB client

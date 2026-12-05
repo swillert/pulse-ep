@@ -1,7 +1,7 @@
 {
   "matlab_release": "26.1.0.3346908 (R2026a) Update 5",
   "arch": "maca64",
-  "toolbox_file": "pulse_ep_matlab-0.7.1.mltbx",
+  "toolbox_file": "pulse_ep_matlab-0.7.2.mltbx",
   "client_resolves_to_packaged_toolbox": true,
   "n_tests": 12,
   "n_passed": 12,
@@ -35,5 +35,5 @@
     true,
     true
   ],
-  "duration_s": 2.4811133333333335
+  "duration_s": 2.3703629999999998
 }
