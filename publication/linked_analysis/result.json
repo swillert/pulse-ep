@@ -1,6 +1,6 @@
 {
   "inputs": "Two synthetic vendor encodings of one generated bipolar field; invented visit data.",
-  "pulse_ep_version": "0.7.1",
+  "pulse_ep_version": "0.7.2",
   "database": "PostgreSQL 16.14",
   "analysis": {
     "field": "voltage_bipolar",

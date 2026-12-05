@@ -1,5 +1,5 @@
 {
-  "run_id": "e7c0cbd0",
+  "run_id": "a9232c28",
   "mode": "full",
   "host": {
     "cpu_model": "AMD EPYC 7343 16-Core Processor",
@@ -43,7 +43,7 @@
       "-m",
       "gunicorn",
       "--bind",
-      "127.0.0.1:36373",
+      "127.0.0.1:42617",
       "--workers",
       "2",
       "--threads",
@@ -60,15 +60,15 @@
   },
   "source": {
     "checkout": "/home/sw/softx-r2/pulse-ep",
-    "git_commit": "46253965f57ee6e19822334ff1af5c8e98426b03",
+    "git_commit": "460692eddbf5e14e78f8c5ad512f6e9ff77ffe50",
     "git_branch": "main",
     "git_status_src": "",
-    "benchmark_sha256": "abfdb1aaa94f8e2842ee1d3f822934a2404b791b8b207d24d5f653323dba3f5d",
+    "benchmark_sha256": "60040feeb5b62853ed307284eab800aa352fd91903534415e221a1f59d33ecf7",
     "pulse_ep_location": "/home/sw/softx-r2/pulse-ep/src/pulse_ep",
     "pulse_ep_python_files": 78,
-    "pulse_ep_source_sha256": "2d4152adbf1b97bae068b50d0cb8f71a411d8f611072ee9a364ccde210643eb2",
+    "pulse_ep_source_sha256": "8cf0b863ddefbf13b3cf7fac93dea41336f07be2bcd09444d9c78888f48cfa09",
     "libraries": {
-      "pulse-ep": "0.7.1",
+      "pulse-ep": "0.7.2",
       "numpy": "2.5.5",
       "scipy": "1.18.1",
       "pyvista": "0.49.2",
@@ -81,40 +81,41 @@
       "Flask": "3.1.3",
       "Werkzeug": "3.1.9",
       "Flask-JWT-Extended": "4.7.4",
-      "gunicorn": "23.0.0"
+      "gunicorn": "23.0.0",
+      "waitress": "3.0.2"
     },
     "host_cpu_busy_fraction": 0.067,
     "fixture_generator": {
       "ok": true,
-      "generator_rss_mib": 412.53125,
-      "generator_hwm_mib": 477.0859375,
-      "generator_ru_maxrss_mib": 477.0859375,
+      "generator_rss_mib": 413.515625,
+      "generator_hwm_mib": 477.55859375,
+      "generator_ru_maxrss_mib": 477.55859375,
       "generator_source": "/proc/self/status",
-      "host_cpu_busy_fraction": 0.065
+      "host_cpu_busy_fraction": 0.066
     }
   },
-  "duration_s": 1740.6,
+  "duration_s": 1910.7,
   "waited_for_quiet_host_s": 0.0,
   "phase_duration_s": {
-    "setup": 15.6,
-    "import": 267.0,
-    "cli": 105.3,
-    "rest": 1027.1,
-    "concurrency": 58.1,
-    "collection": 145.5,
-    "signals": 121.7
+    "setup": 16.3,
+    "import": 291.4,
+    "cli": 114.5,
+    "rest": 1136.0,
+    "concurrency": 64.5,
+    "collection": 158.2,
+    "signals": 129.4
   },
   "load_average_1min_at_phase_end": {
-    "start": 0.12,
-    "setup": 0.31,
-    "import": 1.04,
-    "cli": 0.87,
-    "rest": 0.94,
-    "concurrency": 1.5,
-    "collection": 1.15,
-    "signals": 0.87
+    "start": 0.07,
+    "setup": 0.28,
+    "import": 0.94,
+    "cli": 1.02,
+    "rest": 1.05,
+    "concurrency": 1.36,
+    "collection": 0.92,
+    "signals": 1.07
   },
-  "started_utc": "2026-12-05T12:36:39Z",
+  "started_utc": "2026-12-05T19:03:48Z",
   "design": {
     "tiers_resolution_points": [
       [

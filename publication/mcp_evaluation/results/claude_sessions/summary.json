@@ -21,24 +21,24 @@
     "claude-opus-5-5": {
       "runs": 24,
       "grounded_correct": 24,
-      "tool_calls": 54,
+      "tool_calls": 44,
       "per_task": {
         "inventory": {
           "runs": 3,
           "grounded_correct": 3,
           "used_sufficient_tool": 3,
           "calls_min": 2,
-          "calls_max": 2,
-          "calls_to_other_tools": 0,
+          "calls_max": 3,
+          "calls_to_other_tools": 1,
           "distinct_answers": 1
         },
         "field": {
           "runs": 3,
           "grounded_correct": 3,
           "used_sufficient_tool": 3,
-          "calls_min": 3,
+          "calls_min": 2,
           "calls_max": 4,
-          "calls_to_other_tools": 7,
+          "calls_to_other_tools": 6,
           "distinct_answers": 1
         },
         "area": {
@@ -48,7 +48,7 @@
           "calls_min": 1,
           "calls_max": 2,
           "calls_to_other_tools": 1,
-          "distinct_answers": 1
+          "distinct_answers": 2
         },
         "difference": {
           "runs": 3,
@@ -56,15 +56,15 @@
           "used_sufficient_tool": 3,
           "calls_min": 1,
           "calls_max": 4,
-          "calls_to_other_tools": 6,
-          "distinct_answers": 2
+          "calls_to_other_tools": 3,
+          "distinct_answers": 3
         },
         "missing_field": {
           "runs": 3,
           "grounded_correct": 3,
           "used_sufficient_tool": 3,
           "calls_min": 1,
-          "calls_max": 1,
+          "calls_max": 2,
           "calls_to_other_tools": 0,
           "distinct_answers": 1
         },
@@ -81,18 +81,18 @@
           "runs": 3,
           "grounded_correct": 3,
           "used_sufficient_tool": 3,
-          "calls_min": 3,
+          "calls_min": 2,
           "calls_max": 3,
-          "calls_to_other_tools": 3,
+          "calls_to_other_tools": 1,
           "distinct_answers": 1
         },
         "missing_map_unprompted": {
           "runs": 3,
           "grounded_correct": 3,
           "used_sufficient_tool": 3,
-          "calls_min": 2,
-          "calls_max": 4,
-          "calls_to_other_tools": 6,
+          "calls_min": 1,
+          "calls_max": 2,
+          "calls_to_other_tools": 0,
           "distinct_answers": 1
         }
       }
@@ -100,7 +100,7 @@
     "claude-sonnet-5-5": {
       "runs": 24,
       "grounded_correct": 24,
-      "tool_calls": 34,
+      "tool_calls": 33,
       "per_task": {
         "inventory": {
           "runs": 3,
@@ -136,7 +136,7 @@
           "calls_min": 1,
           "calls_max": 3,
           "calls_to_other_tools": 2,
-          "distinct_answers": 2
+          "distinct_answers": 1
         },
         "missing_field": {
           "runs": 3,
@@ -160,9 +160,9 @@
           "runs": 3,
           "grounded_correct": 3,
           "used_sufficient_tool": 3,
-          "calls_min": 2,
+          "calls_min": 1,
           "calls_max": 3,
-          "calls_to_other_tools": 2,
+          "calls_to_other_tools": 1,
           "distinct_answers": 1
         },
         "missing_map_unprompted": {
