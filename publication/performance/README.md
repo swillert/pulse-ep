@@ -29,7 +29,7 @@ No vendor export and no patient data are involved.
 | --- | --- |
 | Run | `a5b159d5`, started 2026-12-05T20:45:43Z, full mode, `--warm-slow 30` |
 | Duration | 1,198 s (20.0 min): setup 10 s, import 180 s, import command 73 s, REST 692 s, concurrency 43 s, collection 111 s, signals 89 s. No time was spent waiting for other work on the host |
-| Software | pulse-ep 0.7.2 at git commit `4a1f3d3` (tag `v0.7.2`), working tree clean; SHA-256 over its 78 Python files `8cf0b863...f48cfa09`; `tools/benchmark_native.py` SHA-256 `60040fee...9d33ecf7`. Release 0.7.3 differs from that source in the version number only |
+| Software | pulse-ep 0.7.2 at git commit `4a1f3d3` (tag `v0.7.2`), working tree clean; SHA-256 over its 78 Python files `8cf0b863...f48cfa09`; `tools/benchmark_native.py` SHA-256 `60040fee...9d33ecf7`. Later releases change no code that the benchmark runs |
 | Host | AMD Ryzen 9 9950X3D 16-Core Processor, 32 logical CPUs, 30.1 GiB RAM visible to the guest, Ubuntu 26.04.1 LTS under WSL 2 on a Windows 11 workstation (kernel 6.18, hypervisor flag set); client, server and database on this one machine |
 | PostgreSQL | 16.16 (official Alpine image in a container of Docker Desktop, port published on the loopback interface), image defaults: `shared_buffers` 128MB, `fsync` on, `synchronous_commit` on, `full_page_writes` on, `work_mem` 4MB, `autovacuum` on, `jit` on, block size 8,192, `default_toast_compression` pglz |
 | Libraries | Python 3.14.4, SQLAlchemy 2.0.59, psycopg2-binary 2.9.13, NumPy 2.5.5, SciPy 1.18.1, pyarrow 25.0.1, Flask 3.1.3, gunicorn 23.0.0 |
@@ -50,7 +50,7 @@ that started with more than 0.05 of the CPUs busy. The benchmark was therefore m
 a workstation that did nothing else. Most times of this run are about half those of
 `a9232c28`.
 
-**One run.** The figures are from a single run on one host, a virtual machine. Times
+**One run.** The figures are from a single run on one host. Times
 are reported with the spread of their repeats and should not be read to more than two
 significant figures. Relation growth does not depend on the speed of the host.
 

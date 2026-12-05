@@ -145,8 +145,7 @@ read them; none of them is typed.
    `fetch_map`) are the exported `LAT` column with the missing-value code
    replaced by null. On a CARTO pace map this column holds the scores as
    −100…0. It is the same array for a declared and for an inferred map, and it
-   carries no label. `pulse-ep-tag-maps` and the figure generators in
-   `pulse_ep.figures` read it with that convention.
+   carries no label. `pulse-ep-tag-maps` reads it with that convention.
 2. **Raw point annotations.** `annotations.map − annotations.reference` of a
    measurement point, and the `map_annotation` / `reference_annotation`
    columns of the legacy CARTO point rows (`point_data.legacy_points`), are the

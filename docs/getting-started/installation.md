@@ -10,10 +10,10 @@ PostgreSQL 16. The CI test matrix covers CPython 3.10 through 3.14.
 pulse-ep is installed from source. Releases are tags of the public
 repository and are archived on Zenodo (concept DOI
 [10.5281/zenodo.20263542](https://doi.org/10.5281/zenodo.20263542)); there is
-no package on PyPI. To install release 0.7.3:
+no package on PyPI. To install release 0.7.4:
 
 ```bash
-git clone --branch v0.7.3 https://github.com/swillert/pulse-ep.git
+git clone --branch v0.7.4 https://github.com/swillert/pulse-ep.git
 cd pulse-ep
 python -m venv .venv
 source .venv/bin/activate

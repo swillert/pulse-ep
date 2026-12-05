@@ -2,7 +2,7 @@
 
 The source of tag `v0.7.2` (commit `4a1f3d3`) was installed from a Git checkout
 and exercised on one Windows workstation on 5 December 2026, under an ordinary
-account. Release 0.7.3 differs from that source in the version number only. The
+account. Later releases change no code that these steps run. The
 run is a check that the documented steps work on Windows outside the hosted
 test runner. It is one machine and one run.
 

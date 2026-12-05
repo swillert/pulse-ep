@@ -26,7 +26,6 @@ independent surfaces:
 | `pulse_ep.mcp` | The MCP server: read-only tools for an AI client, the anonymiser that decides what may leave the deployment, and a REST client — it holds no privileged path of its own. |
 | `pulse_ep.migrations` | Alembic revisions, shipped inside the package so an installed deployment can run `pulse-ep-migrate` without a source checkout. |
 | `pulse_ep.cli` | Console scripts: `pulse-ep-init`, `pulse-ep-import-carto`, `pulse-ep-import-ensite`, `pulse-ep-migrate`, `pulse-ep-populate-colormaps`, `pulse-ep-tag-maps`, `pulse-ep-create-user`, `pulse-ep-check-mesh`, `pulse-ep-extract-meshes`, `pulse-ep-server`, `pulse-ep-mcp`, `pulse-ep-demo`. |
-| `pulse_ep.figures` | Standard heatmap generators for clinical reports. |
 | `pulse_ep.examples.demo_synthetic` | Self-contained end-to-end walkthrough on a synthetic atrium, wired as `pulse-ep-demo`. |
 
 ## 3 The import pipeline

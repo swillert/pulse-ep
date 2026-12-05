@@ -6,12 +6,29 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.7.4] — 2026-12-05
+
+A clean-up of the source tree. No table or column changes; nothing changes in
+what an import stores or in what an area, a comparison or an export returns.
+
+### Removed
+
+- `pulse_ep.figures`, four figure generators written for other manuscripts.
+  Nothing in the package, the server or the tests used them.
+
+### Changed
+
+- `publication/performance/results/environment.json` gives the checkout and
+  the interpreter as `<checkout>` and `<venv>` in place of local paths.
+- `.gitlab-ci.yml` is no longer part of the source archive.
+- The results under `publication/` are unchanged.
+
 ## [0.7.3] — 2026-12-05
 
 The source of this release is that of 0.7.2 with the version number changed:
 no file under `src/`, `tools/`, `tests/` or `examples/` differs otherwise, and
 no table or column changes. The release replaces the archived benchmark run
-and adds a second run on the Windows workstation.
+and adds a further run on the Windows workstation.
 
 ### Changed
 

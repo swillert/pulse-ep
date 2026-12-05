@@ -1,7 +1,7 @@
 # Release process
 
-The canonical development repository is the maintainer's
-[GitLab](https://gitlab.willert.net/sw/pulse-ep). CI mirrors `main` and tags to
+The canonical development repository is a GitLab instance of the maintainer.
+CI mirrors `main` and tags to
 [public GitHub](https://github.com/swillert/pulse-ep). GitHub hosts the public
 issue tracker and accepts contributions for maintainer integration. Its `main`
 branch is written only by the mirror job, which pushes the current tip of the

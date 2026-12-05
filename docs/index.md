@@ -105,7 +105,7 @@ client can do.
 
 ```bash
 # Run a self-contained synthetic walkthrough — no database needed
-git clone --branch v0.7.3 https://github.com/swillert/pulse-ep.git
+git clone --branch v0.7.4 https://github.com/swillert/pulse-ep.git
 cd pulse-ep && pip install -e "."
 pulse-ep-demo
 ```

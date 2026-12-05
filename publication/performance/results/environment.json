@@ -11,7 +11,7 @@
     "virtualisation": "hypervisor flag set"
   },
   "python": "3.14.4",
-  "python_executable": "/home/sw/pulse-bench/venv/bin/python",
+  "python_executable": "<venv>/bin/python",
   "postgresql": {
     "version": "PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
     "host": "127.0.0.1",
@@ -59,12 +59,12 @@
     "OMP_NUM_THREADS": "1"
   },
   "source": {
-    "checkout": "/home/sw/pulse-bench/pulse-ep",
+    "checkout": "<checkout>",
     "git_commit": "4a1f3d3881ceba0254cc8564927c2a6615e35bad",
     "git_branch": "HEAD",
     "git_status_src": "",
     "benchmark_sha256": "60040feeb5b62853ed307284eab800aa352fd91903534415e221a1f59d33ecf7",
-    "pulse_ep_location": "/home/sw/pulse-bench/pulse-ep/src/pulse_ep",
+    "pulse_ep_location": "<checkout>/src/pulse_ep",
     "pulse_ep_python_files": 78,
     "pulse_ep_source_sha256": "8cf0b863ddefbf13b3cf7fac93dea41336f07be2bcd09444d9c78888f48cfa09",
     "libraries": {

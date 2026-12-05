@@ -165,7 +165,7 @@ mirror_to_github:
     GIT_STRATEGY: clone
     GIT_DEPTH: "0"   # fetch full history so all commits/tags propagate
   before_script:
-    - git config --global user.email "ci@willert.net"
+    - git config --global user.email "pulse-ep-ci@users.noreply.github.com"
     - git config --global user.name "GitLab CI (pulse-ep)"
   script:
     - git remote remove github 2>/dev/null || true
