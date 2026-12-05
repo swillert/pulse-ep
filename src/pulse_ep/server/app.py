@@ -43,17 +43,21 @@ os.makedirs(REPORTS_DIR, exist_ok=True)
 
 
 def _multiprocess_runner() -> str | None:
-    """Name the WSGI server this process belongs to if it runs several processes.
+    """Name the production WSGI server this process belongs to, if any.
 
     gunicorn's arbiter sets ``SERVER_SOFTWARE`` before it loads the application
     (also with ``--preload``); uWSGI and mod_wsgi place a module of their own
     name into the interpreter they embed. Each of them can serve one
     application from several processes, start additional ones and replace
     them, so a key that exists only in one process is never safe there.
+    waitress, the server documented for Windows, serves from one process; it
+    has imported its own package before it loads the application. A key that
+    ends with that process would end every session at each restart, so the
+    same rule applies.
     """
     if os.environ.get("SERVER_SOFTWARE", "").startswith("gunicorn"):
         return "gunicorn"
-    for module in ("uwsgi", "mod_wsgi"):
+    for module in ("uwsgi", "mod_wsgi", "waitress"):
         if module in sys.modules:
             return module
     return None
@@ -75,10 +79,16 @@ def _signing_key(configured: str | None) -> str:
     if runner is not None:
         raise RuntimeError(
             f"PULSE_EP_JWT_SECRET_KEY is not set (or is a published example value) and this "
-            f"process is served by {runner}. Each worker would sign access tokens with a "
-            f"key of its own and reject the tokens of the others. Run pulse-ep-init, or set "
-            f"the variable to a generated value for every worker: "
-            f'python -c "import secrets; print(secrets.token_urlsafe(48))"'
+            f"process is served by {runner}. "
+            + (
+                "Access tokens would be signed with a key that ends with this process, so "
+                "every restart would end all sessions. "
+                if runner == "waitress"
+                else "Each worker would sign access tokens with a key of its own and reject "
+                "the tokens of the others. "
+            )
+            + "Run pulse-ep-init, or set the variable to a generated value for every worker: "
+            'python -c "import secrets; print(secrets.token_urlsafe(48))"'
         )
     warnings.warn(
         "Using a temporary process-local JWT signing key. Configure "

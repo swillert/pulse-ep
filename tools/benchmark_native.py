@@ -77,6 +77,59 @@ def variant_key(method: str, mask) -> str:
 # ───────────────────────────── process memory ─────────────────────────────
 
 
+def _windows_memory(pid: int | None = None) -> tuple[float, float] | None:
+    """(working set, peak working set) in MiB of this or another process on Windows."""
+    import ctypes
+    from ctypes import wintypes
+
+    class Counters(ctypes.Structure):
+        _fields_ = [("cb", wintypes.DWORD), ("PageFaultCount", wintypes.DWORD)] + [
+            (name, ctypes.c_size_t)
+            for name in (
+                "PeakWorkingSetSize", "WorkingSetSize", "QuotaPeakPagedPoolUsage",
+                "QuotaPagedPoolUsage", "QuotaPeakNonPagedPoolUsage", "QuotaNonPagedPoolUsage",
+                "PagefileUsage", "PeakPagefileUsage",
+            )
+        ]  # fmt: skip
+
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel32.GetCurrentProcess.restype = wintypes.HANDLE
+    kernel32.OpenProcess.restype = wintypes.HANDLE
+    kernel32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+    kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+    kernel32.K32GetProcessMemoryInfo.argtypes = [
+        wintypes.HANDLE, ctypes.POINTER(Counters), wintypes.DWORD,
+    ]  # fmt: skip
+    if pid is None:
+        handle = kernel32.GetCurrentProcess()
+    else:  # PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_VM_READ
+        handle = kernel32.OpenProcess(0x1010, False, pid)
+        if not handle:
+            return None
+    counters = Counters()
+    counters.cb = ctypes.sizeof(Counters)
+    ok = kernel32.K32GetProcessMemoryInfo(handle, ctypes.byref(counters), counters.cb)
+    if pid is not None:
+        kernel32.CloseHandle(handle)
+    if not ok:
+        return None
+    return counters.WorkingSetSize / 2**20, counters.PeakWorkingSetSize / 2**20
+
+
+def _macos_resident(pid: int) -> float | None:
+    """Resident size in MiB of a process on macOS, from proc_pidinfo (PROC_PIDTASKINFO)."""
+    import ctypes
+
+    class TaskInfo(ctypes.Structure):
+        _fields_ = [("virtual_size", ctypes.c_uint64), ("resident_size", ctypes.c_uint64),
+                    ("rest", ctypes.c_uint8 * 80)]  # fmt: skip
+
+    info = TaskInfo()
+    libproc = ctypes.CDLL("/usr/lib/libproc.dylib")
+    size = libproc.proc_pidinfo(pid, 4, ctypes.c_uint64(0), ctypes.byref(info), ctypes.sizeof(info))
+    return info.resident_size / 2**20 if size == ctypes.sizeof(info) else None
+
+
 def process_memory() -> dict:
     """Resident memory of *this* process in MiB.
 
@@ -85,14 +138,27 @@ def process_memory() -> dict:
     belong to the address space created by exec and therefore start from zero
     in a new program. ``ru_maxrss`` is recorded beside them because on Linux
     it does *not* start from zero: exec carries over the larger of the
-    parent's and the previous image's mark. On other systems ``hwm`` falls
-    back to ``ru_maxrss`` and ``rss`` is not available.
+    parent's and the previous image's mark. On Windows both come from
+    GetProcessMemoryInfo (working set and its peak; a new process starts from
+    zero) and there is no ``ru_maxrss``. On macOS ``rss`` comes from
+    proc_pidinfo and ``hwm`` is ``ru_maxrss``.
     """
+    if sys.platform == "win32":
+        current, peak = _windows_memory() or (None, None)
+        return {
+            "rss_mib": current,
+            "hwm_mib": peak,
+            "ru_maxrss_mib": None,
+            "source": "GetProcessMemoryInfo",
+        }
     import resource
 
     peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     ru = peak / (1024**2 if sys.platform == "darwin" else 1024)
     out = {"rss_mib": None, "hwm_mib": ru, "ru_maxrss_mib": ru, "source": "getrusage"}
+    if sys.platform == "darwin":
+        out["rss_mib"] = _macos_resident(os.getpid())
+        return out
     try:
         with open("/proc/self/status") as stream:
             fields = dict(line.split(":", 1) for line in stream if ":" in line)
@@ -105,6 +171,22 @@ def process_memory() -> dict:
 
 
 def pid_memory(pid: int) -> dict | None:
+    """Resident memory of another process. ``ppid`` is known on Linux only.
+
+    Windows gives the working set and its peak. macOS gives the current
+    resident size; the peak of another process is not available there and is
+    recorded as the current value.
+    """
+    if sys.platform == "win32":
+        found = _windows_memory(pid)
+        if found is None:
+            return None
+        return {"pid": pid, "ppid": None, "rss_mib": found[0], "hwm_mib": found[1]}
+    if sys.platform == "darwin":
+        resident = _macos_resident(pid)
+        if resident is None:
+            return None
+        return {"pid": pid, "ppid": None, "rss_mib": resident, "hwm_mib": resident}
     try:
         with open(f"/proc/{pid}/status") as stream:
             fields = dict(line.split(":", 1) for line in stream if ":" in line)
@@ -118,8 +200,48 @@ def pid_memory(pid: int) -> dict | None:
         return None
 
 
+def child_pids(pid: int) -> list[int]:
+    """Direct children of a process: /proc on Linux, ``pgrep -P`` on macOS, none on Windows."""
+    if sys.platform == "darwin":
+        listed = subprocess.run(["pgrep", "-P", str(pid)], capture_output=True, text=True).stdout
+        return [int(value) for value in listed.split()]
+    found = []
+    for entry in os.listdir("/proc") if os.path.isdir("/proc") else []:
+        if entry.isdigit():
+            info = pid_memory(int(entry))
+            if info and info["ppid"] == pid:
+                found.append(int(entry))
+    return found
+
+
 def host_cpu() -> tuple[int, int] | None:
-    """(busy, total) jiffies of all CPUs since boot, from /proc/stat; None elsewhere."""
+    """(busy, total) CPU time of all processors since boot, in the system's own unit.
+
+    /proc/stat on Linux, GetSystemTimes on Windows, host_statistics on macOS.
+    Only differences of two readings are used.
+    """
+    if sys.platform == "win32":
+        import ctypes
+        from ctypes import wintypes
+
+        idle, kernel, user = wintypes.FILETIME(), wintypes.FILETIME(), wintypes.FILETIME()
+        if not ctypes.WinDLL("kernel32").GetSystemTimes(
+            ctypes.byref(idle), ctypes.byref(kernel), ctypes.byref(user)
+        ):
+            return None
+        ticks = [(t.dwHighDateTime << 32) | t.dwLowDateTime for t in (idle, kernel, user)]
+        total = ticks[1] + ticks[2]  # kernel time includes idle time
+        return total - ticks[0], total
+    if sys.platform == "darwin":
+        import ctypes
+
+        system = ctypes.CDLL("/usr/lib/libSystem.B.dylib")
+        system.mach_host_self.restype = ctypes.c_uint32
+        ticks = (ctypes.c_uint32 * 4)()  # user, system, idle, nice
+        count = ctypes.c_uint32(4)
+        if system.host_statistics(system.mach_host_self(), 3, ticks, ctypes.byref(count)):
+            return None
+        return ticks[0] + ticks[1] + ticks[3], sum(ticks)
     try:
         with open("/proc/stat") as stream:
             fields = [int(v) for v in stream.readline().split()[1:]]
@@ -127,6 +249,63 @@ def host_cpu() -> tuple[int, int] | None:
         return None
     idle = fields[3] + (fields[4] if len(fields) > 4 else 0)
     return sum(fields) - idle, sum(fields)
+
+
+def load_average() -> float | None:
+    """One-minute load average; Windows has none."""
+    try:
+        return os.getloadavg()[0]
+    except (AttributeError, OSError):
+        return None
+
+
+def measured_child(command, log) -> tuple[int, float, dict]:
+    """Run a child to its end: (exit code, wall seconds, its own resource use).
+
+    POSIX: ``wait4`` gives the child's ``ru_maxrss`` and CPU times. Windows: the
+    peak working set and the process times are read from the process handle
+    after the child has ended.
+    """
+    start = time.perf_counter()
+    child = subprocess.Popen(command, stdout=log, stderr=log)
+    if sys.platform != "win32":
+        _, status, usage = os.wait4(child.pid, 0)
+        wall = time.perf_counter() - start
+        child.returncode = os.waitstatus_to_exitcode(status)
+        peak = usage.ru_maxrss / (1024**2 if sys.platform == "darwin" else 1024)
+        return child.returncode, wall, {
+            "user_cpu_s": usage.ru_utime, "system_cpu_s": usage.ru_stime, "peak_rss_mib": peak,
+        }  # fmt: skip
+    import ctypes
+    from ctypes import wintypes
+
+    class Counters(ctypes.Structure):
+        _fields_ = [("cb", wintypes.DWORD), ("PageFaultCount", wintypes.DWORD)] + [
+            (f"field{i}", ctypes.c_size_t) for i in range(8)
+        ]
+
+    code = child.wait()
+    wall = time.perf_counter() - start
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    handle = wintypes.HANDLE(int(child._handle))
+    counters = Counters()
+    counters.cb = ctypes.sizeof(Counters)
+    kernel32.K32GetProcessMemoryInfo.argtypes = [
+        wintypes.HANDLE, ctypes.POINTER(Counters), wintypes.DWORD,
+    ]  # fmt: skip
+    kernel32.K32GetProcessMemoryInfo(handle, ctypes.byref(counters), counters.cb)
+    times = [wintypes.FILETIME() for _ in range(4)]  # creation, exit, kernel, user
+    kernel32.GetProcessTimes.argtypes = [wintypes.HANDLE] + [ctypes.POINTER(wintypes.FILETIME)] * 4
+    kernel32.GetProcessTimes(handle, *[ctypes.byref(t) for t in times])
+    seconds = [((t.dwHighDateTime << 32) | t.dwLowDateTime) / 1e7 for t in times]
+    return code, wall, {
+        "user_cpu_s": seconds[3], "system_cpu_s": seconds[2],
+        "peak_rss_mib": counters.field0 / 2**20,  # PeakWorkingSetSize
+    }  # fmt: skip
+
+
+def _rounded(value: float | None) -> float | None:
+    return None if value is None else round(value, 2)
 
 
 def timer(function, *args, **kwargs):
@@ -644,7 +823,7 @@ def worker_cli(args) -> dict:
 
     This wrapper imports only the standard library and psycopg2, so the mark the
     child inherits at exec (see process_memory) is a few MiB and cannot hide the
-    child's own peak. ``peak_rss_mib`` is the child's ru_maxrss as returned by wait4.
+    child's own peak. ``peak_rss_mib`` is the child's own peak (see measured_child).
     """
     import psycopg2
 
@@ -655,13 +834,9 @@ def worker_cli(args) -> dict:
     wrapper = process_memory()
     command = [sys.executable, "-m", spec["module"], "--input", args.input, *spec.get("extra", [])]
     with open(spec["log"], "ab") as log:
-        start = time.perf_counter()
-        child = subprocess.Popen(command, stdout=log, stderr=log)
-        _, status, usage = os.wait4(child.pid, 0)
-        wall = time.perf_counter() - start
-    child.returncode = os.waitstatus_to_exitcode(status)
-    if child.returncode:
-        raise RuntimeError(f"{' '.join(command)} exited with {child.returncode}")
+        returncode, wall, usage = measured_child(command, log)
+    if returncode:
+        raise RuntimeError(f"{' '.join(command)} exited with {returncode}")
     after = _sizes(connection)
     connection.close()
     return {
@@ -670,9 +845,7 @@ def worker_cli(args) -> dict:
         "points": spec["points"],
         "command": " ".join(["python", "-m", spec["module"], "--input", "<export>"]),
         "wall_s": wall,
-        "user_cpu_s": usage.ru_utime,
-        "system_cpu_s": usage.ru_stime,
-        "peak_rss_mib": usage.ru_maxrss / (1024**2 if sys.platform == "darwin" else 1024),
+        **usage,
         "wrapper_hwm_mib": wrapper["hwm_mib"],
         **_growth(before, after),
         "rows_after": {name: t["rows"] for name, t in after["tables"].items()},
@@ -879,7 +1052,7 @@ def worker_initdb(args) -> dict:
         digest.update(hashlib.sha256(file.read_bytes()).digest())
     names = (
         "pulse-ep", "numpy", "scipy", "pyvista", "vtk", "lxml", "SQLAlchemy", "psycopg2-binary",
-        "alembic", "pyarrow", "Flask", "Werkzeug", "Flask-JWT-Extended", "gunicorn",
+        "alembic", "pyarrow", "Flask", "Werkzeug", "Flask-JWT-Extended", "gunicorn", "waitress",
     )  # fmt: skip
     versions = {}
     for name in names:
@@ -977,7 +1150,7 @@ class Run:
         self.quiet_budget = float(args.quiet_wait)
         self.quiet_waited = 0.0
         self.timings: dict[str, float] = {}
-        self.load: dict[str, float] = {"start": round(os.getloadavg()[0], 2)}
+        self.load: dict[str, float | None] = {"start": _rounded(load_average())}
 
     # ── databases ──
     def sql(self, statement: str, parameters=None):
@@ -1089,6 +1262,11 @@ class Run:
                 sys.executable, "-m", "gunicorn", "--bind", f"127.0.0.1:{self.port}",
                 *GUNICORN_ARGS, "pulse_ep.server.app:app",
             ]  # fmt: skip
+        elif self.args.server == "waitress":  # the production server on Windows
+            command = [
+                sys.executable, "-m", "waitress", f"--listen=127.0.0.1:{self.port}",
+                "--threads=8", "pulse_ep.server.app:app",
+            ]  # fmt: skip
         else:  # the ``pulse-ep-server`` console script (Flask development server)
             env.update(PULSE_EP_HOST="127.0.0.1", PULSE_EP_PORT=str(self.port))
             command = [sys.executable, "-c", "from pulse_ep.server.app import main; main()"]
@@ -1115,18 +1293,17 @@ class Run:
                 time.sleep(0.05)
 
     def server_memory(self) -> list[dict]:
-        """Master and worker processes of the server: VmRSS and VmHWM from /proc."""
+        """Master and worker processes of the server: resident memory and its peak (pid_memory)."""
         if self.server is None:
             return []
         found = []
         master = pid_memory(self.server.pid)
         if master:
             found.append({"role": "master", **master})
-        for entry in os.listdir("/proc") if os.path.isdir("/proc") else []:
-            if entry.isdigit():
-                info = pid_memory(int(entry))
-                if info and info["ppid"] == self.server.pid:
-                    found.append({"role": "worker", **info})
+        for pid in child_pids(self.server.pid):
+            info = pid_memory(pid)
+            if info:
+                found.append({"role": "worker", **info})
         return found
 
     def stop_server(self) -> None:
@@ -1224,7 +1401,7 @@ class Run:
                 "route": call["label"],
                 "server_fresh": fresh,
                 "warm_calls": len(warm),
-                "load_average_1min": os.getloadavg()[0],
+                "load_average_1min": load_average(),
                 "host_cpu_busy_fraction": result.get("host_cpu_busy_fraction"),
                 "host_busy_before_fraction": result.get("host_busy_before_fraction"),
                 "method": call["method"],
@@ -1443,7 +1620,7 @@ def orchestrate(args) -> int:
         return only is None or name in only
 
     def phase(name, start):
-        run.load[name] = round(os.getloadavg()[0], 2)
+        run.load[name] = _rounded(load_average())
         run.timings[name] = round(time.time() - start, 1)
         log(f"{name} finished in {run.timings[name]} s")
         run.flush()
@@ -1487,7 +1664,7 @@ def orchestrate(args) -> int:
                           "reloads": 3, "area_warm": area_warm},
                 )  # fmt: skip
                 row["replicate"] = repeat
-                row["load_average_1min"] = os.getloadavg()[0]
+                row["load_average_1min"] = load_average()
                 run.add("import_runs", flat(row))
                 for table, sizes in row["tables"].items():
                     run.add(
@@ -2091,7 +2268,12 @@ def main() -> int:
         help="Total time the run may spend waiting for other work on the host to stop.",
     )
     parser.add_argument("--collection", default="1,16,64,256", help="Collection sizes (studies).")
-    parser.add_argument("--server", choices=("gunicorn", "flask"), default="gunicorn")
+    parser.add_argument(
+        "--server",
+        choices=("gunicorn", "waitress", "flask"),
+        default="waitress" if sys.platform == "win32" else "gunicorn",
+        help="gunicorn as in the Dockerfile; waitress where gunicorn does not run (Windows)",
+    )
     parser.add_argument(
         "--only", help="Comma-separated subset: import,cli,rest,concurrency,collection,signals"
     )

@@ -1,6 +1,5 @@
 """Regression tests for synthetic export size labels and the unmasked area query."""
 
-import os
 from pathlib import Path
 
 import numpy as np
@@ -45,7 +44,6 @@ def test_unmasked_vendor_field_with_acquisition_points(benchmark, vendor):
     np.testing.assert_allclose(actual, expected, rtol=1e-7, atol=1e-9)
 
 
-@pytest.mark.skipif(os.name != "posix", reason="process high-water measurement uses getrusage")
 def test_scaled_input_and_projected_waveform_roundtrip(tmp_path, benchmark):
     benchmark.write_inputs(tmp_path, [(12, 8)])
     for vendor in benchmark.VENDORS:

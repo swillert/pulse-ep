@@ -61,6 +61,10 @@ def peak_mib():
                     return int(line.split()[1]) / 1024
     except OSError:
         pass
+    if sys.platform == "win32":  # peak working set of this process
+        from benchmark_native import _windows_memory
+
+        return _windows_memory()[1]
     import resource
 
     peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss

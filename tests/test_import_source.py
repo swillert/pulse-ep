@@ -96,8 +96,12 @@ def test_zip_rejects_destination_symlink_to_outside(tmp_path):
     outside.mkdir()
     try:
         (destination / "sub").symlink_to(outside, target_is_directory=True)
-    except OSError as exc:  # Windows without the right to create symbolic links
-        pytest.skip(f"this account cannot create a symbolic link: {exc}")
+    except OSError:
+        # Windows without the right to create symbolic links: a directory
+        # junction leads out of the destination in the same way and needs no right.
+        import _winapi
+
+        _winapi.CreateJunction(str(outside), str(destination / "sub"))
     archive = tmp_path / "unsafe.zip"
     with zipfile.ZipFile(archive, "w") as zf:
         zf.writestr("sub/escaped.txt", "unsafe")

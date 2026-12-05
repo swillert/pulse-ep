@@ -33,6 +33,7 @@ import json
 import os
 import secrets
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -101,6 +102,47 @@ def env_values(database_url: str, waveform_dir: str, drop_dir: str, mcp_enabled:
     }
 
 
+def acl_entries(path: Path) -> list[str]:
+    """Access-control entries of a file on Windows, as ``icacls`` lists them."""
+    listed = subprocess.run(["icacls", str(path)], capture_output=True, text=True, check=True)
+    entries = []
+    for line in listed.stdout.splitlines():
+        if not line.strip():
+            break  # the entries end at the first empty line; a summary follows
+        entries.append(line.replace(str(path), "", 1).strip() if not entries else line.strip())
+    return entries
+
+
+def _windows_account() -> str:
+    return subprocess.run(["whoami"], capture_output=True, text=True, check=True).stdout.strip()
+
+
+def is_private(path: Path) -> bool:
+    """Whether only the owner can read the file: mode 600, or one entry for the account."""
+    if os.name != "nt":
+        return not path.stat().st_mode & 0o077
+    entries = acl_entries(path)
+    return len(entries) == 1 and entries[0].lower().startswith(_windows_account().lower() + ":")
+
+
+def make_private(path: Path) -> str:
+    """Restrict a file to its owner and say how: mode 600, or a single access-control entry.
+
+    Windows has no file modes. There inheritance from the folder is removed and
+    the current account is the only one granted access (``icacls``).
+    """
+    if os.name != "nt":
+        path.chmod(0o600)
+        return "mode 600"
+    subprocess.run(
+        ["icacls", str(path), "/inheritance:r", "/grant:r", f"{_windows_account()}:F"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return "access for the current account only"
+
+
 def write_env(path: Path, values: dict, ask: Asker) -> tuple[bool, dict]:
     """Write ``.env``, or keep the existing one.
 
@@ -119,9 +161,9 @@ def write_env(path: Path, values: dict, ask: Asker) -> tuple[bool, dict]:
             print(f"  keeping {path} ({len(existing)} settings)")
             # Persist absent keys as well: returning generated defaults only
             # in memory would leave the next server process unconfigured.
-            if path.stat().st_mode & 0o077:
-                path.chmod(0o600)
-                print(f"  tightened {path} to mode 600 (it holds the JWT secret)")
+            if not is_private(path):
+                how = make_private(path)
+                print(f"  tightened {path} to {how} (it holds the JWT secret)")
             additions = {key: value for key, value in values.items() if key not in existing}
             if additions:
                 for key, value in additions.items():
@@ -129,19 +171,19 @@ def write_env(path: Path, values: dict, ask: Asker) -> tuple[bool, dict]:
                 print(f"  added missing settings: {', '.join(additions)}")
             return False, {**values, **existing}
         shutil.copy(path, path.with_suffix(".env.bak"))
-        path.with_suffix(".env.bak").chmod(0o600)
+        make_private(path.with_suffix(".env.bak"))
         print(f"  previous file kept as {path.with_suffix('.env.bak')}")
 
     path.parent.mkdir(parents=True, exist_ok=True)
     path.touch(mode=0o600)
-    path.chmod(0o600)
+    how = make_private(path)
     path.write_text(
         "# Written by pulse-ep-init; see docs/getting-started/configuration.md.\n",
         encoding="utf-8",
     )
     for key, value in values.items():
         set_key(str(path), key, str(value), quote_mode="always")
-    print(f"  wrote {path} (mode 600)")
+    print(f"  wrote {path} ({how})")
     return True, values
 
 

@@ -66,12 +66,12 @@ def test_area_variants_cover_three_methods_with_and_without_mask(bench):
     assert all(c["json"]["map_id"] == 9 for c in area)
 
 
-@pytest.mark.skipif(not sys.platform.startswith("linux"), reason="reads /proc/self/status")
 def test_a_fresh_process_does_not_report_its_parent_s_peak(tmp_path):
     """A parent that has touched 300 MiB starts the probe; the probe's own mark stays small.
 
     ``ru_maxrss`` is reported beside it: on Linux it carries the parent's mark over,
-    which is why the benchmark does not use it.
+    which is why the benchmark does not use it there. Windows reports the working
+    set of the new process, macOS its own ``ru_maxrss``.
     """
     parent = tmp_path / "parent.py"
     parent.write_text(
@@ -87,16 +87,14 @@ def test_a_fresh_process_does_not_report_its_parent_s_peak(tmp_path):
         [sys.executable, str(parent), str(SCRIPT)], capture_output=True, text=True, check=True
     ).stdout
     probe = json.loads(out.splitlines()[-1])
-    assert probe["source"] == "/proc/self/status"
+    expected = {"linux": "/proc/self/status", "win32": "GetProcessMemoryInfo"}
+    assert probe["source"] == expected.get(sys.platform, "getrusage")
     assert probe["hwm_mib"] < 100, probe
-    assert probe["rss_mib"] <= probe["hwm_mib"]
-    assert probe["ru_maxrss_mib"] >= probe["hwm_mib"]
+    assert 0 < probe["rss_mib"] <= probe["hwm_mib"] + 1
+    if sys.platform != "win32":
+        assert probe["ru_maxrss_mib"] >= probe["hwm_mib"]
 
 
-@pytest.mark.skipif(
-    not sys.platform.startswith("linux"),
-    reason="the benchmark records host load from /proc/stat and memory from /proc/self/status",
-)
 @pytest.mark.skipif(
     not os.getenv("PULSE_EP_TEST_DATABASE_URL"), reason="PULSE_EP_TEST_DATABASE_URL is not set"
 )

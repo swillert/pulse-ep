@@ -28,7 +28,7 @@ def signing_key(monkeypatch):
     from pulse_ep.server.app import _signing_key
 
     monkeypatch.delenv("SERVER_SOFTWARE", raising=False)
-    for module in ("uwsgi", "mod_wsgi"):
+    for module in ("uwsgi", "mod_wsgi", "waitress"):
         monkeypatch.delitem(sys.modules, module, raising=False)
     return _signing_key
 
@@ -40,7 +40,7 @@ def test_gunicorn_worker_without_a_key_does_not_load(signing_key, monkeypatch, c
         signing_key(configured)
 
 
-@pytest.mark.parametrize("module", ["uwsgi", "mod_wsgi"])
+@pytest.mark.parametrize("module", ["uwsgi", "mod_wsgi", "waitress"])
 def test_other_multiprocess_servers_are_recognised_by_their_module(
     signing_key, monkeypatch, module
 ):
@@ -79,10 +79,12 @@ def test_env_example_ships_no_key_and_registration_off():
     assert values["PULSE_EP_MCP_ENABLED"] == "0"
 
 
-@pytest.mark.skipif(sys.platform == "win32", reason="gunicorn does not run on Windows")
-def test_two_gunicorn_workers_without_a_key_refuse_to_start(tmp_path):
-    """The real runner, the Docker image's worker count, no key: exit, with the reason."""
-    pytest.importorskip("gunicorn")
+def test_the_production_server_without_a_key_refuses_to_start(tmp_path):
+    """The real runners, no key: exit, with the reason.
+
+    gunicorn with the Docker image's worker count where it runs (not on
+    Windows), and waitress, the server documented for Windows, everywhere.
+    """
     pytest.importorskip("flask_jwt_extended")
     env = {
         key: value
@@ -94,23 +96,26 @@ def test_two_gunicorn_workers_without_a_key_refuse_to_start(tmp_path):
         PULSE_EP_CONFIG=str(tmp_path / "absent.ini"),
         PULSE_EP_REPORTS_DIR=str(tmp_path / "reports"),
     )
-    result = subprocess.run(
-        [
-            sys.executable,
-            "-m",
-            "gunicorn",
+    commands = {"waitress": ["--listen=127.0.0.1:0", "pulse_ep.server.app:app"]}
+    if sys.platform != "win32":
+        commands["gunicorn"] = [
             "--bind",
             "127.0.0.1:0",
             "--workers",
             "2",
             "pulse_ep.server.app:app",
-        ],
-        cwd=tmp_path,
-        env=env,
-        capture_output=True,
-        text=True,
-        timeout=90,
-    )
-    assert result.returncode != 0
-    assert "PULSE_EP_JWT_SECRET_KEY is not set" in result.stderr
-    assert "Worker failed to boot" in result.stderr
+        ]
+    for server, arguments in commands.items():
+        result = subprocess.run(
+            [sys.executable, "-m", server, *arguments],
+            cwd=tmp_path,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=90,
+        )
+        assert result.returncode != 0, server
+        assert "PULSE_EP_JWT_SECRET_KEY is not set" in result.stderr, server
+        assert f"served by {server}" in result.stderr, server
+        if server == "gunicorn":
+            assert "Worker failed to boot" in result.stderr

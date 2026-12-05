@@ -13,7 +13,15 @@ import sys
 
 import pytest
 
-from pulse_ep.cli.init import Asker, _read_env, env_values, mcp_client_config, write_env
+from pulse_ep.cli.init import (
+    Asker,
+    _read_env,
+    acl_entries,
+    env_values,
+    is_private,
+    mcp_client_config,
+    write_env,
+)
 
 
 def _values():
@@ -24,16 +32,23 @@ def _values():
     }
 
 
-@pytest.mark.skipif(sys.platform == "win32", reason="Windows has no POSIX file modes")
 def test_a_fresh_env_file_is_written_and_kept_private(tmp_path):
-    """It holds the JWT secret, so it is not world-readable."""
+    """It holds the JWT secret, so only its owner can read it.
+
+    POSIX: mode 600. Windows: no inherited entries, one entry for the account.
+    """
     path = tmp_path / ".env"
     written, effective = write_env(path, _values(), Asker(interactive=False))
 
     assert written is True
     assert effective == _values()
     assert _read_env(path) == _values()
-    assert stat.S_IMODE(path.stat().st_mode) == 0o600
+    assert is_private(path)
+    if sys.platform == "win32":
+        (entry,) = acl_entries(path)
+        assert entry.endswith(":(F)")
+    else:
+        assert stat.S_IMODE(path.stat().st_mode) == 0o600
 
 
 def test_an_existing_file_is_kept_and_its_settings_win(tmp_path):

@@ -74,6 +74,7 @@ server = [
     "Flask-JWT-Extended>=4.7,<5",
     "bcrypt>=4.2,<5",
     "gunicorn>=23.0,<24",
+    "waitress>=3.0,<4; sys_platform == 'win32'",  # gunicorn does not run on Windows
 ]
 sevenzip = [
     "py7zr>=0.21,<2",   # CARTO exports are often 7-Zip archives named .zip
@@ -90,6 +91,7 @@ dev = [
     "pytest>=8.0,<9",
     "pytest-cov>=5.0,<6",
     "PyYAML>=6.0,<7",    # tests/test_release_metadata.py reads CITATION.cff
+    "waitress>=3.0,<4",  # tests/test_signing_key.py starts it on every platform
     "ruff==0.16.6",      # exact: a formatter's output changes between versions
     "mypy>=1.10,<2",
 ]
