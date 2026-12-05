@@ -2,66 +2,66 @@
 
 | Quantity | 962 vertices | 3,970 vertices | 16,130 vertices | 65,026 vertices |
 | --- | ---: | ---: | ---: | ---: |
-| Decode, s, median (min-max), n=5 | 0.047 (0.042-0.058) | 0.157 (0.151-0.186) | 0.666 (0.646-0.686) | 2.613 (2.580-2.907) |
-| Write to PostgreSQL, s | 0.090 (0.082-0.137) | 0.327 (0.274-0.396) | 1.289 (1.179-1.443) | 5.129 (4.922-5.234) |
-| Import = decode + write, s | 0.137 (0.126-0.195) | 0.507 (0.425-0.546) | 1.935 (1.865-2.126) | 7.750 (7.502-8.141) |
-| Import command, whole process, s, n=3 | 2.43 (2.39-2.46) | 2.82 (2.76-2.87) | 4.15 (4.13-4.18) | 9.48 (9.35-9.72) |
-| Resident memory before import, MiB | 361 | 361 | 362 | 366 |
-| Peak resident memory after import, MiB | 366 | 378 | 425 | 595 |
-| Peak above pre-import memory, MiB | 5.7 (5.7-5.8) | 17.4 (17.0-17.5) | 63.0 (62.7-63.8) | 229.0 (227.8-231.6) |
-| Import command, peak resident memory, MiB | 366 | 372 | 419 | 600 |
+| Decode, s, median (min-max), n=5 | 0.022 (0.021-0.023) | 0.073 (0.071-0.077) | 0.287 (0.282-0.293) | 1.190 (1.165-1.200) |
+| Write to PostgreSQL, s | 0.051 (0.050-0.057) | 0.161 (0.157-0.183) | 0.739 (0.681-1.003) | 2.808 (2.740-2.929) |
+| Import = decode + write, s | 0.072 (0.071-0.080) | 0.235 (0.230-0.254) | 1.033 (0.963-1.290) | 3.998 (3.939-4.109) |
+| Import command, whole process, s, n=3 | 1.50 (1.49-1.50) | 1.71 (1.67-1.76) | 2.40 (2.34-2.44) | 5.14 (5.04-5.18) |
+| Resident memory before import, MiB | 360 | 360 | 361 | 366 |
+| Peak resident memory after import, MiB | 366 | 378 | 424 | 595 |
+| Peak above pre-import memory, MiB | 5.8 (5.8-5.8) | 17.3 (16.8-17.4) | 62.7 (62.6-62.8) | 229.2 (228.3-230.9) |
+| Import command, peak resident memory, MiB | 365 | 372 | 418 | 598 |
 | Relation growth, bytes (independent databases) | 319,488 | 778,240 | 2,613,248 | 10,035,200 |
-| Relation growth, import command, bytes | 401,408 | 917,504 | 3,055,616 | 11,665,408 |
+| Relation growth, import command, bytes | 401,408 | 917,504 | 3,055,616 | 11,665,408, 11,689,984 |
 | Database size growth, bytes | 319,488 | 778,240 | 2,613,248 | 10,035,200 |
-| Reload map with points from database, ms | 13 (13-21) | 75 (69-102) | 230 (217-288) | 1,005 (982-1,073) |
-| Area on decoded arrays, first call, ms | 5.0 (4.8-6.9) | 6.6 (5.7-8.5) | 10.0 (9.5-11.8) | 26.3 (25.0-27.3) |
-| Area on decoded arrays, warm, ms (p5-p95) | 1.5 (1.4-2.1) | 2.4 (2.3-3.5) | 6.4 (6.0-7.4) | 23.1 (21.7-28.0) |
-| Area with 5 mm mask on decoded arrays, warm, ms (p5-p95) | 2.2 (2.0-2.9) | 4.6 (4.4-5.8) | 15.7 (14.9-18.6) | 66.7 (60.3-79.0) |
-| REST study list, ms, warm median (p5-p95) | 1.8 (1.7-2.2) | 1.6 (1.5-1.9) | 1.8 (1.7-1.8) | 1.8 (1.6-1.9) |
-| REST map list | 3.0 (2.9-3.7) | 3.3 (3.0-4.4) | 3.4 (3.1-4.7) | 3.4 (3.3-3.6) |
-| REST point page (500 points) | 15 (13-27) | 43 (39-87) | 177 (150-250) | 691 (599-787) |
-| REST raw map, mesh and fields | 36 (31-73) | 148 (112-211) | 599 (503-638) | 2,401 (2,203-2,511) |
-| REST raw map, all components | 54 (40-100) | 188 (142-250) | 740 (672-863) | 2,900 (2,682-3,099) |
+| Reload map with points from database, ms | 8 (8-8) | 45 (44-46) | 137 (130-162) | 552 (546-570) |
+| Area on decoded arrays, first call, ms | 3.4 (3.2-3.6) | 3.9 (3.8-7.8) | 6.4 (6.3-14.9) | 15.1 (15.0-33.4) |
+| Area on decoded arrays, warm, ms (p5-p95) | 0.6 (0.6-0.8) | 1.2 (1.1-1.3) | 3.3 (3.2-4.3) | 12.2 (11.7-14.1) |
+| Area with 5 mm mask on decoded arrays, warm, ms (p5-p95) | 1.0 (0.9-1.1) | 2.5 (2.5-2.7) | 8.9 (8.8-11.0) | 36.6 (36.2-37.5) |
+| REST study list, ms, warm median (p5-p95) | 1.6 (1.6-1.8) | 1.7 (1.6-1.8) | 1.6 (1.6-1.8) | 1.6 (1.5-1.9) |
+| REST map list | 2.5 (2.4-2.8) | 2.5 (2.4-2.6) | 2.6 (2.5-2.8) | 2.8 (2.7-3.0) |
+| REST point page (500 points) | 8 (8-19) | 24 (23-61) | 96 (90-143) | 396 (347-407) |
+| REST raw map, mesh and fields | 18 (18-40) | 66 (64-109) | 323 (278-337) | 1,266 (1,212-1,323) |
+| REST raw map, all components | 23 (22-58) | 82 (77-121) | 394 (390-403) | 1,579 (1,491-1,623) |
 | - timed requests, n | 30 | 30 | 30 | 30 |
 | - response, KiB | 243 | 1,022 | 4,221 | 17,267 |
-| REST OpenEP export | 33 (31-71) | 135 (110-209) | 572 (516-669) | 2,242 (2,144-2,418) |
-| REST area, triangle mean, no mask | 19 (15-31) | 66 (49-100) | 248 (192-321) | 982 (906-1,126) |
-| REST area, triangle mean, 5 mm mask | 19 (16-34) | 55 (50-117) | 259 (205-329) | 1,029 (953-1,123) |
-| - first request after server start, ms | 61 | 129 | 278 | 1,074 |
+| REST OpenEP export | 19 (18-41) | 63 (60-102) | 297 (294-306) | 1,213 (1,196-1,238) |
+| REST area, triangle mean, no mask | 10 (9-23) | 28 (27-65) | 118 (108-162) | 545 (508-579) |
+| REST area, triangle mean, 5 mm mask | 10 (10-18) | 30 (28-67) | 127 (116-170) | 569 (532-593) |
+| - first request after server start, ms | 37 | 58 | 166 | 597 |
 | - timed requests, n | 30 | 30 | 30 | 30 |
-| Server resident memory after the area series, MiB (sum of 3 processes) | 779 | 787 | 819 | 888 |
-| Server worker peak after the raw-map series, MiB | 383 | 398 | 453 | 660 |
+| Server resident memory after the area series, MiB (sum of 3 processes) | 780 | 787 | 818 | 891 |
+| Server worker peak after the raw-map series, MiB | 384 | 397 | 453 | 659 |
 
 ### EnSite X
 
 | Quantity | 962 vertices | 3,970 vertices | 16,130 vertices | 65,026 vertices |
 | --- | ---: | ---: | ---: | ---: |
-| Decode, s, median (min-max), n=5 | 0.009 (0.008-0.012) | 0.017 (0.017-0.027) | 0.053 (0.049-0.065) | 0.204 (0.183-0.255) |
-| Write to PostgreSQL, s | 0.061 (0.057-0.070) | 0.193 (0.178-0.202) | 0.791 (0.708-0.886) | 3.025 (2.999-3.230) |
-| Import = decode + write, s | 0.071 (0.066-0.082) | 0.210 (0.195-0.224) | 0.846 (0.771-0.935) | 3.212 (3.201-3.485) |
-| Import command, whole process, s, n=3 | 2.37 (2.32-2.40) | 2.60 (2.58-2.64) | 3.17 (3.06-3.20) | 5.42 (5.41-5.65) |
-| Resident memory before import, MiB | 361 | 361 | 361 | 361 |
-| Peak resident memory after import, MiB | 364 | 371 | 396 | 494 |
-| Peak above pre-import memory, MiB | 3.3 (3.3-3.4) | 9.9 (9.6-10.0) | 34.8 (34.1-35.0) | 133.5 (132.7-134.7) |
-| Import command, peak resident memory, MiB | 363 | 368 | 390 | 488 |
+| Decode, s, median (min-max), n=5 | 0.005 (0.005-0.005) | 0.009 (0.009-0.011) | 0.026 (0.025-0.031) | 0.097 (0.094-0.102) |
+| Write to PostgreSQL, s | 0.036 (0.034-0.039) | 0.101 (0.099-0.115) | 0.382 (0.368-0.484) | 1.685 (1.633-1.784) |
+| Import = decode + write, s | 0.041 (0.039-0.044) | 0.109 (0.108-0.125) | 0.408 (0.394-0.514) | 1.778 (1.727-1.886) |
+| Import command, whole process, s, n=3 | 1.53 (1.47-1.54) | 1.57 (1.55-1.68) | 1.86 (1.81-2.02) | 3.18 (3.16-3.37) |
+| Resident memory before import, MiB | 360 | 360 | 360 | 360 |
+| Peak resident memory after import, MiB | 363 | 370 | 395 | 493 |
+| Peak above pre-import memory, MiB | 3.3 (3.3-3.3) | 9.9 (9.1-9.9) | 34.5 (33.7-34.7) | 133.4 (132.9-133.5) |
+| Import command, peak resident memory, MiB | 362 | 365 | 388 | 487 |
 | Relation growth, bytes (independent databases) | 262,144 | 483,328 | 1,417,216 | 5,513,216 |
-| Relation growth, import command, bytes | 262,144 | 483,328 | 1,417,216 | 5,513,216 |
+| Relation growth, import command, bytes | 262,144 | 483,328 | 1,417,216 | 5,513,216, 5,529,600 |
 | Database size growth, bytes | 262,144 | 483,328 | 1,417,216 | 5,513,216 |
-| Reload map with points from database, ms | 9 (8-14) | 51 (49-57) | 115 (113-124) | 571 (548-687) |
-| Area on decoded arrays, first call, ms | 5.2 (4.8-5.3) | 6.1 (5.6-7.2) | 9.7 (9.5-11.4) | 29.8 (26.3-35.2) |
-| Area on decoded arrays, warm, ms (p5-p95) | 1.5 (1.4-1.7) | 2.5 (2.3-3.0) | 6.2 (6.0-8.1) | 23.1 (21.5-28.4) |
-| Area with 5 mm mask on decoded arrays, warm, ms (p5-p95) | 2.3 (2.1-2.8) | 4.8 (4.6-5.6) | 15.9 (15.1-18.5) | 65.2 (62.9-72.5) |
-| REST study list, ms, warm median (p5-p95) | 1.8 (1.7-1.9) | 1.7 (1.7-1.8) | 1.8 (1.7-1.9) | 2.1 (1.9-2.9) |
-| REST map list | 3.3 (3.0-4.3) | 3.3 (3.0-4.0) | 3.7 (3.1-5.0) | 4.2 (3.5-5.1) |
-| REST point page (500 points) | 10 (9-23) | 28 (24-79) | 100 (84-172) | 418 (335-483) |
-| REST raw map, mesh and fields | 21 (19-37) | 73 (67-139) | 348 (305-403) | 1,417 (1,289-1,563) |
-| REST raw map, all components | 33 (27-64) | 105 (87-159) | 454 (404-547) | 1,809 (1,683-1,981) |
+| Reload map with points from database, ms | 6 (5-6) | 35 (34-35) | 63 (61-67) | 335 (321-348) |
+| Area on decoded arrays, first call, ms | 3.2 (3.2-4.5) | 4.0 (3.8-4.2) | 6.2 (6.0-6.4) | 15.4 (15.0-16.0) |
+| Area on decoded arrays, warm, ms (p5-p95) | 0.7 (0.6-0.8) | 1.2 (1.1-1.3) | 3.3 (3.2-3.5) | 12.2 (11.8-13.4) |
+| Area with 5 mm mask on decoded arrays, warm, ms (p5-p95) | 1.0 (0.9-1.2) | 2.6 (2.5-2.7) | 9.1 (8.9-9.3) | 37.7 (37.1-38.8) |
+| REST study list, ms, warm median (p5-p95) | 1.6 (1.5-1.8) | 1.6 (1.5-1.7) | 1.6 (1.5-1.8) | 1.6 (1.5-1.8) |
+| REST map list | 2.5 (2.4-2.6) | 2.5 (2.4-2.6) | 2.5 (2.5-2.9) | 2.7 (2.6-2.9) |
+| REST point page (500 points) | 6 (6-16) | 15 (14-52) | 50 (47-96) | 241 (181-253) |
+| REST raw map, mesh and fields | 12 (11-21) | 39 (37-78) | 198 (158-204) | 758 (722-823) |
+| REST raw map, all components | 16 (15-36) | 52 (50-93) | 251 (212-262) | 1,016 (957-1,044) |
 | - timed requests, n | 30 | 30 | 30 | 30 |
 | - response, KiB | 123 | 521 | 2,167 | 8,924 |
-| REST OpenEP export | 30 (26-44) | 113 (85-171) | 445 (390-525) | 1,772 (1,658-2,007) |
-| REST area, triangle mean, no mask | 12 (11-24) | 35 (31-80) | 148 (117-210) | 620 (564-707) |
-| REST area, triangle mean, 5 mm mask | 13 (11-29) | 42 (36-92) | 161 (124-228) | 641 (604-728) |
-| - first request after server start, ms | 72 | 88 | 232 | 714 |
+| REST OpenEP export | 15 (15-24) | 47 (46-88) | 233 (188-245) | 944 (889-989) |
+| REST area, triangle mean, no mask | 7 (7-20) | 18 (17-54) | 68 (64-112) | 350 (307-361) |
+| REST area, triangle mean, 5 mm mask | 8 (7-18) | 20 (19-58) | 74 (71-117) | 374 (334-388) |
+| - first request after server start, ms | 39 | 49 | 120 | 413 |
 | - timed requests, n | 30 | 30 | 30 | 30 |
-| Server resident memory after the area series, MiB (sum of 3 processes) | 779 | 785 | 804 | 853 |
-| Server worker peak after the raw-map series, MiB | 382 | 391 | 427 | 562 |
+| Server resident memory after the area series, MiB (sum of 3 processes) | 779 | 785 | 808 | 848 |
+| Server worker peak after the raw-map series, MiB | 382 | 388 | 426 | 560 |

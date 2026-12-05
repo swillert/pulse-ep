@@ -1,23 +1,23 @@
 {
-  "run_id": "a9232c28",
+  "run_id": "a5b159d5",
   "mode": "full",
   "host": {
-    "cpu_model": "AMD EPYC 7343 16-Core Processor",
-    "logical_cpus": 16,
-    "memory_gib": 15.109272003173828,
+    "cpu_model": "AMD Ryzen 9 9950X3D 16-Core Processor",
+    "logical_cpus": 32,
+    "memory_gib": 30.135906219482422,
     "machine": "x86_64",
-    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
     "os_release": "Ubuntu 26.04.1 LTS",
     "virtualisation": "hypervisor flag set"
   },
   "python": "3.14.4",
-  "python_executable": "/home/sw/softx-r1/venv/bin/python",
+  "python_executable": "/home/sw/pulse-bench/venv/bin/python",
   "postgresql": {
-    "version": "PostgreSQL 16.14 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+    "version": "PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
     "host": "127.0.0.1",
     "same_host_as_application": true,
     "settings": {
-      "server_version": "16.14",
+      "server_version": "16.16",
       "shared_buffers": "128MB",
       "fsync": "on",
       "synchronous_commit": "on",
@@ -43,7 +43,7 @@
       "-m",
       "gunicorn",
       "--bind",
-      "127.0.0.1:42617",
+      "127.0.0.1:47075",
       "--workers",
       "2",
       "--threads",
@@ -59,22 +59,22 @@
     "OMP_NUM_THREADS": "1"
   },
   "source": {
-    "checkout": "/home/sw/softx-r2/pulse-ep",
-    "git_commit": "460692eddbf5e14e78f8c5ad512f6e9ff77ffe50",
-    "git_branch": "main",
+    "checkout": "/home/sw/pulse-bench/pulse-ep",
+    "git_commit": "4a1f3d3881ceba0254cc8564927c2a6615e35bad",
+    "git_branch": "HEAD",
     "git_status_src": "",
     "benchmark_sha256": "60040feeb5b62853ed307284eab800aa352fd91903534415e221a1f59d33ecf7",
-    "pulse_ep_location": "/home/sw/softx-r2/pulse-ep/src/pulse_ep",
+    "pulse_ep_location": "/home/sw/pulse-bench/pulse-ep/src/pulse_ep",
     "pulse_ep_python_files": 78,
     "pulse_ep_source_sha256": "8cf0b863ddefbf13b3cf7fac93dea41336f07be2bcd09444d9c78888f48cfa09",
     "libraries": {
       "pulse-ep": "0.7.2",
       "numpy": "2.5.5",
       "scipy": "1.18.1",
-      "pyvista": "0.49.2",
+      "pyvista": "0.49.3",
       "vtk": "9.7.2",
-      "lxml": "6.1.3",
-      "SQLAlchemy": "2.0.57",
+      "lxml": "6.2.1",
+      "SQLAlchemy": "2.0.59",
       "psycopg2-binary": "2.9.13",
       "alembic": "1.20.1",
       "pyarrow": "25.0.1",
@@ -84,38 +84,38 @@
       "gunicorn": "23.0.0",
       "waitress": "3.0.2"
     },
-    "host_cpu_busy_fraction": 0.067,
+    "host_cpu_busy_fraction": 0.028,
     "fixture_generator": {
       "ok": true,
-      "generator_rss_mib": 413.515625,
-      "generator_hwm_mib": 477.55859375,
-      "generator_ru_maxrss_mib": 477.55859375,
+      "generator_rss_mib": 411.5546875,
+      "generator_hwm_mib": 476.12109375,
+      "generator_ru_maxrss_mib": 476.12109375,
       "generator_source": "/proc/self/status",
-      "host_cpu_busy_fraction": 0.066
+      "host_cpu_busy_fraction": 0.032
     }
   },
-  "duration_s": 1910.7,
+  "duration_s": 1198.3,
   "waited_for_quiet_host_s": 0.0,
   "phase_duration_s": {
-    "setup": 16.3,
-    "import": 291.4,
-    "cli": 114.5,
-    "rest": 1136.0,
-    "concurrency": 64.5,
-    "collection": 158.2,
-    "signals": 129.4
+    "setup": 9.5,
+    "import": 180.3,
+    "cli": 72.8,
+    "rest": 692.3,
+    "concurrency": 43.0,
+    "collection": 111.1,
+    "signals": 88.9
   },
   "load_average_1min_at_phase_end": {
-    "start": 0.07,
-    "setup": 0.28,
-    "import": 0.94,
-    "cli": 1.02,
-    "rest": 1.05,
-    "concurrency": 1.36,
-    "collection": 0.92,
-    "signals": 1.07
+    "start": 0.22,
+    "setup": 0.34,
+    "import": 0.9,
+    "cli": 0.94,
+    "rest": 1.17,
+    "concurrency": 1.51,
+    "collection": 1.19,
+    "signals": 0.78
   },
-  "started_utc": "2026-12-05T19:03:48Z",
+  "started_utc": "2026-12-05T20:45:43Z",
   "design": {
     "tiers_resolution_points": [
       [

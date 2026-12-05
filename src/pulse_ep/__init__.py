@@ -19,7 +19,7 @@ For deeper access, use :mod:`pulse_ep.core` directly.
 
 from __future__ import annotations
 
-__version__ = "0.7.2"
+__version__ = "0.7.3"
 
 from pulse_ep._streams import tolerant_text_streams as _tolerant_text_streams
 from pulse_ep.core.database import get_db_session

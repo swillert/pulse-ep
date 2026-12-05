@@ -6,6 +6,37 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.7.3] — 2026-12-05
+
+The source of this release is that of 0.7.2 with the version number changed:
+no file under `src/`, `tools/`, `tests/` or `examples/` differs otherwise, and
+no table or column changes. The release replaces the archived benchmark run
+and adds a second run on the Windows workstation.
+
+### Changed
+
+- `publication/performance/` holds a new run of `tools/benchmark_native.py`
+  (`a5b159d5`), made with the source of tag `v0.7.2` on another host: an AMD
+  Ryzen 9 9950X3D workstation, Ubuntu 26.04 under WSL 2, PostgreSQL 16.16 in a
+  container, gunicorn with two workers as before. The run archived with 0.7.2
+  (`a9232c28`) came from a virtual machine on which other work had disturbed
+  earlier runs of the same day; on the new host no measurement started with
+  more than 0.016 of the processors busy. Most times are about half those of
+  the earlier run. The README there describes host and run.
+- `publication/windows_workstation/` describes a run at tag `v0.7.2` on the
+  Windows workstation: the suite (919 tests, none skipped), the documented
+  example, the R client, the MATLAB toolbox tests, OpenEP, the container image
+  and, for the first time on Windows, the ParaView source plugin (ParaView
+  6.2.1 with Microsoft MPI).
+- The other results under `publication/` are those of 0.7.2 and name that
+  version and the commit of their source tree.
+
+### Known limits
+
+Those of 0.7.2. The ParaView plugin has now been loaded on Windows; the check
+there covers the two synthetic maps (vertex and triangle counts, rendering),
+not the scalar values.
+
 ## [0.7.2] — 2026-12-05
 
 No test of the suite is skipped on Windows any more. What made tests skip

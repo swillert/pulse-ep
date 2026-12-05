@@ -2,7 +2,7 @@
 
 For whoever puts a pulse-ep service where more than one person can reach it.
 Each item says what to set or do, how to check it, and what the software does
-**not** do for you. The statements describe release 0.7.2 as its code behaves;
+**not** do for you. The statements describe release 0.7.3 as its code behaves;
 where a protection is absent, the item says so.
 
 In the commands, `$URL` is the address users will type, and `$TOKEN` is an

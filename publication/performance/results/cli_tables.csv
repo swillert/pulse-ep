@@ -199,9 +199,9 @@ ensite,65026,2,attribute_metadata,0,0,0,0,0
 ensite,65026,2,colormaps,0,0,0,0,0
 ensite,65026,2,ep_map_points,0,0,0,0,0
 ensite,65026,2,epmap_attributes,32768,8192,24576,0,1
-ensite,65026,2,epmaps,2662400,8192,24576,2629632,1
+ensite,65026,2,epmaps,2670592,8192,24576,2637824,1
 ensite,65026,2,import_jobs,0,0,0,0,0
-ensite,65026,2,measurement_points,2785280,2400256,360448,24576,4096
+ensite,65026,2,measurement_points,2793472,2400256,360448,32768,4096
 ensite,65026,2,placed_points,0,0,0,0,0
 ensite,65026,2,reports,0,0,0,0,0
 ensite,65026,2,studies,32768,8192,24576,0,1
@@ -288,11 +288,11 @@ ensite,16130,3,waveforms,0,0,0,0,0
 carto,65026,3,alembic_version,0,0,0,0,0
 carto,65026,3,attribute_metadata,0,0,0,0,0
 carto,65026,3,colormaps,0,0,0,0,0
-carto,65026,3,ep_map_points,1630208,1245184,360448,24576,4096
+carto,65026,3,ep_map_points,1638400,1245184,360448,32768,4096
 carto,65026,3,epmap_attributes,32768,8192,24576,0,1
-carto,65026,3,epmaps,6225920,8192,24576,6193152,1
+carto,65026,3,epmaps,6234112,8192,24576,6201344,1
 carto,65026,3,import_jobs,0,0,0,0,0
-carto,65026,3,measurement_points,3743744,3358720,360448,24576,4096
+carto,65026,3,measurement_points,3751936,3358720,360448,32768,4096
 carto,65026,3,placed_points,0,0,0,0,0
 carto,65026,3,reports,0,0,0,0,0
 carto,65026,3,studies,32768,8192,24576,0,1

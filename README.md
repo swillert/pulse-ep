@@ -95,10 +95,10 @@ Releases are tags of the [GitHub repository](https://github.com/swillert/pulse-e
 and are archived on Zenodo under the concept DOI
 [10.5281/zenodo.20263542](https://doi.org/10.5281/zenodo.20263542). There is
 no package on PyPI: `pip install pulse-ep` does not install this software.
-Install release 0.7.2 from its tag:
+Install release 0.7.3 from its tag:
 
 ```bash
-git clone --branch v0.7.2 https://github.com/swillert/pulse-ep.git
+git clone --branch v0.7.3 https://github.com/swillert/pulse-ep.git
 cd pulse-ep
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[all]"
@@ -340,7 +340,7 @@ you used:
 
 > Willert, S., Frank, D., & Lian, E. *pulse-ep: An open-source platform for
 > programmatic access to multivendor electroanatomical mapping data.*
-> Version 0.7.2. Zenodo. <https://doi.org/10.5281/zenodo.20263542>
+> Version 0.7.3. Zenodo. <https://doi.org/10.5281/zenodo.20263542>
 
 The DOI above is the [concept DOI](https://doi.org/10.5281/zenodo.20263542):
 it groups all releases and resolves to the latest archived version. Each
