@@ -171,7 +171,7 @@ def fig_cross_vendor_delta(maps: dict, out: Path) -> Path:
     result = compare_maps(a, b, "voltage_bipolar", metric="euclidean")
     delta = np.asarray(result.delta, float)
     limit = float(np.nanmax(np.abs(delta))) or 1.0
-    print(f"  cross-vendor residual: max |Δ| = {limit:.2e} mV")
+    print(f"  cross-vendor residual: max |difference| = {limit:.2e} mV")
 
     path = out / "cross_vendor_delta.png"
     _render(

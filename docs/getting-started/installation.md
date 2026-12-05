@@ -25,7 +25,10 @@ installed the same way from the directory that contains `pyproject.toml`.
 Without `--branch`, the clone is the development state of `main`.
 
 These activation commands are for a POSIX shell. On Windows, activate the
-virtual environment with `.venv\Scripts\Activate.ps1` in PowerShell.
+virtual environment with `.venv\Scripts\Activate.ps1` in PowerShell. Where
+PowerShell refuses to run scripts (the default execution policy of a Windows
+client), use `.venv\Scripts\activate.bat` in `cmd`, or skip the activation and
+call `.venv\Scripts\python.exe` and the commands in `.venv\Scripts\` directly.
 On Windows the service runs with the development server (`pulse-ep-server`)
 only, because gunicorn does not run there, and the settings file does not get
 an owner-only file mode; see *Known limits* in the changelog.

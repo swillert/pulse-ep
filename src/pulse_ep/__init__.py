@@ -21,6 +21,7 @@ from __future__ import annotations
 
 __version__ = "0.7.0"
 
+from pulse_ep._streams import tolerant_text_streams as _tolerant_text_streams
 from pulse_ep.core.database import get_db_session
 from pulse_ep.core.epmap import EPMap
 from pulse_ep.core.importer import (
@@ -68,3 +69,5 @@ __all__ = [
     # Mesh parsing
     "read_carto_mesh",
 ]
+
+_tolerant_text_streams()

@@ -89,6 +89,7 @@ figures = [
 dev = [
     "pytest>=8.0,<9",
     "pytest-cov>=5.0,<6",
+    "PyYAML>=6.0,<7",    # tests/test_release_metadata.py reads CITATION.cff
     "ruff==0.16.6",      # exact: a formatter's output changes between versions
     "mypy>=1.10,<2",
 ]

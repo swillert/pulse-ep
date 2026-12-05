@@ -28,6 +28,15 @@ import sys
 from pulse_ep.core.roles import ROLES
 
 
+def read_password_line(stream) -> str:
+    """First line of ``stream`` without its line ending, LF or CR LF.
+
+    A pipe from PowerShell into ``docker compose exec`` ends the line with
+    CR LF; the carriage return is not part of the password.
+    """
+    return stream.readline().rstrip("\r\n")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="pulse-ep-create-user",
@@ -48,12 +57,12 @@ def main(argv: list[str] | None = None) -> int:
     group.add_argument(
         "--password-stdin",
         action="store_true",
-        help="Read password from stdin (newline-terminated)",
+        help="Read password from stdin (one line; the line ending, LF or CR LF, is removed)",
     )
     args = parser.parse_args(argv)
 
     if args.password_stdin:
-        password = sys.stdin.readline().rstrip("\n")
+        password = read_password_line(sys.stdin)
     elif args.password:
         password = args.password
     else:

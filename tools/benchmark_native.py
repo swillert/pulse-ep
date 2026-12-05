@@ -1858,7 +1858,7 @@ def summarise(rows: dict, environment: dict) -> dict:
             "wall_s": describe(r["wall_s"] for r in runs),
             "peak_rss_mib": describe(r["peak_rss_mib"] for r in runs),
             "rel_growth_bytes": {"n_databases": len(runs), "distinct_values": growth,
-                                 "median_mib": percentile(growth, 50) / mib},
+                                 "median_mib": percentile(sorted(r["rel_growth_bytes"] for r in runs), 50) / mib},
             "tables_total_bytes_replicate_1": {
                 t["table"]: t["total_bytes"]
                 for t in rows.get("cli_tables", [])

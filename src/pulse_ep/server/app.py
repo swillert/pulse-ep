@@ -1399,7 +1399,7 @@ def _build_report_excel(report_id):
         wb.save(filepath)
 
         _set_status("ready", {"excel_file": filename})
-        print(f"[report {report_id}] Done → {filepath}")
+        print(f"[report {report_id}] Done: {filepath}")
 
     except Exception as e:
         print(f"[report {report_id}] Failed: {e}")

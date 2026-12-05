@@ -94,7 +94,10 @@ def test_zip_rejects_destination_symlink_to_outside(tmp_path):
     destination.mkdir()
     outside = tmp_path / "outside"
     outside.mkdir()
-    (destination / "sub").symlink_to(outside, target_is_directory=True)
+    try:
+        (destination / "sub").symlink_to(outside, target_is_directory=True)
+    except OSError as exc:  # Windows without the right to create symbolic links
+        pytest.skip(f"this account cannot create a symbolic link: {exc}")
     archive = tmp_path / "unsafe.zip"
     with zipfile.ZipFile(archive, "w") as zf:
         zf.writestr("sub/escaped.txt", "unsafe")
