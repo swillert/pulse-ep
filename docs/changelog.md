@@ -6,6 +6,53 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.7.2] — unreleased
+
+No test of the suite is skipped on Windows any more. What made tests skip
+there was missing in the software, in the tools or in the test set-up, and is
+added. No table or column changes; nothing changes in what an import stores or
+in what an area, a comparison or an export returns.
+
+### Added
+
+- **A production server on Windows.** gunicorn does not run on Windows. The
+  `server` extra installs waitress there, and
+  `python -m waitress --listen=127.0.0.1:5000 --threads=8 pulse_ep.server.app:app`
+  starts the service. Under waitress the application refuses to load without a
+  configured signing key, as it does under gunicorn: waitress serves from one
+  process, and a key that ends with that process would end every session at
+  each restart.
+- **The settings file is private on Windows.** `pulse-ep-init` removes the
+  inherited access-control entries of `.env` and grants access to the current
+  account only (`icacls`), where POSIX systems get mode 600. An existing file
+  that others can read is tightened in the same way.
+- `tools/benchmark_native.py` and `tools/benchmark_scaling.py` run on Windows
+  and macOS: resident memory and its peak from `GetProcessMemoryInfo` on
+  Windows and from `proc_pidinfo` and `ru_maxrss` on macOS; processor time of
+  the host from `GetSystemTimes` and `host_statistics`; the import command is
+  measured through the process handle on Windows; the request series use
+  waitress where gunicorn does not run (`--server`). On Linux the measurement
+  is unchanged.
+
+### Changed
+
+- Tests: the two benchmark tests and the scaling test run on every platform;
+  the test of the settings file checks the access-control entry on Windows;
+  the start of the production server without a key is tested with gunicorn
+  and waitress (waitress alone on Windows); the ZIP test uses a directory
+  junction where the account may not create a symbolic link. The Windows
+  job of `.github/workflows/tests.yml` installs an off-screen renderer, so
+  the figure tests render there.
+- `waitress` is part of the `dev` extra.
+
+### Known limits
+
+Those of 0.7.1, with the Windows item changed: waitress is the production
+server there, and the settings file is restricted to the account. ParaView was
+not run on Windows. The load average does not exist on Windows; the benchmark
+records none there. On macOS the peak resident memory of another process (the
+server workers) is not available; the benchmark records the current value.
+
 ## [0.7.1] — 2026-12-05
 
 Corrections found by installing release 0.7.0 from its archive on a Windows 11

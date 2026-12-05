@@ -111,6 +111,9 @@ PULSE_EP_CORS_ORIGINS=https://app.example.com,https://staging.example.com
       workers — the application refuses to load without a key. gunicorn exits
       with `Worker failed to boot`, and the log states the reason. uWSGI and
       mod_wsgi are recognised in the same way; that path has not been run.
+    - Behind **waitress** — the server documented for Windows, one process —
+      the application also refuses to load without a key: a key that ends with
+      the process would end every session at each restart.
     - The development server **`pulse-ep-server`** is a single process. Without
       a key it warns and signs with a random key that ends at its restart.
 

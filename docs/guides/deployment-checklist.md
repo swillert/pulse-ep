@@ -81,14 +81,16 @@ TOKEN=$(curl -s -X POST "$URL/login_user" -H 'Content-Type: application/json' \
 ## 3. Signing key
 
 - [ ] **Set one generated `PULSE_EP_JWT_SECRET_KEY` for all server
-  processes.** `pulse-ep-init` writes one into `.env` (mode 600). By hand:
+  processes.** `pulse-ep-init` writes one into `.env` (mode 600; on Windows
+  access for the current account only). By hand:
   `python -c "import secrets; print(secrets.token_urlsafe(48))"`.
 
     What the software does: under gunicorn — the server of the Docker image —
     the application refuses to load when the key is missing, empty or one of
     the example values that earlier documentation showed; gunicorn exits with
     `Worker failed to boot` and the reason is in the log. The same check
-    applies under uWSGI and mod_wsgi; it has been run under gunicorn only.
+    applies under uWSGI and mod_wsgi, and under waitress, the server documented
+    for Windows. It has been run under gunicorn and waitress.
     The single-process development server `pulse-ep-server` starts without a
     key, warns, and signs with a random key that ends at its restart.
 

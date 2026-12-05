@@ -10,10 +10,10 @@ PostgreSQL 16. The CI test matrix covers CPython 3.10 through 3.14.
 pulse-ep is installed from source. Releases are tags of the public
 repository and are archived on Zenodo (concept DOI
 [10.5281/zenodo.20263542](https://doi.org/10.5281/zenodo.20263542)); there is
-no package on PyPI. To install release 0.7.1:
+no package on PyPI. To install release 0.7.2:
 
 ```bash
-git clone --branch v0.7.1 https://github.com/swillert/pulse-ep.git
+git clone --branch v0.7.2 https://github.com/swillert/pulse-ep.git
 cd pulse-ep
 python -m venv .venv
 source .venv/bin/activate
@@ -29,9 +29,13 @@ virtual environment with `.venv\Scripts\Activate.ps1` in PowerShell. Where
 PowerShell refuses to run scripts (the default execution policy of a Windows
 client), use `.venv\Scripts\activate.bat` in `cmd`, or skip the activation and
 call `.venv\Scripts\python.exe` and the commands in `.venv\Scripts\` directly.
-On Windows the service runs with the development server (`pulse-ep-server`)
-only, because gunicorn does not run there, and the settings file does not get
-an owner-only file mode; see *Known limits* in the changelog.
+gunicorn does not run on Windows. The `server` extra installs
+[waitress](https://docs.pylonsproject.org/projects/waitress/) there instead;
+start the service with
+`python -m waitress --listen=127.0.0.1:5000 --threads=8 pulse_ep.server.app:app`.
+Like gunicorn, it does not start without a configured signing key. Windows has
+no file modes: `pulse-ep-init` restricts the settings file to the current
+account with an access-control entry (`icacls`).
 An editable installation picks up changes in the checkout immediately.
 For a fixed installation, omit `-e` and install from the chosen release checkout.
 
@@ -42,7 +46,7 @@ libraries, including PyVista and VTK. Extras add these capabilities:
 
 | Extra | Adds | Use |
 | --- | --- | --- |
-| `server` | Flask, JWT, CORS, bcrypt, gunicorn | REST service and browser viewer |
+| `server` | Flask, JWT, CORS, bcrypt, gunicorn (waitress on Windows) | REST service and browser viewer |
 | `figures` | reportlab, openpyxl, simplekml | PDF, Excel and KML report generators |
 | `sevenzip` | py7zr | 7-Zip archives, including CARTO files named `.zip` |
 | `mcp` | MCP SDK | MCP stdio server and protocol example |

@@ -168,6 +168,7 @@ def write_env(path: Path, values: dict, ask: Asker) -> tuple[bool, dict]:
             if additions:
                 for key, value in additions.items():
                     set_key(str(path), key, str(value), quote_mode="always")
+                make_private(path)  # set_key replaces the file
                 print(f"  added missing settings: {', '.join(additions)}")
             return False, {**values, **existing}
         shutil.copy(path, path.with_suffix(".env.bak"))
@@ -183,6 +184,9 @@ def write_env(path: Path, values: dict, ask: Asker) -> tuple[bool, dict]:
     )
     for key, value in values.items():
         set_key(str(path), key, str(value), quote_mode="always")
+    # set_key replaces the file with a rewritten copy; on Windows the copy has
+    # the entries of its folder again, so the restriction is applied once more.
+    how = make_private(path)
     print(f"  wrote {path} ({how})")
     return True, values
 
