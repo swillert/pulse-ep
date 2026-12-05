@@ -347,8 +347,9 @@ it groups all releases and resolves to the latest archived version. Each
 release also has a DOI of its own, which Zenodo assigns when the release is
 archived; it is shown on the Zenodo record of that version, and cannot be
 printed in the release it identifies. Use it to pin an exact version.
-Release 0.7.0 is <https://doi.org/10.5281/zenodo.24846287>, release 0.6.0
-is <https://doi.org/10.5281/zenodo.22675729>. Machine-readable
+Release 0.7.1 is <https://doi.org/10.5281/zenodo.24866309>, release 0.7.0
+is <https://doi.org/10.5281/zenodo.24846287>, release 0.6.0 is
+<https://doi.org/10.5281/zenodo.22675729>. Machine-readable
 metadata is in [CITATION.cff](CITATION.cff). The accompanying software paper
 is under review at SoftwareX. The
 [synthetic collection example](docs/guides/synthetic-study-collection.md)
