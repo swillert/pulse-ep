@@ -2,7 +2,9 @@
 
 Scripts and results behind the sections of the article on threshold contours,
 correspondence errors and the comparison of the three area rules with OpenEP.
-All results in this directory were produced with pulse-ep 0.7.0.
+All results in this directory were produced with pulse-ep 0.7.1 (source tree of
+commit `4625396`): the public part on Linux, the clinical part on macOS, on
+5 December 2026. Every value equals that obtained with release 0.7.0.
 
 ## Public part
 

@@ -34,7 +34,7 @@ directory on the module path.
 The synthetic maps have 962, 3,970, 16,130 and 65,026 vertices per vendor; acquisition
 points grow with the vertices. Every column of every output file is defined in
 [`publication/performance/README.md`](https://github.com/swillert/pulse-ep/blob/main/publication/performance/README.md),
-which also describes the run archived with release 0.7.0 (host, PostgreSQL settings,
+which also describes the run archived with release 0.7.1 (host, PostgreSQL settings,
 library versions) and its limits: one run on one host, client, server and database on
 the same machine.
 
@@ -47,5 +47,5 @@ the same machine.
 `publication/plot_scaling.py` belong to an earlier benchmark. It timed decoding only
 and measured storage in PGlite, a build of PostgreSQL that runs inside a Node.js
 process with a single connection. Its figures do not describe a PostgreSQL server and
-are not used in the article for release 0.7.0. The tools remain in the source tree
+are not used in the article. The tools remain in the source tree
 because `tests/test_scaling_benchmark.py` exercises the decode path through them.

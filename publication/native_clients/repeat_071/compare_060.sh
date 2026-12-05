@@ -1,5 +1,5 @@
 #!/bin/zsh
-# The raw mesh response for the paper's CARTO map: release 0.6.0 against release 0.7.0.
+# The raw mesh response for the paper's CARTO map: release 0.6.0 against release 0.7.1.
 W=${PULSE_EP_REPEAT_WORK:?scratch directory holding the checkout as pulse-ep/ and its venv/}
 S=${PULSE_EP_FIRST_SUBMISSION_SCRIPTS:?revision/scripts of the supplementary archive of the first submission}
 cd $W
@@ -29,6 +29,6 @@ for k in sorted(set(ma['scalar_fields'])&set(mb['scalar_fields'])):
 pa=a['point_data']['measurement_points']; pb=b['point_data']['measurement_points']
 out['points']={'old':len(pa),'new':len(pb),'positions_identical':bool(len(pa)==len(pb) and np.array_equal(np.asarray([p['position'] for p in pa],float),np.asarray([p['position'] for p in pb],float),equal_nan=True))}
 out['top_level_keys_old']=sorted(a); out['top_level_keys_new']=sorted(b)
-json.dump(out,open('out/payload_060_vs_070.json','w'),indent=2); print(json.dumps(out,indent=1))
+json.dump(out,open('out/payload_060_vs_071.json','w'),indent=2); print(json.dumps(out,indent=1))
 P
 touch screens060/stop

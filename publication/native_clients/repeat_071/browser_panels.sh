@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Notebook and web viewer panels of Figure 2 with release 0.7.0.
+# Notebook and web viewer panels of Figure 2 with release 0.7.1.
 W=${PULSE_EP_REPEAT_WORK:?scratch directory holding the checkout as pulse-ep/ and its venv/}
 S=${PULSE_EP_FIRST_SUBMISSION_SCRIPTS:?revision/scripts of the supplementary archive of the first submission}
 cd $W/screens
@@ -9,7 +9,7 @@ print(f"export PULSE_EP_BASE_URL={c['base_url']} PULSE_EP_USERNAME={c['username'
 P
 )
 cp $S/screenshot_templates/pulse_ep_analysis.ipynb .
-# Release 0.7.0 lets only administrators create colormaps over REST; the demonstration
+# Since release 0.7.0 only administrators can create colormaps over REST; the demonstration
 # account is a standard user, so the presets are seeded the way pulse-ep-init seeds them.
 C=$(/usr/local/bin/docker ps --format '{{.Names}}' | grep '^pulse-paper-')
 P=$(/usr/local/bin/docker port $C 5432 | head -1 | awk -F: '{print $NF}')

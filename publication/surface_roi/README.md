@@ -8,7 +8,7 @@ surface distance by the heat method (`potpourri3d`, which is not a dependency of
 pulse-ep).
 
 `surface_roi.json` is its output for the clinical CARTO 3 map with 13,545
-vertices, run with pulse-ep 0.7.0 on PostgreSQL 16.13 (Apple M4): the largest of
+vertices, run with pulse-ep 0.7.1 on PostgreSQL 16.13 (Apple M4): the largest of
 two components has 13,532 vertices; 238 vertices lie within 10 mm of the origin;
 their bipolar voltage has a median of 3.60 mV and an interquartile range of 2.82
 to 4.65 mV. The map cannot be distributed. On another map, the synthetic

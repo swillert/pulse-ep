@@ -6,7 +6,7 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-## [0.7.1] — unreleased
+## [0.7.1] — 2026-12-05
 
 Corrections found by installing release 0.7.0 from its archive on a Windows 11
 workstation under an ordinary account, and two small ones from the review of
@@ -39,6 +39,12 @@ results in `publication/` were produced again with this release.
 - `PyYAML` is part of the `dev` extra; the release-metadata tests no longer
   depend on a package that the documented installation did not include.
 - Installation guide: what to do where PowerShell refuses `Activate.ps1`.
+- `publication/clinical_ensite/validate_export.py` reports the peak resident
+  memory of the import process correctly on macOS, where `ru_maxrss` is in
+  bytes and not in KiB.
+- `publication/native_clients/repeat_071/` replaces `repeat_070/`: the same
+  examples run with this release. `publication/windows_workstation/` describes
+  the run on the Windows workstation.
 
 ### Known limits
 

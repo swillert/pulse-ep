@@ -1,4 +1,4 @@
-"""Section 3.4 with release 0.7.0: point -> waveform row -> authenticated Parquet.
+"""Section 3.4 with release 0.7.1: point -> waveform row -> authenticated Parquet.
 
 Reads runtime.json of the private demonstration service, runs the shipped example
 (examples/python/plot_point_waveforms.py) and writes an aggregate record: counts,
@@ -70,5 +70,5 @@ record = {
     "download_sha256": digest,
     "download_matches_store": len(matches) == 1,
 }
-(out / "carto-waveform-example-070.json").write_text(json.dumps(record, indent=2))
+(out / "carto-waveform-example-071.json").write_text(json.dumps(record, indent=2))
 print(json.dumps(record, indent=2))

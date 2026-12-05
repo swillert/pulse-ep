@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Section 3.1 with release 0.7.0: the same stored CARTO map retrieved by five interfaces.
+# Section 3.1 with release 0.7.1: the same stored CARTO map retrieved by five interfaces.
 # Each client prints the vertex and triangle counts it received; the web viewer and the
 # notebook are driven by capture_browser_panels.py.
 W=${PULSE_EP_REPEAT_WORK:?scratch directory holding the checkout as pulse-ep/ and its venv/}

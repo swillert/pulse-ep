@@ -3,5 +3,5 @@ PARAVIEW 6.1.1 13545 26891
        13545       26891
 26.1.0.3346908 (R2026a) Update 5
 PYTHON 13545 26891
-JUPYTER (JupyterLab 4.6.6, notebook executed by nbconvert) 13545 26891; surface 215.39 cm2; median vertex voltage 1.64 mV
+JUPYTER (JupyterLab 4.6.7, notebook executed by nbconvert) 13545 26891; surface 215.39 cm2; median vertex voltage 1.64 mV
 WEB VIEWER (headless Chrome): map loaded, interval areas displayed with rule piecewise_linear, distance <= 5 mm

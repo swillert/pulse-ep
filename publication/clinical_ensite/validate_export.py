@@ -846,13 +846,13 @@ t0 = time.perf_counter()
 pid = os.posix_spawnp(sys.argv[2], sys.argv[2:], os.environ)
 _, status, ru = os.wait4(pid, 0)
 json.dump({"returncode": os.waitstatus_to_exitcode(status), "wall_s": round(time.perf_counter() - t0, 3),
-           "peak_rss_mib": round(ru.ru_maxrss / 1024.0, 1),
+           "peak_rss_mib": round(ru.ru_maxrss / (1048576.0 if sys.platform == "darwin" else 1024.0), 1),
            "cpu_user_s": round(ru.ru_utime, 3), "cpu_sys_s": round(ru.ru_stime, 3)}, open(sys.argv[1], "w"))
 """
 
 
 def run_measured(cmd, env, cwd, timeout=7200):
-    """Run a child; wall time and its peak resident set (ru_maxrss from wait4, KiB on Linux).
+    """Run a child; wall time and its peak resident set (ru_maxrss from wait4: KiB on Linux, bytes on macOS).
 
     Linux carries the resident-set high-water mark of the forking process across exec, so a
     child started directly from this script would report this script's own peak. The command

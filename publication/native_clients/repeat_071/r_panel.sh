@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Panel C of Figure 2 with release 0.7.0: the R client's histogram, written by R's own png device.
+# Panel C of Figure 2 with release 0.7.1: the R client's histogram, written by R's own png device.
 W=${PULSE_EP_REPEAT_WORK:?}; S=${PULSE_EP_FIRST_SUBMISSION_SCRIPTS:?}
 cd $W; rm -rf screens; mkdir screens
 nohup ./venv/bin/python $S/clinical_screenshot_server.py --input "$1" --repo $W/pulse-ep --out $W/screens > out/screenshot_server3.log 2>&1 &
