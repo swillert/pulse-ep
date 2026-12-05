@@ -13,7 +13,7 @@ MATLAB R2026b Update 3. R 4.6.2 with httr2 1.3.0 and jsonlite 2.0.0.
 | Step | Result |
 |---|---|
 | Test suite with the PostgreSQL tests (`PULSE_EP_TEST_DATABASE_URL` set) | 917 tests, 0 failed, 6 skipped |
-| End-to-end example (`examples/verify.sh` steps: initialise, import both synthetic exports, query) | 64 points, 30 interval areas; 2.568303 and 2.568183 cm² as documented |
+| End-to-end example (`examples/verify.sh` steps: initialise, import both synthetic exports, query) | 64 points, 30 low-voltage faces; 2.568303 and 2.568183 cm² as documented |
 | R client over HTTP (`tests/r/verify_http_areas.py`) | 18 cases, 54 interval areas, largest difference from the service 0 |
 | MATLAB toolbox built and tested (`publication/native_clients/run_matlab_tests.m`) | 12 of 12 tests passed |
 | OpenEP `getLowVoltageArea` on the two synthetic maps (`native_openep.m`) | largest difference from the service 4.4 × 10⁻¹⁶ cm² |
