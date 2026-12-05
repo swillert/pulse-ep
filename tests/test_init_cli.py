@@ -43,11 +43,14 @@ def test_a_fresh_env_file_is_written_and_kept_private(tmp_path):
     assert written is True
     assert effective == _values()
     assert _read_env(path) == _values()
-    assert is_private(path)
     if sys.platform == "win32":
-        (entry,) = acl_entries(path)
-        assert entry.endswith(":(F)")
+        from pulse_ep.cli.init import _windows_account
+
+        entries = acl_entries(path)
+        assert len(entries) == 1 and entries[0].endswith(":(F)"), entries
+        assert is_private(path), (entries, _windows_account())
     else:
+        assert is_private(path)
         assert stat.S_IMODE(path.stat().st_mode) == 0o600
 
 
